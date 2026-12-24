@@ -2,7 +2,7 @@ import fs from 'fs';import {T,doc} from './lib.mjs';import {ROWS} from './screen
 fs.mkdirSync('project',{recursive:true});
 const boards={},order=[],notes={};const names=[];
 for(const [th,page] of [['dark','dark'],['light','light']]){const t=T[th];let y=0;const maxN=6,W=maxN*390+(maxN-1)*80;
- ROWS.forEach(([title,scr],r)=>{notes[`${th}-r${r}`]={x:0,y,text:title,kind:'title1',maxW:W,page};y+=230;let mh=0;
+ ROWS.forEach(([title,scr],r)=>{notes[`${th}-r${r}`]={x:W-Math.max(390,title.length*36),y,text:title,kind:"title1",maxW:Math.max(390,title.length*36),page};y+=230;let mh=0;
   scr.forEach(([n,tt,h,fn],i)=>{const file=`${n}${t.sfx}.dc.html`;fs.writeFileSync('project/'+file,doc(tt,fn(t),390,h));names.push(n+t.sfx);boards[file]={x:W-390-i*470,y,w:390,h,title:tt,page,is_interactive:true};order.push(file);mh=Math.max(mh,h)});y+=mh+140;});}
 fs.writeFileSync('project/System.dc.html',doc('نظام التصميم',system(),...SYS));names.push('System');boards['System.dc.html']={x:0,y:0,w:SYS[0],h:SYS[1],title:'نظام التصميم',page:'system'};order.push('System.dc.html');
 order.sort((a,b)=>(b==='Main.dc.html')-(a==='Main.dc.html'));
