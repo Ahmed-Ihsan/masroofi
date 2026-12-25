@@ -98,6 +98,14 @@ void main() {
     expect(_read('$_main/res/values-night/colors.xml'), contains('#141612'));
   });
 
+  // Android tints the focused view after a key press, and all pages are one
+  // view: the whole app turned darker with a keyboard, and stayed so.
+  test('a key press does not tint the whole app', () {
+    final styles = _read('$_main/res/values/styles.xml');
+    final normal = styles.substring(styles.indexOf('name="NormalTheme"'));
+    expect(normal, contains('name="android:defaultFocusHighlightEnabled"'));
+  });
+
   test('the launcher icon is adaptive, with a layer for themed icons', () {
     final icon = _read('$_main/res/mipmap-anydpi-v26/ic_launcher.xml');
     expect(manifest, contains('android:icon="@mipmap/ic_launcher"'));
