@@ -59,6 +59,13 @@ void main() {
     today: demoToday,
   );
 
+  test('the next place is after every wallet, archived ones too', () async {
+    expect(await wallets.nextSortOrder(), 0);
+    await wallets.save(wallet('a', order: 1));
+    await wallets.save(wallet('b', order: 4, archived: true));
+    expect(await wallets.nextSortOrder(), 5);
+  });
+
   group('save', () {
     test('keeps every field, in order, with archived wallets', () async {
       final b = wallet('b', order: 1, balance: -500);

@@ -703,4 +703,120 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get noSpendingBody =>
       'Choose another period, or tap + to add an expense.';
+
+  @override
+  String get walletsSubtitle => 'All your money in one place';
+
+  @override
+  String get addWallet => 'Add wallet';
+
+  @override
+  String get totalBalance => 'Total balance';
+
+  @override
+  String walletSpent(String amount) {
+    return 'Spent this month $amount';
+  }
+
+  @override
+  String get walletNotSpent => 'No spending this month';
+
+  @override
+  String get transferBetween => 'Transfer between wallets';
+
+  @override
+  String get archivedWallets => 'Archived';
+
+  @override
+  String get restoreWallet => 'Restore';
+
+  @override
+  String get restoreFailed => 'Could not restore it. Try again.';
+
+  @override
+  String get currentBalance => 'Current balance';
+
+  @override
+  String get walletIn => 'In this month';
+
+  @override
+  String get walletOut => 'Out this month';
+
+  @override
+  String get transferFromThis => 'Transfer from this wallet';
+
+  @override
+  String transferTo(String wallet) {
+    return 'To $wallet';
+  }
+
+  @override
+  String transferFrom(String wallet) {
+    return 'From $wallet';
+  }
+
+  @override
+  String get walletNoTxns => 'No transactions in this wallet';
+
+  @override
+  String get walletNotFound => 'This wallet no longer exists';
+
+  @override
+  String get newWallet => 'New wallet';
+
+  @override
+  String get editWallet => 'Edit wallet';
+
+  @override
+  String get openingBalance => 'Opening balance';
+
+  @override
+  String get openingBalanceHelp =>
+      'What it held before the first transaction you added';
+
+  @override
+  String get archiveWallet => 'Archive wallet';
+
+  @override
+  String archiveTitle(String wallet) {
+    return 'Archive “$wallet”?';
+  }
+
+  @override
+  String archiveBody(String amount) {
+    return 'Its balance of $amount will leave your total balance. You can restore it at any time.';
+  }
+
+  @override
+  String get archive => 'Archive';
+
+  @override
+  String get archiveFailed => 'Could not archive it. Try again.';
+
+  @override
+  String get walletArchived => 'Wallet archived';
+
+  @override
+  String get deleteWallet => 'Delete wallet';
+
+  @override
+  String deleteWalletTitle(String wallet) {
+    return 'Delete “$wallet”?';
+  }
+
+  @override
+  String get deleteWalletBody => 'This cannot be undone.';
+
+  @override
+  String get delete => 'Delete';
+
+  @override
+  String get walletDeleted => 'Wallet deleted';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get onlyActiveWallet =>
+      'This is your only active wallet, so it cannot be archived or deleted.';
 }

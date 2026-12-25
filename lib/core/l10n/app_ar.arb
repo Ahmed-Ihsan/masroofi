@@ -577,5 +577,87 @@
     "description": "بين أسماء الفئات"
   },
   "noSpendingTitle": "لا مصروف في هذه الفترة",
-  "noSpendingBody": "اختر فترة أخرى، أو سجّل مصروفًا بزر +."
+  "noSpendingBody": "اختر فترة أخرى، أو سجّل مصروفًا بزر +.",
+  "walletsSubtitle": "كل أموالك في مكان واحد",
+  "addWallet": "إضافة محفظة",
+  "totalBalance": "إجمالي الرصيد",
+  "walletSpent": "مصروف الشهر {amount}",
+  "@walletSpent": {
+    "description": "تحت رصيد المحفظة",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "walletNotSpent": "لا مصروف هذا الشهر",
+  "transferBetween": "تحويل بين محفظتين",
+  "archivedWallets": "المؤرشفة",
+  "@archivedWallets": {
+    "description": "رابط المحافظ المؤرشفة وعنوان صفحتها"
+  },
+  "restoreWallet": "استرجاع",
+  "restoreFailed": "تعذّر الاسترجاع. حاول مرة أخرى.",
+  "currentBalance": "الرصيد الحالي",
+  "walletIn": "دخل إليها هذا الشهر",
+  "walletOut": "خرج منها هذا الشهر",
+  "transferFromThis": "تحويل من هذه المحفظة",
+  "transferTo": "إلى {wallet}",
+  "@transferTo": {
+    "description": "تحويل خرج من المحفظة المعروضة",
+    "placeholders": {
+      "wallet": {
+        "type": "String"
+      }
+    }
+  },
+  "transferFrom": "من {wallet}",
+  "@transferFrom": {
+    "description": "تحويل وصل إلى المحفظة المعروضة",
+    "placeholders": {
+      "wallet": {
+        "type": "String"
+      }
+    }
+  },
+  "walletNoTxns": "لا توجد حركات في هذه المحفظة",
+  "walletNotFound": "لم نجد هذه المحفظة",
+  "newWallet": "محفظة جديدة",
+  "editWallet": "تعديل المحفظة",
+  "openingBalance": "الرصيد الافتتاحي",
+  "openingBalanceHelp": "رصيدها قبل أول حركة سجلتها",
+  "archiveWallet": "أرشفة المحفظة",
+  "archiveTitle": "أرشفة «{wallet}»؟",
+  "@archiveTitle": {
+    "placeholders": {
+      "wallet": {
+        "type": "String"
+      }
+    }
+  },
+  "archiveBody": "رصيدها {amount} سيخرج من إجمالي الرصيد. يمكنك استرجاعها في أي وقت.",
+  "@archiveBody": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "archive": "أرشفة",
+  "archiveFailed": "تعذّرت الأرشفة. حاول مرة أخرى.",
+  "walletArchived": "تمت أرشفة المحفظة",
+  "deleteWallet": "حذف المحفظة",
+  "deleteWalletTitle": "حذف «{wallet}»؟",
+  "@deleteWalletTitle": {
+    "placeholders": {
+      "wallet": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteWalletBody": "لا يمكن التراجع عن حذفها.",
+  "delete": "حذف",
+  "walletDeleted": "تم حذف المحفظة",
+  "cancel": "إلغاء",
+  "onlyActiveWallet": "هذه محفظتك الوحيدة المستخدمة، فلا يمكن أرشفتها أو حذفها."
 }

@@ -58,6 +58,13 @@ class WalletRepository {
     () => _db.into(_db.wallets).insertOnConflictUpdate(w.toCompanion()),
   );
 
+  /// The place after every wallet, archived ones included.
+  Future<int> nextSortOrder() async {
+    final last = _db.wallets.sortOrder.max();
+    final query = _db.selectOnly(_db.wallets)..addColumns([last]);
+    return ((await query.getSingle()).read(last) ?? -1) + 1;
+  }
+
   Future<void> reorder(List<String> ids) => _db.batch((batch) {
     for (final (index, id) in ids.indexed) {
       batch.update(

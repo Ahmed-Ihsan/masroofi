@@ -1,31 +1,37 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../../core/context.dart';
-import '../../core/theme/app_theme.dart';
-import '../../data/txn_repository.dart';
-import '../../ui/app_icon.dart';
-import '../../ui/money_text.dart';
-import '../../ui/surface_card.dart';
+import '../core/context.dart';
+import '../core/theme/app_theme.dart';
+import '../data/txn_repository.dart';
+import 'app_icon.dart';
+import 'money_text.dart';
+import 'surface_card.dart';
 
-/// The income and spending of the month, side by side.
-class MonthSummary extends StatelessWidget {
-  const MonthSummary(this.totals, {super.key});
+/// The money that came in and went out, side by side.
+class FlowSummary extends StatelessWidget {
+  const FlowSummary(
+    this.totals, {
+    super.key,
+    required this.inflowLabel,
+    required this.outflowLabel,
+  });
 
   final FlowTotals totals;
+  final String inflowLabel;
+  final String outflowLabel;
 
   @override
   Widget build(BuildContext context) {
-    final l = context.l10n;
     final tokens = context.tokens;
-    final income = _Total(
+    final inflow = _Total(
       icon: 'down',
-      label: l.incomeOfMonth,
+      label: inflowLabel,
       amount: totals.inflow,
       color: tokens.income,
     );
-    final spending = _Total(
+    final outflow = _Total(
       icon: 'up',
-      label: l.expenseOfMonth,
+      label: outflowLabel,
       amount: totals.outflow,
       color: tokens.ink,
     );
@@ -36,15 +42,15 @@ class MonthSummary extends StatelessWidget {
           ? Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               spacing: 14,
-              children: [income, spending],
+              children: [inflow, outflow],
             )
           : IntrinsicHeight(
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Expanded(child: income),
+                  Expanded(child: inflow),
                   VerticalDivider(width: 37, thickness: 1, color: tokens.line),
-                  Expanded(child: spending),
+                  Expanded(child: outflow),
                 ],
               ),
             ),

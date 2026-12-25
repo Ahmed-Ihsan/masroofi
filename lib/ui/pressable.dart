@@ -12,6 +12,7 @@ class Pressable extends StatelessWidget {
     this.label,
     this.selected,
     this.exclusive = true,
+    this.isOwnNode = true,
   });
 
   /// Disabled when null.
@@ -28,9 +29,13 @@ class Pressable extends StatelessWidget {
   /// Whether selecting this one takes the place of another.
   final bool exclusive;
 
+  /// False inside something that is a single stop for screen readers already,
+  /// and adds its own actions to this one.
+  final bool isOwnNode;
+
   @override
-  Widget build(BuildContext context) => MergeSemantics(
-    child: Semantics(
+  Widget build(BuildContext context) {
+    final content = Semantics(
       button: true,
       enabled: onTap != null,
       selected: selected,
@@ -47,6 +52,7 @@ class Pressable extends StatelessWidget {
           child: label == null ? child : ExcludeSemantics(child: child),
         ),
       ),
-    ),
-  );
+    );
+    return isOwnNode ? MergeSemantics(child: content) : content;
+  }
 }

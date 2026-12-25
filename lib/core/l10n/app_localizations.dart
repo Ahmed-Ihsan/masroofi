@@ -1342,6 +1342,210 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'اختر فترة أخرى، أو سجّل مصروفًا بزر +.'**
   String get noSpendingBody;
+
+  /// No description provided for @walletsSubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'كل أموالك في مكان واحد'**
+  String get walletsSubtitle;
+
+  /// No description provided for @addWallet.
+  ///
+  /// In ar, this message translates to:
+  /// **'إضافة محفظة'**
+  String get addWallet;
+
+  /// No description provided for @totalBalance.
+  ///
+  /// In ar, this message translates to:
+  /// **'إجمالي الرصيد'**
+  String get totalBalance;
+
+  /// تحت رصيد المحفظة
+  ///
+  /// In ar, this message translates to:
+  /// **'مصروف الشهر {amount}'**
+  String walletSpent(String amount);
+
+  /// No description provided for @walletNotSpent.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا مصروف هذا الشهر'**
+  String get walletNotSpent;
+
+  /// No description provided for @transferBetween.
+  ///
+  /// In ar, this message translates to:
+  /// **'تحويل بين محفظتين'**
+  String get transferBetween;
+
+  /// رابط المحافظ المؤرشفة وعنوان صفحتها
+  ///
+  /// In ar, this message translates to:
+  /// **'المؤرشفة'**
+  String get archivedWallets;
+
+  /// No description provided for @restoreWallet.
+  ///
+  /// In ar, this message translates to:
+  /// **'استرجاع'**
+  String get restoreWallet;
+
+  /// No description provided for @restoreFailed.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر الاسترجاع. حاول مرة أخرى.'**
+  String get restoreFailed;
+
+  /// No description provided for @currentBalance.
+  ///
+  /// In ar, this message translates to:
+  /// **'الرصيد الحالي'**
+  String get currentBalance;
+
+  /// No description provided for @walletIn.
+  ///
+  /// In ar, this message translates to:
+  /// **'دخل إليها هذا الشهر'**
+  String get walletIn;
+
+  /// No description provided for @walletOut.
+  ///
+  /// In ar, this message translates to:
+  /// **'خرج منها هذا الشهر'**
+  String get walletOut;
+
+  /// No description provided for @transferFromThis.
+  ///
+  /// In ar, this message translates to:
+  /// **'تحويل من هذه المحفظة'**
+  String get transferFromThis;
+
+  /// تحويل خرج من المحفظة المعروضة
+  ///
+  /// In ar, this message translates to:
+  /// **'إلى {wallet}'**
+  String transferTo(String wallet);
+
+  /// تحويل وصل إلى المحفظة المعروضة
+  ///
+  /// In ar, this message translates to:
+  /// **'من {wallet}'**
+  String transferFrom(String wallet);
+
+  /// No description provided for @walletNoTxns.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد حركات في هذه المحفظة'**
+  String get walletNoTxns;
+
+  /// No description provided for @walletNotFound.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم نجد هذه المحفظة'**
+  String get walletNotFound;
+
+  /// No description provided for @newWallet.
+  ///
+  /// In ar, this message translates to:
+  /// **'محفظة جديدة'**
+  String get newWallet;
+
+  /// No description provided for @editWallet.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعديل المحفظة'**
+  String get editWallet;
+
+  /// No description provided for @openingBalance.
+  ///
+  /// In ar, this message translates to:
+  /// **'الرصيد الافتتاحي'**
+  String get openingBalance;
+
+  /// No description provided for @openingBalanceHelp.
+  ///
+  /// In ar, this message translates to:
+  /// **'رصيدها قبل أول حركة سجلتها'**
+  String get openingBalanceHelp;
+
+  /// No description provided for @archiveWallet.
+  ///
+  /// In ar, this message translates to:
+  /// **'أرشفة المحفظة'**
+  String get archiveWallet;
+
+  /// No description provided for @archiveTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'أرشفة «{wallet}»؟'**
+  String archiveTitle(String wallet);
+
+  /// No description provided for @archiveBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'رصيدها {amount} سيخرج من إجمالي الرصيد. يمكنك استرجاعها في أي وقت.'**
+  String archiveBody(String amount);
+
+  /// No description provided for @archive.
+  ///
+  /// In ar, this message translates to:
+  /// **'أرشفة'**
+  String get archive;
+
+  /// No description provided for @archiveFailed.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّرت الأرشفة. حاول مرة أخرى.'**
+  String get archiveFailed;
+
+  /// No description provided for @walletArchived.
+  ///
+  /// In ar, this message translates to:
+  /// **'تمت أرشفة المحفظة'**
+  String get walletArchived;
+
+  /// No description provided for @deleteWallet.
+  ///
+  /// In ar, this message translates to:
+  /// **'حذف المحفظة'**
+  String get deleteWallet;
+
+  /// No description provided for @deleteWalletTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'حذف «{wallet}»؟'**
+  String deleteWalletTitle(String wallet);
+
+  /// No description provided for @deleteWalletBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يمكن التراجع عن حذفها.'**
+  String get deleteWalletBody;
+
+  /// No description provided for @delete.
+  ///
+  /// In ar, this message translates to:
+  /// **'حذف'**
+  String get delete;
+
+  /// No description provided for @walletDeleted.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم حذف المحفظة'**
+  String get walletDeleted;
+
+  /// No description provided for @cancel.
+  ///
+  /// In ar, this message translates to:
+  /// **'إلغاء'**
+  String get cancel;
+
+  /// No description provided for @onlyActiveWallet.
+  ///
+  /// In ar, this message translates to:
+  /// **'هذه محفظتك الوحيدة المستخدمة، فلا يمكن أرشفتها أو حذفها.'**
+  String get onlyActiveWallet;
 }
 
 class _AppLocalizationsDelegate

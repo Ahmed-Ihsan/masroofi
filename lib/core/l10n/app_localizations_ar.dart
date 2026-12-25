@@ -708,4 +708,119 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get noSpendingBody => 'اختر فترة أخرى، أو سجّل مصروفًا بزر +.';
+
+  @override
+  String get walletsSubtitle => 'كل أموالك في مكان واحد';
+
+  @override
+  String get addWallet => 'إضافة محفظة';
+
+  @override
+  String get totalBalance => 'إجمالي الرصيد';
+
+  @override
+  String walletSpent(String amount) {
+    return 'مصروف الشهر $amount';
+  }
+
+  @override
+  String get walletNotSpent => 'لا مصروف هذا الشهر';
+
+  @override
+  String get transferBetween => 'تحويل بين محفظتين';
+
+  @override
+  String get archivedWallets => 'المؤرشفة';
+
+  @override
+  String get restoreWallet => 'استرجاع';
+
+  @override
+  String get restoreFailed => 'تعذّر الاسترجاع. حاول مرة أخرى.';
+
+  @override
+  String get currentBalance => 'الرصيد الحالي';
+
+  @override
+  String get walletIn => 'دخل إليها هذا الشهر';
+
+  @override
+  String get walletOut => 'خرج منها هذا الشهر';
+
+  @override
+  String get transferFromThis => 'تحويل من هذه المحفظة';
+
+  @override
+  String transferTo(String wallet) {
+    return 'إلى $wallet';
+  }
+
+  @override
+  String transferFrom(String wallet) {
+    return 'من $wallet';
+  }
+
+  @override
+  String get walletNoTxns => 'لا توجد حركات في هذه المحفظة';
+
+  @override
+  String get walletNotFound => 'لم نجد هذه المحفظة';
+
+  @override
+  String get newWallet => 'محفظة جديدة';
+
+  @override
+  String get editWallet => 'تعديل المحفظة';
+
+  @override
+  String get openingBalance => 'الرصيد الافتتاحي';
+
+  @override
+  String get openingBalanceHelp => 'رصيدها قبل أول حركة سجلتها';
+
+  @override
+  String get archiveWallet => 'أرشفة المحفظة';
+
+  @override
+  String archiveTitle(String wallet) {
+    return 'أرشفة «$wallet»؟';
+  }
+
+  @override
+  String archiveBody(String amount) {
+    return 'رصيدها $amount سيخرج من إجمالي الرصيد. يمكنك استرجاعها في أي وقت.';
+  }
+
+  @override
+  String get archive => 'أرشفة';
+
+  @override
+  String get archiveFailed => 'تعذّرت الأرشفة. حاول مرة أخرى.';
+
+  @override
+  String get walletArchived => 'تمت أرشفة المحفظة';
+
+  @override
+  String get deleteWallet => 'حذف المحفظة';
+
+  @override
+  String deleteWalletTitle(String wallet) {
+    return 'حذف «$wallet»؟';
+  }
+
+  @override
+  String get deleteWalletBody => 'لا يمكن التراجع عن حذفها.';
+
+  @override
+  String get delete => 'حذف';
+
+  @override
+  String get walletDeleted => 'تم حذف المحفظة';
+
+  @override
+  String get cancel => 'إلغاء';
+
+  @override
+  String get onlyActiveWallet =>
+      'هذه محفظتك الوحيدة المستخدمة، فلا يمكن أرشفتها أو حذفها.';
 }

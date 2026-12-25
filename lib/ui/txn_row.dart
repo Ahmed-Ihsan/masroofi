@@ -18,12 +18,17 @@ class TxnRow extends ConsumerWidget {
     this.txn, {
     super.key,
     this.onTap,
+    this.walletId,
     this.showDay = false,
     this.isLast = false,
   });
 
   final Txn txn;
   final VoidCallback? onTap;
+
+  /// The wallet whose page this is on. A transfer then names only the other
+  /// one, even with a note: nothing else tells whether it came in or went out.
+  final String? walletId;
 
   /// Adds the day after the note, except for today. For lists that are not
   /// grouped by day.
@@ -56,14 +61,25 @@ class TxnRow extends ConsumerWidget {
         : category == null
         ? ''
         : categoryName(category, l);
-    final detail =
-        txn.note ??
-        (isTransfer
-            ? l.transferRoute(
-                walletName(txn.walletId),
-                walletName(txn.toWalletId),
-              )
-            : walletName(txn.walletId));
+    final note = txn.note;
+    final String detail;
+    if (isTransfer && walletId != null) {
+      final side = txn.toWalletId == walletId
+          ? l.transferFrom(walletName(txn.walletId))
+          : l.transferTo(walletName(txn.toWalletId));
+      detail = note == null
+          ? side
+          : [_isolate(side), _isolate(note)].join(l.listSeparator);
+    } else if (note != null) {
+      detail = note;
+    } else if (isTransfer) {
+      detail = l.transferRoute(
+        walletName(txn.walletId),
+        walletName(txn.toWalletId),
+      );
+    } else {
+      detail = walletName(txn.walletId);
+    }
     final today = ref.watch(todayProvider);
     final (sign, color) = switch (txn.type) {
       TxnType.expense => (MoneySign.expense, tokens.ink),

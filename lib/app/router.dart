@@ -12,6 +12,9 @@ import '../features/onboarding/welcome_screen.dart';
 import '../features/placeholder_screen.dart';
 import '../features/stats/stats_screen.dart';
 import '../features/txn_form/txn_form_screen.dart';
+import '../features/wallets/wallet_details_screen.dart';
+import '../features/wallets/wallet_form_screen.dart';
+import '../features/wallets/wallets_screen.dart';
 import '../ui/app_nav_bar.dart';
 import '../ui/toast.dart';
 import 'providers.dart';
@@ -62,7 +65,14 @@ GoRouter buildRouter(Ref ref) {
               GoRoute(path: '/stats', builder: (_, _) => const StatsScreen()),
             ],
           ),
-          StatefulShellBranch(routes: [_placeholder('/wallets')]),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/wallets',
+                builder: (_, _) => const WalletsScreen(),
+              ),
+            ],
+          ),
         ],
       ),
       GoRoute(
@@ -75,9 +85,18 @@ GoRouter buildRouter(Ref ref) {
         ],
       ),
       // Fixed addresses come before the ones with an id, which match anything.
-      _placeholder('/wallets/new'),
-      _placeholder('/wallets/:id'),
-      _placeholder('/wallets/:id/edit'),
+      GoRoute(
+        path: '/wallets/new',
+        builder: (_, _) => const WalletFormScreen(),
+      ),
+      GoRoute(
+        path: '/wallets/:id',
+        builder: (_, state) => WalletDetailsScreen(state.pathParameters['id']!),
+      ),
+      GoRoute(
+        path: '/wallets/:id/edit',
+        builder: (_, state) => WalletFormScreen(id: state.pathParameters['id']),
+      ),
       GoRoute(
         path: '/txn/new',
         builder: (_, state) => TxnFormScreen(

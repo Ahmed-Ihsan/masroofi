@@ -12,29 +12,22 @@ import '../../domain/models.dart';
 const _recentCount = 5;
 const _nearCount = 3;
 
-/// This month up to today. A later day, possible after the phone's clock was
-/// moved back, does not count until it comes.
-final _monthToDateProvider = Provider<DateRange>((ref) {
-  final today = ref.watch(todayProvider);
-  return DateRange(today.firstOfMonth, today);
-});
-
 final _spentByDayProvider = StreamProvider<Map<LocalDate, int>>(
   (ref) => ref
       .watch(txnRepositoryProvider)
-      .watchSpentByDay(ref.watch(_monthToDateProvider)),
+      .watchSpentByDay(ref.watch(monthToDateProvider)),
 );
 
 final _spentByCategoryProvider = StreamProvider<Map<String, int>>(
   (ref) => ref
       .watch(txnRepositoryProvider)
-      .watchSpentByCategory(ref.watch(_monthToDateProvider)),
+      .watchSpentByCategory(ref.watch(monthToDateProvider)),
 );
 
 final _monthTotalsProvider = StreamProvider<FlowTotals>(
   (ref) => ref
       .watch(txnRepositoryProvider)
-      .watchTotals(ref.watch(_monthToDateProvider)),
+      .watchTotals(ref.watch(monthToDateProvider)),
 );
 
 final _recentTxnsProvider = StreamProvider<List<Txn>>(

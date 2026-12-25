@@ -42,3 +42,10 @@ class TodayNotifier extends Notifier<LocalDate> {
     _midnight = Timer(next.difference(now), _refresh);
   }
 }
+
+/// This month up to today. A later day, possible after the phone's clock was
+/// moved back, does not count until it comes.
+final monthToDateProvider = Provider<DateRange>((ref) {
+  final today = ref.watch(todayProvider);
+  return DateRange(today.firstOfMonth, today);
+});

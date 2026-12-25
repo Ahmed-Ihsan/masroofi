@@ -11,6 +11,9 @@ enum AppButtonKind {
   danger,
   text,
 
+  /// Like [text], for what is rarely needed.
+  quiet,
+
   /// On the daily card, which is lime itself in the dark theme.
   hero,
 }
@@ -33,10 +36,14 @@ class AppButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tokens = context.tokens;
-    final isText = kind == AppButtonKind.text;
+    final isText = kind == AppButtonKind.text || kind == AppButtonKind.quiet;
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final (background, color) = switch (kind) {
       AppButtonKind.text => (null, onTap == null ? tokens.ink2 : tokens.accent),
+      AppButtonKind.quiet => (
+        null,
+        onTap == null ? tokens.ink2.withValues(alpha: 0.45) : tokens.ink2,
+      ),
       _ when onTap == null => (tokens.s2, tokens.ink2),
       AppButtonKind.primary => (tokens.lime, tokens.onLime),
       AppButtonKind.secondary => (tokens.s2, tokens.ink),
@@ -55,7 +62,7 @@ class AppButton extends StatelessWidget {
         child: ConstrainedBox(
           constraints: BoxConstraints(
             minHeight: switch (kind) {
-              AppButtonKind.text => 32,
+              AppButtonKind.text || AppButtonKind.quiet => 32,
               AppButtonKind.hero => 36,
               _ => 40,
             },

@@ -10,6 +10,7 @@ import '../../domain/models.dart';
 import '../../ui/app_screen.dart';
 import '../../ui/circle_button.dart';
 import '../../ui/empty_sliver.dart';
+import '../../ui/flow_summary.dart';
 import '../../ui/load_error.dart';
 import '../../ui/page_header.dart';
 import '../../ui/section_header.dart';
@@ -17,7 +18,6 @@ import '../../ui/surface_card.dart';
 import '../../ui/txn_row.dart';
 import 'allowance_card.dart';
 import 'home_providers.dart';
-import 'month_summary.dart';
 import 'near_budgets.dart';
 
 /// The main page: what can be spent today, and how the month is going.
@@ -57,7 +57,13 @@ class HomeScreen extends ConsumerWidget {
         final allowance => AllowanceCard(allowance, home.strip),
       },
     ),
-    SliverToBoxAdapter(child: MonthSummary(home.totals)),
+    SliverToBoxAdapter(
+      child: FlowSummary(
+        home.totals,
+        inflowLabel: l.incomeOfMonth,
+        outflowLabel: l.expenseOfMonth,
+      ),
+    ),
     if (home.nearBudgets.isNotEmpty)
       SliverToBoxAdapter(child: NearBudgets(home.nearBudgets)),
     if (home.recent.isEmpty)

@@ -18,6 +18,7 @@ class WalletCard extends StatelessWidget {
     required this.caption,
     this.minHeight = 164,
     this.onTap,
+    this.isOwnNode = true,
   });
 
   final String name;
@@ -28,6 +29,9 @@ class WalletCard extends StatelessWidget {
   final String caption;
   final double minHeight;
   final VoidCallback? onTap;
+
+  /// See [Pressable.isOwnNode].
+  final bool isOwnNode;
 
   static const _padding = EdgeInsets.symmetric(horizontal: 22, vertical: 18);
 
@@ -85,6 +89,11 @@ class WalletCard extends StatelessWidget {
         ? MergeSemantics(
             child: Material(type: MaterialType.transparency, child: content),
           )
-        : Pressable(onTap: onTap, borderRadius: radius, child: content);
+        : Pressable(
+            onTap: onTap,
+            borderRadius: radius,
+            isOwnNode: isOwnNode,
+            child: content,
+          );
   }
 }

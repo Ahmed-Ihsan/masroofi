@@ -27,6 +27,7 @@ class TxnGroupList extends ConsumerWidget {
     super.key,
     required this.groups,
     required this.dismissible,
+    this.walletId,
   });
 
   static const double _groupGap = 18;
@@ -35,6 +36,9 @@ class TxnGroupList extends ConsumerWidget {
 
   /// Whether a swipe deletes a row.
   final bool dismissible;
+
+  /// The wallet whose page this is on. See [TxnRow.walletId].
+  final String? walletId;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -73,6 +77,7 @@ class TxnGroupList extends ConsumerWidget {
           isLast: row == group.txns.length - 1,
           showDay: group.range.days > 1,
           dismissible: dismissible,
+          walletId: walletId,
         );
       },
     );
@@ -136,6 +141,7 @@ class _GroupRow extends ConsumerWidget {
     required this.isLast,
     required this.showDay,
     required this.dismissible,
+    required this.walletId,
   });
 
   static const _corner = Radius.circular(24);
@@ -146,6 +152,7 @@ class _GroupRow extends ConsumerWidget {
   final bool isLast;
   final bool showDay;
   final bool dismissible;
+  final String? walletId;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -160,6 +167,7 @@ class _GroupRow extends ConsumerWidget {
         ),
         child: TxnRow(
           txn,
+          walletId: walletId,
           showDay: showDay,
           isLast: isLast,
           onTap: () => context.push<void>('/txn/${txn.id}'),
