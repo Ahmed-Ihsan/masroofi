@@ -592,11 +592,11 @@
   },
   "walletNotSpent": "لا مصروف هذا الشهر",
   "transferBetween": "تحويل بين محفظتين",
-  "archivedWallets": "المؤرشفة",
-  "@archivedWallets": {
-    "description": "رابط المحافظ المؤرشفة وعنوان صفحتها"
+  "archivedItems": "المؤرشفة",
+  "@archivedItems": {
+    "description": "رابط المحافظ أو الفئات المؤرشفة وعنوان ورقتها"
   },
-  "restoreWallet": "استرجاع",
+  "restoreItem": "استرجاع",
   "restoreFailed": "تعذّر الاسترجاع. حاول مرة أخرى.",
   "currentBalance": "الرصيد الحالي",
   "walletIn": "دخل إليها هذا الشهر",
@@ -781,5 +781,10 @@
     }
   },
   "deleteBudgetBody": "حركاتك تبقى كما هي. لا يمكن التراجع عن حذف الميزانية.",
-  "budgetDeleted": "تم حذف الميزانية"
+  "budgetDeleted": "تم حذف الميزانية",
+  "categories": "الفئات",
+  "categoryTypes": "نوع الفئات",
+  "archiveCategory": "أرشفة الفئة",
+  "categoryArchived": "تمت أرشفة الفئة",
+  "onlyActiveCategory": "هذه فئتك الوحيدة المستخدمة من هذا النوع، فلا يمكن أرشفتها."
 }

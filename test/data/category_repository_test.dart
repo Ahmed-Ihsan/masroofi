@@ -74,4 +74,22 @@ void main() {
     await categories.setArchived(id, false);
     expect((await byId(id)).archived, isFalse);
   });
+
+  for (final type in CategoryType.values) {
+    test('keeps one active ${type.name} category', () async {
+      final [last, ...others] = await all(type);
+      for (final c in others) {
+        await categories.setArchived(c.id, true);
+      }
+      await expectLater(
+        categories.setArchived(last.id, true),
+        throwsA(isA<LastActiveCategoryException>()),
+      );
+      expect((await byId(last.id)).archived, isFalse);
+
+      await categories.setArchived(others.first.id, false);
+      await categories.setArchived(last.id, true);
+      expect((await byId(last.id)).archived, isTrue);
+    });
+  }
 }

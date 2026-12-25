@@ -16,9 +16,10 @@ import '../../ui/app_text_field.dart';
 import '../../ui/category_disk.dart';
 import '../../ui/error_note.dart';
 import '../../ui/pressable.dart';
+import '../../ui/toast.dart';
 
-/// Adds a category of [type], or changes [edit]. Returns it once it is saved,
-/// or null when the sheet is closed.
+/// Adds a category of [type], or changes or archives [edit]. Returns it once it
+/// is saved, or null when it is archived or the sheet is closed.
 Future<TxnCategory?> showCategorySheet(
   BuildContext context, {
   TxnCategory? edit,
@@ -68,8 +69,10 @@ class _CategoryFormState extends ConsumerState<_CategoryForm> {
   TextEditingController? _name;
   late String _icon = widget.edit?.icon ?? _icons.first;
   late CategoryColor _color = widget.edit?.color ?? _colors.first;
-  bool _isSaving = false;
-  bool _hasFailed = false;
+
+  /// While working, and after it worked: the sheet is closing then.
+  bool _isBusy = false;
+  String? _error;
 
   @override
   void didChangeDependencies() {
@@ -89,16 +92,10 @@ class _CategoryFormState extends ConsumerState<_CategoryForm> {
     super.dispose();
   }
 
-  Future<void> _save() async {
-    // A second tap can come before the button is disabled.
-    if (_isSaving) return;
-    setState(() {
-      _isSaving = true;
-      _hasFailed = false;
-    });
-    final repository = ref.read(categoryRepositoryProvider);
-    final name = _name!.text.trim();
-    try {
+  Future<void> _save() => _finish(
+    () async {
+      final repository = ref.read(categoryRepositoryProvider);
+      final name = _name!.text.trim();
       final TxnCategory category;
       if (widget.edit case final edit?) {
         // A built-in category is translated until its name is changed.
@@ -120,13 +117,47 @@ class _CategoryFormState extends ConsumerState<_CategoryForm> {
         );
       }
       await repository.save(category);
-      if (mounted) Navigator.pop(context, category);
-    } catch (error, stack) {
-      reportError(error, stack, 'while saving a category');
+      return category;
+    },
+    error: context.l10n.saveFailed,
+    doing: 'while saving a category',
+  );
+
+  Future<void> _archive(TxnCategory category) => _finish(
+    () async {
+      await ref.read(categoryRepositoryProvider).setArchived(category.id, true);
+      return null;
+    },
+    done: context.l10n.categoryArchived,
+    error: context.l10n.archiveFailed,
+    doing: 'while archiving a category',
+  );
+
+  /// Runs [work], then closes the sheet with its result and the message [done],
+  /// if any. Or shows [error] and leaves the sheet as it was.
+  Future<void> _finish(
+    Future<TxnCategory?> Function() work, {
+    String? done,
+    required String error,
+    required String doing,
+  }) async {
+    // A second tap can come before the buttons are disabled.
+    if (_isBusy) return;
+    setState(() {
+      _isBusy = true;
+      _error = null;
+    });
+    try {
+      final result = await work();
+      if (!mounted) return;
+      if (done != null) showToast(context, done);
+      Navigator.pop(context, result);
+    } catch (exception, stack) {
+      reportError(exception, stack, doing);
       if (!mounted) return;
       setState(() {
-        _isSaving = false;
-        _hasFailed = true;
+        _isBusy = false;
+        _error = error;
       });
     }
   }
@@ -197,11 +228,41 @@ class _CategoryFormState extends ConsumerState<_CategoryForm> {
             ],
           ),
         ),
-        if (_hasFailed) ErrorNote(l.saveFailed),
+        if (_error case final error?) ErrorNote(error),
         AppButton(
           l.saveCategory,
-          _name!.text.trim().isEmpty || _isSaving ? null : _save,
+          _name!.text.trim().isEmpty || _isBusy ? null : _save,
         ),
+        if (edit != null && !edit.archived) _archiving(edit),
+      ],
+    );
+  }
+
+  Widget _archiving(TxnCategory edit) {
+    final l = context.l10n;
+    // Unknown for a moment only, when it cannot be archived yet.
+    final others = ref.watch(
+      categoriesProvider.select(
+        (all) => all.value?.any(
+          (c) => c.type == edit.type && c.id != edit.id && !c.archived,
+        ),
+      ),
+    );
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        AppButton(
+          l.archiveCategory,
+          others == true && !_isBusy ? () => _archive(edit) : null,
+          kind: AppButtonKind.quiet,
+          icon: 'archive',
+        ),
+        if (others == false)
+          Text(
+            l.onlyActiveCategory,
+            textAlign: TextAlign.center,
+            style: appText(13, 20, FontWeight.w400, context.tokens.ink2),
+          ),
       ],
     );
   }

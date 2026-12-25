@@ -1379,17 +1379,17 @@ abstract class AppLocalizations {
   /// **'تحويل بين محفظتين'**
   String get transferBetween;
 
-  /// رابط المحافظ المؤرشفة وعنوان صفحتها
+  /// رابط المحافظ أو الفئات المؤرشفة وعنوان ورقتها
   ///
   /// In ar, this message translates to:
   /// **'المؤرشفة'**
-  String get archivedWallets;
+  String get archivedItems;
 
-  /// No description provided for @restoreWallet.
+  /// No description provided for @restoreItem.
   ///
   /// In ar, this message translates to:
   /// **'استرجاع'**
-  String get restoreWallet;
+  String get restoreItem;
 
   /// No description provided for @restoreFailed.
   ///
@@ -1672,6 +1672,36 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'تم حذف الميزانية'**
   String get budgetDeleted;
+
+  /// No description provided for @categories.
+  ///
+  /// In ar, this message translates to:
+  /// **'الفئات'**
+  String get categories;
+
+  /// No description provided for @categoryTypes.
+  ///
+  /// In ar, this message translates to:
+  /// **'نوع الفئات'**
+  String get categoryTypes;
+
+  /// No description provided for @archiveCategory.
+  ///
+  /// In ar, this message translates to:
+  /// **'أرشفة الفئة'**
+  String get archiveCategory;
+
+  /// No description provided for @categoryArchived.
+  ///
+  /// In ar, this message translates to:
+  /// **'تمت أرشفة الفئة'**
+  String get categoryArchived;
+
+  /// No description provided for @onlyActiveCategory.
+  ///
+  /// In ar, this message translates to:
+  /// **'هذه فئتك الوحيدة المستخدمة من هذا النوع، فلا يمكن أرشفتها.'**
+  String get onlyActiveCategory;
 }
 
 class _AppLocalizationsDelegate

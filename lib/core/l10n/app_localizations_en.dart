@@ -725,10 +725,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get transferBetween => 'Transfer between wallets';
 
   @override
-  String get archivedWallets => 'Archived';
+  String get archivedItems => 'Archived';
 
   @override
-  String get restoreWallet => 'Restore';
+  String get restoreItem => 'Restore';
 
   @override
   String get restoreFailed => 'Could not restore it. Try again.';
@@ -903,4 +903,20 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get budgetDeleted => 'Budget deleted';
+
+  @override
+  String get categories => 'Categories';
+
+  @override
+  String get categoryTypes => 'Category type';
+
+  @override
+  String get archiveCategory => 'Archive category';
+
+  @override
+  String get categoryArchived => 'Category archived';
+
+  @override
+  String get onlyActiveCategory =>
+      'This is your only active category of this type, so it cannot be archived.';
 }

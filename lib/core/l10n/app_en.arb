@@ -214,8 +214,8 @@
   "walletSpent": "Spent this month {amount}",
   "walletNotSpent": "No spending this month",
   "transferBetween": "Transfer between wallets",
-  "archivedWallets": "Archived",
-  "restoreWallet": "Restore",
+  "archivedItems": "Archived",
+  "restoreItem": "Restore",
   "restoreFailed": "Could not restore it. Try again.",
   "currentBalance": "Current balance",
   "walletIn": "In this month",
@@ -262,5 +262,10 @@
   "deleteBudget": "Delete this budget",
   "deleteBudgetTitle": "Delete “{budget}”?",
   "deleteBudgetBody": "Your transactions stay. This cannot be undone.",
-  "budgetDeleted": "Budget deleted"
+  "budgetDeleted": "Budget deleted",
+  "categories": "Categories",
+  "categoryTypes": "Category type",
+  "archiveCategory": "Archive category",
+  "categoryArchived": "Category archived",
+  "onlyActiveCategory": "This is your only active category of this type, so it cannot be archived."
 }

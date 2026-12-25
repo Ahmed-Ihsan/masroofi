@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../domain/models.dart';
 import '../features/activity/activity_screen.dart';
 import '../features/budgets/budgets_screen.dart';
+import '../features/categories/categories_screen.dart';
 import '../features/home/home_screen.dart';
 import '../features/onboarding/currency_screen.dart';
 import '../features/onboarding/first_budget_screen.dart';
@@ -110,7 +111,7 @@ GoRouter buildRouter(Ref ref) {
         builder: (_, state) => TxnFormScreen(id: state.pathParameters['id']),
       ),
       GoRoute(path: '/budgets', builder: (_, _) => const BudgetsScreen()),
-      _placeholder('/categories'),
+      GoRoute(path: '/categories', builder: (_, _) => const CategoriesScreen()),
       _placeholder('/settings'),
       _placeholder('/privacy'),
     ],

@@ -122,7 +122,7 @@ class _WalletsScreenState extends ConsumerState<WalletsScreen> {
       if (data.archived.isNotEmpty)
         SliverToBoxAdapter(
           child: AppButton(
-            l.archivedWallets,
+            l.archivedItems,
             () => showArchivedWallets(context),
             kind: AppButtonKind.quiet,
             icon: 'archive',

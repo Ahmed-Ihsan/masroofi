@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:msrofy/data/category_repository.dart';
 import 'package:msrofy/data/db/database.dart';
 import 'package:msrofy/data/db/mappers.dart';
 import 'package:msrofy/domain/models.dart';
@@ -179,6 +180,94 @@ void main() {
       await tapSave(t);
       expect(result!.icon, 'dots');
       expect(result!.color, CategoryColor.gray);
+    });
+  });
+
+  group('archiving', () {
+    const archive = 'أرشفة الفئة';
+    const onlyOne =
+        'هذه فئتك الوحيدة المستخدمة من هذا النوع، فلا يمكن أرشفتها.';
+
+    bool canArchive(WidgetTester t) =>
+        t.widget<AppButton>(find.widgetWithText(AppButton, archive)).onTap !=
+        null;
+
+    Future<void> tapArchive(WidgetTester t) async {
+      await t.ensureVisible(find.text(archive));
+      await t.tap(find.text(archive));
+      await t.pumpAndSettle();
+    }
+
+    /// Leaves [key] as the only active one of its type.
+    Future<void> Function(AppDatabase) seedOnly(String key) => (db) async {
+      final all = await _all(db);
+      final type = all.singleWhere((c) => c.nameKey == key).type;
+      for (final c in all) {
+        if (c.type == type && c.nameKey != key) {
+          await CategoryRepository(db).setArchived(c.id, true);
+        }
+      }
+    };
+
+    testWidgets('closes the sheet, and drops what was not saved', (t) async {
+      await open(t, editKey: 'groceries');
+      await t.enterText(find.byType(TextField), 'السوق');
+      await t.pumpAndSettle();
+      await tapArchive(t);
+      expect(isClosed, isTrue);
+      expect(result, isNull);
+      expect(find.text('تمت أرشفة الفئة'), findsOneWidget);
+      final row = (await saved(t)).singleWhere((c) => c.nameKey == 'groceries');
+      expect(row.archived, isTrue);
+      expect(row.name, isNull);
+    });
+
+    testWidgets('is not offered for a new category', (t) async {
+      await open(t);
+      expect(find.text(archive), findsNothing);
+    });
+
+    testWidgets('is not possible for the last one of its type', (t) async {
+      await open(t, editKey: 'salary', seed: seedOnly('salary'));
+      expect(canArchive(t), isFalse);
+      expect(find.text(onlyOne), findsOneWidget);
+      // It can still be changed.
+      expect(canSave(t), isTrue);
+    });
+
+    testWidgets('depends on its own type only', (t) async {
+      await open(t, editKey: 'groceries', seed: seedOnly('salary'));
+      expect(canArchive(t), isTrue);
+      expect(find.text(onlyOne), findsNothing);
+    });
+
+    testWidgets('stays open with a message when it fails', (t) async {
+      await open(
+        t,
+        editKey: 'groceries',
+        seed: (db) => db.customStatement(
+          'CREATE TRIGGER fail BEFORE UPDATE ON categories '
+          "BEGIN SELECT RAISE(ABORT, 'disk full'); END",
+        ),
+      );
+      await tapArchive(t);
+      expect(t.takeException(), isNotNull);
+      expect(isClosed, isFalse);
+      expect(find.text('تعذّرت الأرشفة. حاول مرة أخرى.'), findsOneWidget);
+      expect(canArchive(t), isTrue);
+    });
+
+    testWidgets('explains itself on a small phone with the largest text', (
+      t,
+    ) async {
+      final semantics = t.ensureSemantics();
+      addTearDown(t.view.reset);
+      t.view
+        ..devicePixelRatio = 1
+        ..physicalSize = const Size(360, 640);
+      await open(t, textScale: 2, editKey: 'salary', seed: seedOnly('salary'));
+      await expectUsableToTheEnd(t);
+      semantics.dispose();
     });
   });
 

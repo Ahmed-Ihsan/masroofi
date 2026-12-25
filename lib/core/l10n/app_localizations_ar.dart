@@ -730,10 +730,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get transferBetween => 'تحويل بين محفظتين';
 
   @override
-  String get archivedWallets => 'المؤرشفة';
+  String get archivedItems => 'المؤرشفة';
 
   @override
-  String get restoreWallet => 'استرجاع';
+  String get restoreItem => 'استرجاع';
 
   @override
   String get restoreFailed => 'تعذّر الاسترجاع. حاول مرة أخرى.';
@@ -907,4 +907,20 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get budgetDeleted => 'تم حذف الميزانية';
+
+  @override
+  String get categories => 'الفئات';
+
+  @override
+  String get categoryTypes => 'نوع الفئات';
+
+  @override
+  String get archiveCategory => 'أرشفة الفئة';
+
+  @override
+  String get categoryArchived => 'تمت أرشفة الفئة';
+
+  @override
+  String get onlyActiveCategory =>
+      'هذه فئتك الوحيدة المستخدمة من هذا النوع، فلا يمكن أرشفتها.';
 }

@@ -4,6 +4,11 @@ import '../domain/models.dart';
 import 'db/database.dart';
 import 'db/mappers.dart';
 
+/// The change would leave no active category to record its type with.
+final class LastActiveCategoryException implements Exception {
+  const LastActiveCategoryException();
+}
+
 class CategoryRepository {
   CategoryRepository(this._db);
 
@@ -44,8 +49,25 @@ class CategoryRepository {
     }
   });
 
+  /// Throws a [LastActiveCategoryException] for the last active category of its
+  /// type.
   Future<void> setArchived(String id, bool archived) =>
-      (_db.update(_db.categories)..where((c) => c.id.equals(id))).write(
-        CategoriesCompanion(archived: Value(archived)),
-      );
+      _db.transaction(() async {
+        await (_db.update(_db.categories)..where((c) => c.id.equals(id))).write(
+          CategoriesCompanion(archived: Value(archived)),
+        );
+        if (archived && !await _hasActiveOfSameType(id)) {
+          throw const LastActiveCategoryException();
+        }
+      });
+
+  Future<bool> _hasActiveOfSameType(String id) async {
+    final type = _db.selectOnly(_db.categories)
+      ..addColumns([_db.categories.type])
+      ..where(_db.categories.id.equals(id));
+    final active = _db.select(_db.categories)
+      ..where((c) => c.type.isInQuery(type) & c.archived.not())
+      ..limit(1);
+    return await active.getSingleOrNull() != null;
+  }
 }
