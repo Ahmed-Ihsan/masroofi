@@ -10,6 +10,7 @@ import '../features/onboarding/first_budget_screen.dart';
 import '../features/onboarding/first_wallet_screen.dart';
 import '../features/onboarding/welcome_screen.dart';
 import '../features/placeholder_screen.dart';
+import '../features/stats/stats_screen.dart';
 import '../features/txn_form/txn_form_screen.dart';
 import '../ui/app_nav_bar.dart';
 import '../ui/toast.dart';
@@ -56,8 +57,12 @@ GoRouter buildRouter(Ref ref) {
               ),
             ],
           ),
-          for (final path in ['/stats', '/wallets'])
-            StatefulShellBranch(routes: [_placeholder(path)]),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(path: '/stats', builder: (_, _) => const StatsScreen()),
+            ],
+          ),
+          StatefulShellBranch(routes: [_placeholder('/wallets')]),
         ],
       ),
       GoRoute(

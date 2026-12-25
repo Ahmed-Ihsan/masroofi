@@ -618,4 +618,89 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get clearFilter => 'Clear filters';
+
+  @override
+  String get statsSubtitle => 'Where your money went';
+
+  @override
+  String get week => 'Week';
+
+  @override
+  String get month => 'Month';
+
+  @override
+  String get year => 'Year';
+
+  @override
+  String get previousPeriod => 'Previous period';
+
+  @override
+  String get nextPeriod => 'Next period';
+
+  @override
+  String get totalSpent => 'Total spent';
+
+  @override
+  String spentLess(String percent) {
+    return '$percent less';
+  }
+
+  @override
+  String spentMore(String percent) {
+    return '$percent more';
+  }
+
+  @override
+  String get spentSame => 'The same';
+
+  @override
+  String thanPeriod(String period) {
+    return 'than $period';
+  }
+
+  @override
+  String asPeriod(String period) {
+    return 'as $period';
+  }
+
+  @override
+  String firstDaysOf(int count, String period) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'the first $count days of $period',
+      one: 'the first day of $period',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get previousWeek => 'the previous week';
+
+  @override
+  String yearNamed(String year) {
+    return '$year';
+  }
+
+  @override
+  String get nothingToCompare => 'No earlier spending to compare with';
+
+  @override
+  String get averagePerDay => 'Average per day';
+
+  @override
+  String get spendingBreakdown => 'Spending breakdown';
+
+  @override
+  String get otherCategories => 'Other';
+
+  @override
+  String get listSeparator => ', ';
+
+  @override
+  String get noSpendingTitle => 'No spending in this period';
+
+  @override
+  String get noSpendingBody =>
+      'Choose another period, or tap + to add an expense.';
 }

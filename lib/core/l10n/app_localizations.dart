@@ -1210,6 +1210,138 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'مسح الفلترة'**
   String get clearFilter;
+
+  /// No description provided for @statsSubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'أين ذهب مصروفك'**
+  String get statsSubtitle;
+
+  /// No description provided for @week.
+  ///
+  /// In ar, this message translates to:
+  /// **'أسبوع'**
+  String get week;
+
+  /// No description provided for @month.
+  ///
+  /// In ar, this message translates to:
+  /// **'شهر'**
+  String get month;
+
+  /// No description provided for @year.
+  ///
+  /// In ar, this message translates to:
+  /// **'سنة'**
+  String get year;
+
+  /// زر السهم، لقارئ الشاشة
+  ///
+  /// In ar, this message translates to:
+  /// **'الفترة السابقة'**
+  String get previousPeriod;
+
+  /// زر السهم، لقارئ الشاشة
+  ///
+  /// In ar, this message translates to:
+  /// **'الفترة التالية'**
+  String get nextPeriod;
+
+  /// No description provided for @totalSpent.
+  ///
+  /// In ar, this message translates to:
+  /// **'إجمالي المصروف'**
+  String get totalSpent;
+
+  /// فوق thanPeriod
+  ///
+  /// In ar, this message translates to:
+  /// **'أقل بـ {percent}'**
+  String spentLess(String percent);
+
+  /// فوق thanPeriod
+  ///
+  /// In ar, this message translates to:
+  /// **'أكثر بـ {percent}'**
+  String spentMore(String percent);
+
+  /// فوق asPeriod
+  ///
+  /// In ar, this message translates to:
+  /// **'مثل'**
+  String get spentSame;
+
+  /// تحت spentLess أو spentMore
+  ///
+  /// In ar, this message translates to:
+  /// **'من {period}'**
+  String thanPeriod(String period);
+
+  /// تحت spentSame
+  ///
+  /// In ar, this message translates to:
+  /// **'{period}'**
+  String asPeriod(String period);
+
+  /// جزء من الفترة السابقة، بعد thanPeriod أو asPeriod
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, zero{{period}} one{أول يوم في {period}} two{أول يومين في {period}} few{أول {count} أيام في {period}} many{أول {count} يومًا في {period}} other{أول {count} يوم في {period}}}'**
+  String firstDaysOf(int count, String period);
+
+  /// داخل جملة المقارنة
+  ///
+  /// In ar, this message translates to:
+  /// **'الأسبوع السابق'**
+  String get previousWeek;
+
+  /// داخل جملة المقارنة
+  ///
+  /// In ar, this message translates to:
+  /// **'سنة {year}'**
+  String yearNamed(String year);
+
+  /// No description provided for @nothingToCompare.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يوجد مصروف سابق للمقارنة'**
+  String get nothingToCompare;
+
+  /// No description provided for @averagePerDay.
+  ///
+  /// In ar, this message translates to:
+  /// **'متوسط الصرف في اليوم'**
+  String get averagePerDay;
+
+  /// No description provided for @spendingBreakdown.
+  ///
+  /// In ar, this message translates to:
+  /// **'توزيع المصروف'**
+  String get spendingBreakdown;
+
+  /// بقية الفئات بعد أعلى خمس
+  ///
+  /// In ar, this message translates to:
+  /// **'أخرى'**
+  String get otherCategories;
+
+  /// بين أسماء الفئات
+  ///
+  /// In ar, this message translates to:
+  /// **'، '**
+  String get listSeparator;
+
+  /// No description provided for @noSpendingTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا مصروف في هذه الفترة'**
+  String get noSpendingTitle;
+
+  /// No description provided for @noSpendingBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر فترة أخرى، أو سجّل مصروفًا بزر +.'**
+  String get noSpendingBody;
 }
 
 class _AppLocalizationsDelegate

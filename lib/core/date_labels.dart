@@ -36,6 +36,10 @@ String _format(String pattern, LocalDate date, String lang) => DateFormat(
 /// "ديسمبر 2026"
 String monthYearLabel(LocalDate d, String lang) => _format('MMMM y', d, lang);
 
+/// "نوفمبر", with the year if it is not the one of [today].
+String monthLabel(LocalDate d, LocalDate today, String lang) =>
+    d.year == today.year ? _format('MMMM', d, lang) : monthYearLabel(d, lang);
+
 /// "اليوم", "أمس" or "الأربعاء 23 ديسمبر", with the year if it is another one.
 String dayLabel(LocalDate d, LocalDate today, AppLocalizations l) =>
     _dayLabel(d, today, l, _patterns(l.localeName).weekday);

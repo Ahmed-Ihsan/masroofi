@@ -62,6 +62,18 @@ void main() {
     });
   });
 
+  group('monthLabel', () {
+    test('is the name of the month in the current year', () {
+      expect(monthLabel(LocalDate(2026, 11, 1), today, 'ar'), 'نوفمبر');
+      expect(monthLabel(LocalDate(2026, 11, 1), today, 'en'), 'November');
+    });
+
+    test('has the year when it is another one', () {
+      expect(monthLabel(LocalDate(2025, 12, 1), today, 'ar'), 'ديسمبر 2025');
+      expect(monthLabel(LocalDate(2025, 12, 1), today, 'en'), 'December 2025');
+    });
+  });
+
   group('rangeLabel', () {
     void check(LocalDate start, LocalDate end, String arabic, String english) {
       final range = DateRange(start, end);

@@ -486,5 +486,96 @@
   "clearFilter": "مسح الفلترة",
   "@clearFilter": {
     "description": "يلغي البحث أيضًا"
-  }
+  },
+  "statsSubtitle": "أين ذهب مصروفك",
+  "week": "أسبوع",
+  "month": "شهر",
+  "year": "سنة",
+  "previousPeriod": "الفترة السابقة",
+  "@previousPeriod": {
+    "description": "زر السهم، لقارئ الشاشة"
+  },
+  "nextPeriod": "الفترة التالية",
+  "@nextPeriod": {
+    "description": "زر السهم، لقارئ الشاشة"
+  },
+  "totalSpent": "إجمالي المصروف",
+  "spentLess": "أقل بـ {percent}",
+  "@spentLess": {
+    "description": "فوق thanPeriod",
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "spentMore": "أكثر بـ {percent}",
+  "@spentMore": {
+    "description": "فوق thanPeriod",
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "spentSame": "مثل",
+  "@spentSame": {
+    "description": "فوق asPeriod"
+  },
+  "thanPeriod": "من {period}",
+  "@thanPeriod": {
+    "description": "تحت spentLess أو spentMore",
+    "placeholders": {
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "asPeriod": "{period}",
+  "@asPeriod": {
+    "description": "تحت spentSame",
+    "placeholders": {
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "firstDaysOf": "{count, plural, zero{{period}} one{أول يوم في {period}} two{أول يومين في {period}} few{أول {count} أيام في {period}} many{أول {count} يومًا في {period}} other{أول {count} يوم في {period}}}",
+  "@firstDaysOf": {
+    "description": "جزء من الفترة السابقة، بعد thanPeriod أو asPeriod",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "previousWeek": "الأسبوع السابق",
+  "@previousWeek": {
+    "description": "داخل جملة المقارنة"
+  },
+  "yearNamed": "سنة {year}",
+  "@yearNamed": {
+    "description": "داخل جملة المقارنة",
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "nothingToCompare": "لا يوجد مصروف سابق للمقارنة",
+  "averagePerDay": "متوسط الصرف في اليوم",
+  "spendingBreakdown": "توزيع المصروف",
+  "otherCategories": "أخرى",
+  "@otherCategories": {
+    "description": "بقية الفئات بعد أعلى خمس"
+  },
+  "listSeparator": "، ",
+  "@listSeparator": {
+    "description": "بين أسماء الفئات"
+  },
+  "noSpendingTitle": "لا مصروف في هذه الفترة",
+  "noSpendingBody": "اختر فترة أخرى، أو سجّل مصروفًا بزر +."
 }

@@ -620,4 +620,92 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get clearFilter => 'مسح الفلترة';
+
+  @override
+  String get statsSubtitle => 'أين ذهب مصروفك';
+
+  @override
+  String get week => 'أسبوع';
+
+  @override
+  String get month => 'شهر';
+
+  @override
+  String get year => 'سنة';
+
+  @override
+  String get previousPeriod => 'الفترة السابقة';
+
+  @override
+  String get nextPeriod => 'الفترة التالية';
+
+  @override
+  String get totalSpent => 'إجمالي المصروف';
+
+  @override
+  String spentLess(String percent) {
+    return 'أقل بـ $percent';
+  }
+
+  @override
+  String spentMore(String percent) {
+    return 'أكثر بـ $percent';
+  }
+
+  @override
+  String get spentSame => 'مثل';
+
+  @override
+  String thanPeriod(String period) {
+    return 'من $period';
+  }
+
+  @override
+  String asPeriod(String period) {
+    return '$period';
+  }
+
+  @override
+  String firstDaysOf(int count, String period) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'أول $count يوم في $period',
+      many: 'أول $count يومًا في $period',
+      few: 'أول $count أيام في $period',
+      two: 'أول يومين في $period',
+      one: 'أول يوم في $period',
+      zero: '$period',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get previousWeek => 'الأسبوع السابق';
+
+  @override
+  String yearNamed(String year) {
+    return 'سنة $year';
+  }
+
+  @override
+  String get nothingToCompare => 'لا يوجد مصروف سابق للمقارنة';
+
+  @override
+  String get averagePerDay => 'متوسط الصرف في اليوم';
+
+  @override
+  String get spendingBreakdown => 'توزيع المصروف';
+
+  @override
+  String get otherCategories => 'أخرى';
+
+  @override
+  String get listSeparator => '، ';
+
+  @override
+  String get noSpendingTitle => 'لا مصروف في هذه الفترة';
+
+  @override
+  String get noSpendingBody => 'اختر فترة أخرى، أو سجّل مصروفًا بزر +.';
 }
