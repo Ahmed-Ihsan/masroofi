@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:drift/drift.dart';
+import 'package:drift/isolate.dart';
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:msrofy/data/db/database.dart';
@@ -65,5 +66,29 @@ void main() {
 
   test('opens after being killed right after creating it', () async {
     await expectNextStartWorks(_KilledAfterCreating(NativeDatabase(file)));
+  });
+
+  test('creates and reopens a file in a background isolate', () async {
+    Future<Object?> pragma(AppDatabase db, String name) async =>
+        (await db.customSelect('PRAGMA $name').getSingle()).data[name];
+
+    // The app opens its database this way, in AppDatabase.open.
+    for (final start in ['first', 'second']) {
+      final db = AppDatabase(NativeDatabase.createInBackground(file));
+      expect(await db.select(db.settings).get(), hasLength(1), reason: start);
+      expect(
+        await db.select(db.categories).get(),
+        hasLength(17),
+        reason: start,
+      );
+      expect(await pragma(db, 'user_version'), db.schemaVersion);
+      expect(await pragma(db, 'foreign_keys'), 1);
+      // Not a SqliteException: the error comes from the other isolate.
+      await expectLater(
+        db.customStatement('INSERT INTO settings (id) VALUES (2)'),
+        throwsA(isA<DriftRemoteException>()),
+      );
+      await db.close();
+    }
   });
 }
