@@ -68,10 +68,15 @@ final settingsProvider = StreamProvider<AppSettings>(
   (ref) => ref.watch(settingsRepositoryProvider).watch(),
 );
 
-/// The latest settings, available at once.
+/// The latest settings, available at once. The last ones known are kept when
+/// they cannot be read.
+///
+/// Only the value is watched: rebuilding for an error makes Drift run the
+/// failed query again, which would repeat without end and freeze the app.
 final currentSettingsProvider = Provider<AppSettings>(
   (ref) =>
-      ref.watch(settingsProvider).value ?? ref.watch(initialSettingsProvider),
+      ref.watch(settingsProvider.select((settings) => settings.value)) ??
+      ref.watch(initialSettingsProvider),
 );
 
 /// What has been chosen in onboarding. Nothing is saved before its last step.

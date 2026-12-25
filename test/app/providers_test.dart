@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -20,6 +22,24 @@ Future<T> firstValue<T>(ProviderContainer c, StreamProvider<T> provider) {
   return c.read(provider.future);
 }
 
+/// Counts the failed reads of the settings. Listening to them instead would
+/// keep the stream from being paused, which hides the reads being repeated.
+final class _SettingsFailures extends ProviderObserver {
+  int count = 0;
+  void Function()? onTooMany;
+
+  @override
+  void didUpdateProvider(
+    ProviderObserverContext context,
+    Object? previousValue,
+    Object? newValue,
+  ) {
+    if (context.provider != settingsProvider) return;
+    if (newValue case AsyncValue(hasError: true)) count++;
+    if (count == 10) scheduleMicrotask(() => onTooMany?.call());
+  }
+}
+
 void main() {
   late AppDatabase db;
 
@@ -31,9 +51,11 @@ void main() {
   ProviderContainer container({
     AppSettings initial = const AppSettings(),
     DateTime Function()? now,
+    ProviderObserver? observer,
   }) {
     final container = ProviderContainer(
       retry: (_, _) => null,
+      observers: [?observer],
       overrides: [
         databaseProvider.overrideWithValue(db),
         initialSettingsProvider.overrideWithValue(initial),
@@ -71,6 +93,51 @@ void main() {
         initial: const AppSettings(currencyCode: 'USD', currencyDecimals: 2),
       );
       expect(c.read(activeCurrencyProvider), (code: 'USD', decimals: 2));
+    });
+  });
+
+  group('settings that cannot be read', () {
+    Future<void> hide() =>
+        db.customStatement('ALTER TABLE settings RENAME TO hidden');
+    Future<void> bringBack() =>
+        db.customStatement('ALTER TABLE hidden RENAME TO settings');
+
+    /// Uses the settings, and stops after a few failures: reading again without
+    /// end would hang the test.
+    void use(ProviderContainer c, _SettingsFailures failures) {
+      final subscription = c.listen(currentSettingsProvider, (_, _) {});
+      failures.onTooMany = subscription.close;
+    }
+
+    test('are read once, and the loaded ones are used', () async {
+      const loaded = AppSettings(currencyCode: 'USD', currencyDecimals: 2);
+      await hide();
+      final failures = _SettingsFailures();
+      final c = container(initial: loaded, observer: failures);
+      use(c, failures);
+      await pumpEventQueue();
+      expect(failures.count, 1);
+      expect(c.read(currentSettingsProvider), loaded);
+    });
+
+    test('keep their last value until they can be read again', () async {
+      final failures = _SettingsFailures();
+      final c = container(observer: failures);
+      use(c, failures);
+      final repository = c.read(settingsRepositoryProvider);
+      await repository.setCurrency(currencyByCode('SAR'));
+      await pumpEventQueue();
+
+      await hide();
+      db.markTablesUpdated([db.settings]);
+      await pumpEventQueue();
+      expect(failures.count, 1);
+      expect(c.read(currentSettingsProvider).currencyCode, 'SAR');
+
+      await bringBack();
+      await repository.update((s) => s.copyWith(theme: AppThemeMode.dark));
+      await pumpEventQueue();
+      expect(c.read(currentSettingsProvider).theme, AppThemeMode.dark);
     });
   });
 
