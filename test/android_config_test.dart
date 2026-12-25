@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:msrofy/features/lock/secure_window.dart';
@@ -89,16 +90,75 @@ void main() {
   });
 
   test('window themes use AppCompat with the app background', () {
-    for (final (qualifier, color) in [
-      ('values', '#EFF2E9'),
-      ('values-night', '#141612'),
-    ]) {
-      final styles = _read('$_main/res/$qualifier/styles.xml');
-      const parent = 'parent="Theme.AppCompat.DayNight.NoActionBar"';
-      expect(styles, contains('name="LaunchTheme" $parent'));
-      expect(styles, contains('name="NormalTheme" $parent'));
-      expect(_read('$_main/res/$qualifier/colors.xml'), contains(color));
+    final styles = _read('$_main/res/values/styles.xml');
+    const parent = 'parent="Theme.AppCompat.DayNight.NoActionBar"';
+    expect(styles, contains('name="LaunchTheme" $parent'));
+    expect(styles, contains('name="NormalTheme" $parent'));
+    expect(_read('$_main/res/values/colors.xml'), contains('#EFF2E9'));
+    expect(_read('$_main/res/values-night/colors.xml'), contains('#141612'));
+  });
+
+  test('the launcher icon is adaptive, with a layer for themed icons', () {
+    final icon = _read('$_main/res/mipmap-anydpi-v26/ic_launcher.xml');
+    expect(manifest, contains('android:icon="@mipmap/ic_launcher"'));
+    expect(
+      icon,
+      contains('<background android:drawable="@color/ic_launcher_background"'),
+    );
+    for (final layer in ['foreground', 'monochrome']) {
+      expect(
+        icon,
+        contains('<$layer android:drawable="@drawable/ic_launcher_$layer"'),
+      );
+      expect(
+        _read('$_main/res/drawable/ic_launcher_$layer.xml'),
+        contains('<vector'),
+      );
     }
+    expect(
+      _read('$_main/res/values/colors.xml'),
+      contains('name="ic_launcher_background">#C2F03C<'),
+    );
+  });
+
+  test('Android 7 has a launcher icon in every density', () {
+    for (final (density, size) in [
+      ('mdpi', 48),
+      ('hdpi', 72),
+      ('xhdpi', 96),
+      ('xxhdpi', 144),
+      ('xxxhdpi', 192),
+    ]) {
+      final png = File('$_main/res/mipmap-$density/ic_launcher.png')
+          .readAsBytesSync();
+      final header = ByteData.sublistView(png, 16, 24);
+      expect((header.getUint32(0), header.getUint32(4)), (size, size));
+    }
+  });
+
+  test('the start screen shows the logo on the icon background', () {
+    final before12 = _read('$_main/res/drawable/launch_background.xml');
+    expect(before12, contains('@color/ic_launcher_background'));
+    expect(before12, contains('@drawable/ic_launcher_foreground'));
+
+    final from12 = _read('$_main/res/values-v31/styles.xml');
+    expect(
+      from12,
+      contains(
+        'name="android:windowSplashScreenBackground">'
+        '@color/ic_launcher_background<',
+      ),
+    );
+    expect(
+      from12,
+      contains(
+        'name="android:windowSplashScreenAnimatedIcon">'
+        '@drawable/ic_launcher_foreground<',
+      ),
+    );
+    // Android prefers -night over -v31, so these would hide the start screen
+    // of Android 12 in the dark theme.
+    expect(File('$_main/res/values-night/styles.xml').existsSync(), isFalse);
   });
 
   test('app name is localized', () {
