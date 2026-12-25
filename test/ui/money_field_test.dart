@@ -165,6 +165,48 @@ void main() {
     expect(reported.last, 134567);
   });
 
+  testWidgets('backspace after a comma deletes the digit before it', (
+    tester,
+  ) async {
+    await pumpField(tester);
+    await type(tester, '1500');
+    await select(tester, 1, 1);
+    await type(tester, '2');
+    expect(value(tester).text, '12,500');
+    await backspace(tester);
+    expect(value(tester).text, '1,500');
+    expect(reported.last, 1500);
+
+    await select(tester, 2, 2);
+    await backspace(tester);
+    expect(value(tester).text, '500');
+    expect(reported.last, 500);
+  });
+
+  testWidgets('forward delete before a comma deletes the digit after it', (
+    tester,
+  ) async {
+    await pumpField(tester);
+    await type(tester, '1500');
+    await select(tester, 1, 1);
+    tester.testTextInput.updateEditingValue(
+      const TextEditingValue(
+        text: '1500',
+        selection: TextSelection.collapsed(offset: 1),
+      ),
+    );
+    await tester.pump();
+    expect(value(tester).text, '100');
+    expect(reported.last, 100);
+  });
+
+  testWidgets('the comma of Arabic keyboards is not dropped', (tester) async {
+    await pumpField(tester, settings: usd);
+    await type(tester, '1،5');
+    expect(reported.last, isNull);
+    expect(find.text('اكتب مبلغًا صحيحًا'), findsOneWidget);
+  });
+
   testWidgets('an empty field has no amount and no error', (tester) async {
     await pumpField(tester);
     await type(tester, '1');

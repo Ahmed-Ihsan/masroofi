@@ -126,23 +126,33 @@ class MoneyInputFormatter extends TextInputFormatter {
     TextEditingValue oldValue,
     TextEditingValue newValue,
   ) {
+    final wasGrouped = _isGrouped(oldValue.text);
+    if (wasGrouped && _deletesOnlyComma(oldValue, newValue)) {
+      return _regroup(_deleteNextDigit(oldValue, newValue));
+    }
+
     final text = _normalize(newValue.text);
     if (!_allowed.hasMatch(text)) return oldValue;
     if (!allowNegative && text.startsWith(_minus)) return oldValue;
 
-    final plain = text.replaceAll(',', '');
-    final grouped = _group(plain);
     final commasAreOurs =
         !text.contains(',') ||
-        text == grouped ||
-        (_isGrouped(oldValue.text) && _addsNoComma(oldValue, newValue));
-    final result = commasAreOurs ? grouped : text;
+        _isGrouped(text) ||
+        (wasGrouped && _addsNoComma(oldValue, newValue));
+    return commasAreOurs ? _regroup(newValue) : _withText(newValue, text);
+  }
 
+  /// [value] with its commas in the right places.
+  static TextEditingValue _regroup(TextEditingValue value) =>
+      _withText(value, _group(_normalize(value.text).replaceAll(',', '')));
+
+  /// [value] showing [result], which has the same digits.
+  static TextEditingValue _withText(TextEditingValue value, String result) {
     // The caret stays before the same digits, whatever commas are added.
-    final caret = newValue.selection.isValid
-        ? newValue.selection.end
-        : newValue.text.length;
-    final digitsAfter = _normalize(newValue.text.substring(caret))
+    final caret = value.selection.isValid
+        ? value.selection.end
+        : value.text.length;
+    final digitsAfter = _normalize(value.text.substring(caret))
         .replaceAll(',', '')
         .length;
     return TextEditingValue(
@@ -158,6 +168,8 @@ class MoneyInputFormatter extends TextInputFormatter {
           .replaceAll(_invisible, '')
           .replaceAll('\u066B', '.')
           .replaceAll('\u066C', ',')
+          // The comma of Arabic keyboards.
+          .replaceAll('\u060C', ',')
           .replaceAll('-', _minus);
 
   /// Groups the whole part of [plain], which has no commas.
@@ -191,6 +203,28 @@ class MoneyInputFormatter extends TextInputFormatter {
     }
     // Backspace or delete. Any other change cannot be explained: be careful.
     return selection.isCollapsed && text.length == before.text.length - 1;
+  }
+
+  static bool _deletesOnlyComma(
+    TextEditingValue before,
+    TextEditingValue after,
+  ) =>
+      before.selection.isValid &&
+      before.selection.isCollapsed &&
+      after.selection.isValid &&
+      after.text.length == before.text.length - 1 &&
+      after.text.replaceAll(',', '') == before.text.replaceAll(',', '');
+
+  /// The comma would come back at once, so the key deletes the digit behind
+  /// it: the one before for backspace, and the one after for delete.
+  static TextEditingValue _deleteNextDigit(
+    TextEditingValue before,
+    TextEditingValue after,
+  ) {
+    final caret = after.selection.end;
+    final isBackspace = caret < before.selection.end;
+    final start = isBackspace ? caret - 1 : caret;
+    return after.replaced(TextRange(start: start, end: start + 1), '');
   }
 
   /// The offset in [text] with [count] characters after it, commas aside.
