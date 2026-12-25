@@ -478,6 +478,27 @@ void main() {
       expect(find.text('تراجع'), findsOneWidget);
       semantics.dispose();
     });
+
+    testWidgets('cannot happen by scrolling with a screen reader', (t) async {
+      final semantics = t.ensureSemantics();
+      t.platformDispatcher.accessibilityFeaturesTestValue =
+          const FakeAccessibilityFeatures(accessibleNavigation: true);
+      await _pump(t);
+      final node = t.getSemantics(find.text(_coffee));
+      final data = node.getSemanticsData();
+      expect(data.hasAction(SemanticsAction.scrollLeft), isFalse);
+      expect(data.hasAction(SemanticsAction.scrollRight), isFalse);
+
+      node.owner!.performAction(
+        node.id,
+        SemanticsAction.customAction,
+        data.customSemanticsActionIds!.single,
+      );
+      await t.pumpAndSettle();
+      expect(find.text(_coffee), findsNothing);
+      expect(find.text('تراجع'), findsOneWidget);
+      semantics.dispose();
+    });
   });
 
   testWidgets('another tab does not lose the place in the list', (t) async {

@@ -171,33 +171,39 @@ class _GroupRow extends ConsumerWidget {
         top: isFirst ? _corner : Radius.zero,
         bottom: isLast ? _corner : Radius.zero,
       ),
-      child: dismissible ? _swipeable(context, ref, row) : row,
+      child: dismissible ? _deletable(context, ref, row) : row,
     );
   }
 
-  Widget _swipeable(BuildContext context, WidgetRef ref, Widget row) {
+  Widget _deletable(BuildContext context, WidgetRef ref, Widget row) {
     Future<bool> delete() => tryDeleteTxn(context, ref, txn);
 
     return MergeSemantics(
       child: Semantics(
-        // A swipe is not possible with a screen reader.
         customSemanticsActions: {
           CustomSemanticsAction(label: context.l10n.deleteTxn): delete,
         },
-        child: Dismissible(
-          key: ValueKey(txn.id),
-          // The row leaves with the transaction, when the list is read again.
-          confirmDismiss: (_) => delete(),
-          resizeDuration: null,
-          movementDuration: MediaQuery.disableAnimationsOf(context)
-              ? Duration.zero
-              : const Duration(milliseconds: 200),
-          background: const _DeleteBackground(AlignmentDirectional.centerStart),
-          secondaryBackground: const _DeleteBackground(
-            AlignmentDirectional.centerEnd,
-          ),
-          child: row,
-        ),
+        // To a screen reader, a row that can be swiped is one that scrolls, and
+        // scrolling it would delete it. The action above is enough there.
+        child: MediaQuery.accessibleNavigationOf(context)
+            ? row
+            : Dismissible(
+                key: ValueKey(txn.id),
+                // The row leaves with the transaction, when the list is read
+                // again.
+                confirmDismiss: (_) => delete(),
+                resizeDuration: null,
+                movementDuration: MediaQuery.disableAnimationsOf(context)
+                    ? Duration.zero
+                    : const Duration(milliseconds: 200),
+                background: const _DeleteBackground(
+                  AlignmentDirectional.centerStart,
+                ),
+                secondaryBackground: const _DeleteBackground(
+                  AlignmentDirectional.centerEnd,
+                ),
+                child: row,
+              ),
       ),
     );
   }
