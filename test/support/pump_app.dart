@@ -19,7 +19,8 @@ import 'usable.dart';
 /// `ar-IQ`), [brightness] and [textScale].
 ///
 /// The database is new and filled by [seed]. Without one there is no currency,
-/// so the app opens onboarding.
+/// so the app opens onboarding. [clock] is for tests where time goes on, in
+/// place of a fixed [now].
 Future<AppDatabase> pumpApp(
   WidgetTester t, {
   String location = '/',
@@ -28,6 +29,7 @@ Future<AppDatabase> pumpApp(
   double textScale = 1,
   Size size = const Size(390, 844),
   DateTime? now,
+  DateTime Function()? clock,
   Future<void> Function(AppDatabase)? seed,
 }) async {
   setPhone(
@@ -42,7 +44,7 @@ Future<AppDatabase> pumpApp(
   addTearDown(db.close);
   await seed?.call(db);
   final settings = await SettingsRepository(db).load();
-  final clock = now ?? DateTime(2026, 12, 25, 12);
+  final fixed = now ?? DateTime(2026, 12, 25, 12);
 
   await t.pumpWidget(
     ProviderScope(
@@ -52,7 +54,7 @@ Future<AppDatabase> pumpApp(
       overrides: [
         databaseProvider.overrideWithValue(db),
         initialSettingsProvider.overrideWithValue(settings),
-        nowProvider.overrideWithValue(() => clock),
+        nowProvider.overrideWithValue(clock ?? () => fixed),
       ],
       child: const MsrofyApp(),
     ),

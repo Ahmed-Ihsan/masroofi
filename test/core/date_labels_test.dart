@@ -14,6 +14,14 @@ void main() {
     expect(monthYearLabel(today, 'en'), 'December 2026');
   });
 
+  test('shortDayLabel leaves the weekday out', () {
+    expect(shortDayLabel(today, today, ar), 'اليوم');
+    expect(shortDayLabel(LocalDate(2026, 12, 24), today, ar), 'أمس');
+    expect(shortDayLabel(LocalDate(2026, 12, 23), today, ar), '23 ديسمبر');
+    expect(shortDayLabel(LocalDate(2026, 12, 23), today, en), 'December 23');
+    expect(shortDayLabel(LocalDate(2025, 12, 23), today, ar), '23 ديسمبر 2025');
+  });
+
   group('dayLabel', () {
     test('uses words for today and yesterday', () {
       expect(dayLabel(today, today, ar), 'اليوم');

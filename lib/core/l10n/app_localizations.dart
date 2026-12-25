@@ -544,6 +544,402 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'تعذّر الحفظ. حاول مرة أخرى.'**
   String get saveFailed;
+
+  /// زر في لوحة الأرقام، لقارئ الشاشة
+  ///
+  /// In ar, this message translates to:
+  /// **'مسح رقم'**
+  String get deleteDigit;
+
+  /// زر في لوحة الأرقام، لقارئ الشاشة
+  ///
+  /// In ar, this message translates to:
+  /// **'فاصلة عشرية'**
+  String get decimalPoint;
+
+  /// No description provided for @newTxn.
+  ///
+  /// In ar, this message translates to:
+  /// **'حركة جديدة'**
+  String get newTxn;
+
+  /// No description provided for @editTxn.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعديل الحركة'**
+  String get editTxn;
+
+  /// زر الحذف، لقارئ الشاشة
+  ///
+  /// In ar, this message translates to:
+  /// **'حذف الحركة'**
+  String get deleteTxn;
+
+  /// No description provided for @txnNotFound.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم نجد هذه الحركة'**
+  String get txnNotFound;
+
+  /// مجموعة النوع، لقارئ الشاشة
+  ///
+  /// In ar, this message translates to:
+  /// **'نوع الحركة'**
+  String get txnType;
+
+  /// نوع الحركة
+  ///
+  /// In ar, this message translates to:
+  /// **'مصروف'**
+  String get expense;
+
+  /// نوع الحركة
+  ///
+  /// In ar, this message translates to:
+  /// **'دخل'**
+  String get income;
+
+  /// No description provided for @category.
+  ///
+  /// In ar, this message translates to:
+  /// **'الفئة'**
+  String get category;
+
+  /// يفتح كل الفئات
+  ///
+  /// In ar, this message translates to:
+  /// **'الكل'**
+  String get allShort;
+
+  /// No description provided for @allCategories.
+  ///
+  /// In ar, this message translates to:
+  /// **'كل الفئات'**
+  String get allCategories;
+
+  /// No description provided for @wallet.
+  ///
+  /// In ar, this message translates to:
+  /// **'المحفظة'**
+  String get wallet;
+
+  /// No description provided for @date.
+  ///
+  /// In ar, this message translates to:
+  /// **'التاريخ'**
+  String get date;
+
+  /// No description provided for @note.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملاحظة'**
+  String get note;
+
+  /// No description provided for @fromWallet.
+  ///
+  /// In ar, this message translates to:
+  /// **'من محفظة'**
+  String get fromWallet;
+
+  /// No description provided for @toWallet.
+  ///
+  /// In ar, this message translates to:
+  /// **'إلى محفظة'**
+  String get toWallet;
+
+  /// زر في التحويل، لقارئ الشاشة
+  ///
+  /// In ar, this message translates to:
+  /// **'اعكس المحفظتين'**
+  String get swapWallets;
+
+  /// No description provided for @needSecondWallet.
+  ///
+  /// In ar, this message translates to:
+  /// **'التحويل يحتاج محفظتين.'**
+  String get needSecondWallet;
+
+  /// No description provided for @addSecondWallet.
+  ///
+  /// In ar, this message translates to:
+  /// **'أضف محفظة ثانية'**
+  String get addSecondWallet;
+
+  /// No description provided for @save.
+  ///
+  /// In ar, this message translates to:
+  /// **'حفظ'**
+  String get save;
+
+  /// No description provided for @saveChanges.
+  ///
+  /// In ar, this message translates to:
+  /// **'حفظ التعديل'**
+  String get saveChanges;
+
+  /// No description provided for @saveTransfer.
+  ///
+  /// In ar, this message translates to:
+  /// **'حفظ التحويل'**
+  String get saveTransfer;
+
+  /// No description provided for @saved.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم الحفظ'**
+  String get saved;
+
+  /// No description provided for @deleteFailed.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر الحذف. حاول مرة أخرى.'**
+  String get deleteFailed;
+
+  /// No description provided for @undoFailed.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر التراجع عن الحذف.'**
+  String get undoFailed;
+
+  /// No description provided for @txnDeleted.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم حذف الحركة'**
+  String get txnDeleted;
+
+  /// No description provided for @undo.
+  ///
+  /// In ar, this message translates to:
+  /// **'تراجع'**
+  String get undo;
+
+  /// No description provided for @discardTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تجاهل التعديلات؟'**
+  String get discardTitle;
+
+  /// No description provided for @discardBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'لن يُحفظ ما غيّرته في هذه الصفحة.'**
+  String get discardBody;
+
+  /// No description provided for @discard.
+  ///
+  /// In ar, this message translates to:
+  /// **'تجاهل'**
+  String get discard;
+
+  /// No description provided for @keepEditing.
+  ///
+  /// In ar, this message translates to:
+  /// **'متابعة التعديل'**
+  String get keepEditing;
+
+  /// اسم ميزانية فئة داخل التنبيه
+  ///
+  /// In ar, this message translates to:
+  /// **'ميزانية {category}'**
+  String budgetOfCategory(String category);
+
+  /// اسم الميزانية العامة داخل التنبيه
+  ///
+  /// In ar, this message translates to:
+  /// **'ميزانية الشهر'**
+  String get budgetOfMonth;
+
+  /// No description provided for @budgetNear.
+  ///
+  /// In ar, this message translates to:
+  /// **'صرفت {percent} من {budget}'**
+  String budgetNear(String percent, String budget);
+
+  /// No description provided for @budgetReached.
+  ///
+  /// In ar, this message translates to:
+  /// **'وصلت إلى حد {budget}'**
+  String budgetReached(String budget);
+
+  /// No description provided for @budgetOver.
+  ///
+  /// In ar, this message translates to:
+  /// **'تجاوزت {budget} بـ {amount}'**
+  String budgetOver(String budget, String amount);
+
+  /// زر في تنبيه الميزانية يفتح الميزانيات
+  ///
+  /// In ar, this message translates to:
+  /// **'الميزانية'**
+  String get budgetLink;
+
+  /// No description provided for @newCategory.
+  ///
+  /// In ar, this message translates to:
+  /// **'فئة جديدة'**
+  String get newCategory;
+
+  /// No description provided for @editCategory.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعديل الفئة'**
+  String get editCategory;
+
+  /// No description provided for @name.
+  ///
+  /// In ar, this message translates to:
+  /// **'الاسم'**
+  String get name;
+
+  /// No description provided for @icon.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأيقونة'**
+  String get icon;
+
+  /// No description provided for @saveCategory.
+  ///
+  /// In ar, this message translates to:
+  /// **'حفظ الفئة'**
+  String get saveCategory;
+
+  /// No description provided for @iconCoffee.
+  ///
+  /// In ar, this message translates to:
+  /// **'قهوة'**
+  String get iconCoffee;
+
+  /// No description provided for @iconFood.
+  ///
+  /// In ar, this message translates to:
+  /// **'مطعم'**
+  String get iconFood;
+
+  /// No description provided for @iconCart.
+  ///
+  /// In ar, this message translates to:
+  /// **'سلة'**
+  String get iconCart;
+
+  /// No description provided for @iconBag.
+  ///
+  /// In ar, this message translates to:
+  /// **'حقيبة'**
+  String get iconBag;
+
+  /// No description provided for @iconCar.
+  ///
+  /// In ar, this message translates to:
+  /// **'سيارة'**
+  String get iconCar;
+
+  /// No description provided for @iconBuilding.
+  ///
+  /// In ar, this message translates to:
+  /// **'مبنى'**
+  String get iconBuilding;
+
+  /// No description provided for @iconEducation.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعليم'**
+  String get iconEducation;
+
+  /// No description provided for @iconGames.
+  ///
+  /// In ar, this message translates to:
+  /// **'ألعاب'**
+  String get iconGames;
+
+  /// No description provided for @iconGift.
+  ///
+  /// In ar, this message translates to:
+  /// **'هدية'**
+  String get iconGift;
+
+  /// No description provided for @iconHealth.
+  ///
+  /// In ar, this message translates to:
+  /// **'صحة'**
+  String get iconHealth;
+
+  /// No description provided for @iconPhone.
+  ///
+  /// In ar, this message translates to:
+  /// **'هاتف'**
+  String get iconPhone;
+
+  /// No description provided for @iconLaptop.
+  ///
+  /// In ar, this message translates to:
+  /// **'حاسوب'**
+  String get iconLaptop;
+
+  /// أيقونة فئة جاهزة ليست بين الخيارات
+  ///
+  /// In ar, this message translates to:
+  /// **'الأيقونة الحالية'**
+  String get iconCurrent;
+
+  /// No description provided for @colorBlue.
+  ///
+  /// In ar, this message translates to:
+  /// **'أزرق'**
+  String get colorBlue;
+
+  /// No description provided for @colorOrange.
+  ///
+  /// In ar, this message translates to:
+  /// **'برتقالي'**
+  String get colorOrange;
+
+  /// No description provided for @colorAqua.
+  ///
+  /// In ar, this message translates to:
+  /// **'فيروزي'**
+  String get colorAqua;
+
+  /// No description provided for @colorYellow.
+  ///
+  /// In ar, this message translates to:
+  /// **'أصفر'**
+  String get colorYellow;
+
+  /// No description provided for @colorPink.
+  ///
+  /// In ar, this message translates to:
+  /// **'وردي'**
+  String get colorPink;
+
+  /// No description provided for @colorGreen.
+  ///
+  /// In ar, this message translates to:
+  /// **'أخضر'**
+  String get colorGreen;
+
+  /// No description provided for @colorViolet.
+  ///
+  /// In ar, this message translates to:
+  /// **'بنفسجي'**
+  String get colorViolet;
+
+  /// No description provided for @colorRed.
+  ///
+  /// In ar, this message translates to:
+  /// **'أحمر'**
+  String get colorRed;
+
+  /// No description provided for @colorGray.
+  ///
+  /// In ar, this message translates to:
+  /// **'رمادي'**
+  String get colorGray;
+
+  /// No description provided for @noteLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب ما يذكّرك بهذه الحركة'**
+  String get noteLabel;
 }
 
 class _AppLocalizationsDelegate

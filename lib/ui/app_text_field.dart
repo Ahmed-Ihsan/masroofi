@@ -11,6 +11,7 @@ class AppTextField extends StatelessWidget {
     required this.label,
     required this.controller,
     this.onChanged,
+    this.onSubmitted,
     this.hint,
     this.helper,
     this.error,
@@ -20,11 +21,17 @@ class AppTextField extends StatelessWidget {
     this.textAlign = TextAlign.start,
     this.keyboardType,
     this.inputFormatters,
+    this.onSheet = false,
+    this.autofocus = false,
+    this.maxLines = 1,
   });
 
   final String label;
   final TextEditingController controller;
   final ValueChanged<String>? onChanged;
+
+  /// Called by the "done" key of the keyboard.
+  final ValueChanged<String>? onSubmitted;
 
   /// Shown in the field while it is empty.
   final String? hint;
@@ -43,6 +50,13 @@ class AppTextField extends StatelessWidget {
   final TextInputType? keyboardType;
   final List<TextInputFormatter>? inputFormatters;
 
+  /// Whether it is on a bottom sheet, which needs a background that stands out.
+  final bool onSheet;
+  final bool autofocus;
+
+  /// It grows with its text up to this height.
+  final int maxLines;
+
   @override
   Widget build(BuildContext context) {
     final tokens = context.tokens;
@@ -57,14 +71,18 @@ class AppTextField extends StatelessWidget {
           TextField(
             controller: controller,
             onChanged: onChanged,
+            onSubmitted: onSubmitted,
             style: style,
             textDirection: textDirection,
             textAlign: textAlign,
             keyboardType: keyboardType,
             inputFormatters: inputFormatters,
+            autofocus: autofocus,
+            minLines: 1,
+            maxLines: maxLines,
             decoration: InputDecoration(
               filled: true,
-              fillColor: tokens.s1,
+              fillColor: onSheet ? tokens.sheetField : tokens.s1,
               hoverColor: Colors.transparent,
               hintText: hint,
               hintStyle: style.copyWith(color: tokens.ink2),

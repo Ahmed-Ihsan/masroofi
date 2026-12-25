@@ -59,6 +59,7 @@ class AppTokens extends ThemeExtension<AppTokens> {
     required this.onDangerButton,
     required this.sheet,
     required this.sheetHandle,
+    required this.sheetField,
     required this.shadow,
     required this._categories,
   });
@@ -96,6 +97,9 @@ class AppTokens extends ThemeExtension<AppTokens> {
   final Color onDangerButton;
   final Color sheet;
   final Color sheetHandle;
+
+  /// A text field on a sheet.
+  final Color sheetField;
   final BoxShadow shadow;
 
   final Map<CategoryColor, Color> _categories;
@@ -194,6 +198,7 @@ class AppTokens extends ThemeExtension<AppTokens> {
     onDangerButton: Color(0xFF2B0A05),
     sheet: Color(0xFF1B1F17),
     sheetHandle: Color(0xFF4A5141),
+    sheetField: Color(0xFF2C3126),
     shadow: BoxShadow(
       color: Color(0x73000000),
       offset: Offset(0, 12),
@@ -260,6 +265,7 @@ class AppTokens extends ThemeExtension<AppTokens> {
     onDangerButton: Color(0xFFFFFFFF),
     sheet: Color(0xFFEFF2E9),
     sheetHandle: Color(0xFFB9C2AA),
+    sheetField: Color(0xFFFFFFFF),
     shadow: BoxShadow(
       color: Color(0x29283814),
       offset: Offset(0, 12),

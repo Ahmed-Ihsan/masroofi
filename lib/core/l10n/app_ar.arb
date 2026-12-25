@@ -183,5 +183,139 @@
   },
   "startUsing": "ابدأ الاستخدام",
   "skipNow": "تخطَّ الآن",
-  "saveFailed": "تعذّر الحفظ. حاول مرة أخرى."
+  "saveFailed": "تعذّر الحفظ. حاول مرة أخرى.",
+  "deleteDigit": "مسح رقم",
+  "@deleteDigit": {
+    "description": "زر في لوحة الأرقام، لقارئ الشاشة"
+  },
+  "decimalPoint": "فاصلة عشرية",
+  "@decimalPoint": {
+    "description": "زر في لوحة الأرقام، لقارئ الشاشة"
+  },
+  "newTxn": "حركة جديدة",
+  "editTxn": "تعديل الحركة",
+  "deleteTxn": "حذف الحركة",
+  "@deleteTxn": {
+    "description": "زر الحذف، لقارئ الشاشة"
+  },
+  "txnNotFound": "لم نجد هذه الحركة",
+  "txnType": "نوع الحركة",
+  "@txnType": {
+    "description": "مجموعة النوع، لقارئ الشاشة"
+  },
+  "expense": "مصروف",
+  "@expense": {
+    "description": "نوع الحركة"
+  },
+  "income": "دخل",
+  "@income": {
+    "description": "نوع الحركة"
+  },
+  "category": "الفئة",
+  "allShort": "الكل",
+  "@allShort": {
+    "description": "يفتح كل الفئات"
+  },
+  "allCategories": "كل الفئات",
+  "wallet": "المحفظة",
+  "date": "التاريخ",
+  "note": "ملاحظة",
+  "fromWallet": "من محفظة",
+  "toWallet": "إلى محفظة",
+  "swapWallets": "اعكس المحفظتين",
+  "@swapWallets": {
+    "description": "زر في التحويل، لقارئ الشاشة"
+  },
+  "needSecondWallet": "التحويل يحتاج محفظتين.",
+  "addSecondWallet": "أضف محفظة ثانية",
+  "save": "حفظ",
+  "saveChanges": "حفظ التعديل",
+  "saveTransfer": "حفظ التحويل",
+  "saved": "تم الحفظ",
+  "deleteFailed": "تعذّر الحذف. حاول مرة أخرى.",
+  "undoFailed": "تعذّر التراجع عن الحذف.",
+  "txnDeleted": "تم حذف الحركة",
+  "undo": "تراجع",
+  "discardTitle": "تجاهل التعديلات؟",
+  "discardBody": "لن يُحفظ ما غيّرته في هذه الصفحة.",
+  "discard": "تجاهل",
+  "keepEditing": "متابعة التعديل",
+  "budgetOfCategory": "ميزانية {category}",
+  "@budgetOfCategory": {
+    "description": "اسم ميزانية فئة داخل التنبيه",
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetOfMonth": "ميزانية الشهر",
+  "@budgetOfMonth": {
+    "description": "اسم الميزانية العامة داخل التنبيه"
+  },
+  "budgetNear": "صرفت {percent} من {budget}",
+  "@budgetNear": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      },
+      "budget": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetReached": "وصلت إلى حد {budget}",
+  "@budgetReached": {
+    "placeholders": {
+      "budget": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetOver": "تجاوزت {budget} بـ {amount}",
+  "@budgetOver": {
+    "placeholders": {
+      "budget": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetLink": "الميزانية",
+  "@budgetLink": {
+    "description": "زر في تنبيه الميزانية يفتح الميزانيات"
+  },
+  "newCategory": "فئة جديدة",
+  "editCategory": "تعديل الفئة",
+  "name": "الاسم",
+  "icon": "الأيقونة",
+  "saveCategory": "حفظ الفئة",
+  "iconCoffee": "قهوة",
+  "iconFood": "مطعم",
+  "iconCart": "سلة",
+  "iconBag": "حقيبة",
+  "iconCar": "سيارة",
+  "iconBuilding": "مبنى",
+  "iconEducation": "تعليم",
+  "iconGames": "ألعاب",
+  "iconGift": "هدية",
+  "iconHealth": "صحة",
+  "iconPhone": "هاتف",
+  "iconLaptop": "حاسوب",
+  "iconCurrent": "الأيقونة الحالية",
+  "@iconCurrent": {
+    "description": "أيقونة فئة جاهزة ليست بين الخيارات"
+  },
+  "colorBlue": "أزرق",
+  "colorOrange": "برتقالي",
+  "colorAqua": "فيروزي",
+  "colorYellow": "أصفر",
+  "colorPink": "وردي",
+  "colorGreen": "أخضر",
+  "colorViolet": "بنفسجي",
+  "colorRed": "أحمر",
+  "colorGray": "رمادي",
+  "noteLabel": "اكتب ما يذكّرك بهذه الحركة"
 }

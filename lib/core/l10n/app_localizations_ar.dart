@@ -249,4 +249,210 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get saveFailed => 'تعذّر الحفظ. حاول مرة أخرى.';
+
+  @override
+  String get deleteDigit => 'مسح رقم';
+
+  @override
+  String get decimalPoint => 'فاصلة عشرية';
+
+  @override
+  String get newTxn => 'حركة جديدة';
+
+  @override
+  String get editTxn => 'تعديل الحركة';
+
+  @override
+  String get deleteTxn => 'حذف الحركة';
+
+  @override
+  String get txnNotFound => 'لم نجد هذه الحركة';
+
+  @override
+  String get txnType => 'نوع الحركة';
+
+  @override
+  String get expense => 'مصروف';
+
+  @override
+  String get income => 'دخل';
+
+  @override
+  String get category => 'الفئة';
+
+  @override
+  String get allShort => 'الكل';
+
+  @override
+  String get allCategories => 'كل الفئات';
+
+  @override
+  String get wallet => 'المحفظة';
+
+  @override
+  String get date => 'التاريخ';
+
+  @override
+  String get note => 'ملاحظة';
+
+  @override
+  String get fromWallet => 'من محفظة';
+
+  @override
+  String get toWallet => 'إلى محفظة';
+
+  @override
+  String get swapWallets => 'اعكس المحفظتين';
+
+  @override
+  String get needSecondWallet => 'التحويل يحتاج محفظتين.';
+
+  @override
+  String get addSecondWallet => 'أضف محفظة ثانية';
+
+  @override
+  String get save => 'حفظ';
+
+  @override
+  String get saveChanges => 'حفظ التعديل';
+
+  @override
+  String get saveTransfer => 'حفظ التحويل';
+
+  @override
+  String get saved => 'تم الحفظ';
+
+  @override
+  String get deleteFailed => 'تعذّر الحذف. حاول مرة أخرى.';
+
+  @override
+  String get undoFailed => 'تعذّر التراجع عن الحذف.';
+
+  @override
+  String get txnDeleted => 'تم حذف الحركة';
+
+  @override
+  String get undo => 'تراجع';
+
+  @override
+  String get discardTitle => 'تجاهل التعديلات؟';
+
+  @override
+  String get discardBody => 'لن يُحفظ ما غيّرته في هذه الصفحة.';
+
+  @override
+  String get discard => 'تجاهل';
+
+  @override
+  String get keepEditing => 'متابعة التعديل';
+
+  @override
+  String budgetOfCategory(String category) {
+    return 'ميزانية $category';
+  }
+
+  @override
+  String get budgetOfMonth => 'ميزانية الشهر';
+
+  @override
+  String budgetNear(String percent, String budget) {
+    return 'صرفت $percent من $budget';
+  }
+
+  @override
+  String budgetReached(String budget) {
+    return 'وصلت إلى حد $budget';
+  }
+
+  @override
+  String budgetOver(String budget, String amount) {
+    return 'تجاوزت $budget بـ $amount';
+  }
+
+  @override
+  String get budgetLink => 'الميزانية';
+
+  @override
+  String get newCategory => 'فئة جديدة';
+
+  @override
+  String get editCategory => 'تعديل الفئة';
+
+  @override
+  String get name => 'الاسم';
+
+  @override
+  String get icon => 'الأيقونة';
+
+  @override
+  String get saveCategory => 'حفظ الفئة';
+
+  @override
+  String get iconCoffee => 'قهوة';
+
+  @override
+  String get iconFood => 'مطعم';
+
+  @override
+  String get iconCart => 'سلة';
+
+  @override
+  String get iconBag => 'حقيبة';
+
+  @override
+  String get iconCar => 'سيارة';
+
+  @override
+  String get iconBuilding => 'مبنى';
+
+  @override
+  String get iconEducation => 'تعليم';
+
+  @override
+  String get iconGames => 'ألعاب';
+
+  @override
+  String get iconGift => 'هدية';
+
+  @override
+  String get iconHealth => 'صحة';
+
+  @override
+  String get iconPhone => 'هاتف';
+
+  @override
+  String get iconLaptop => 'حاسوب';
+
+  @override
+  String get iconCurrent => 'الأيقونة الحالية';
+
+  @override
+  String get colorBlue => 'أزرق';
+
+  @override
+  String get colorOrange => 'برتقالي';
+
+  @override
+  String get colorAqua => 'فيروزي';
+
+  @override
+  String get colorYellow => 'أصفر';
+
+  @override
+  String get colorPink => 'وردي';
+
+  @override
+  String get colorGreen => 'أخضر';
+
+  @override
+  String get colorViolet => 'بنفسجي';
+
+  @override
+  String get colorRed => 'أحمر';
+
+  @override
+  String get colorGray => 'رمادي';
+
+  @override
+  String get noteLabel => 'اكتب ما يذكّرك بهذه الحركة';
 }

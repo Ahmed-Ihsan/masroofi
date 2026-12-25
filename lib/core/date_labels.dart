@@ -37,13 +37,25 @@ String _format(String pattern, LocalDate date, String lang) => DateFormat(
 String monthYearLabel(LocalDate d, String lang) => _format('MMMM y', d, lang);
 
 /// "اليوم", "أمس" or "الأربعاء 23 ديسمبر", with the year if it is another one.
-String dayLabel(LocalDate d, LocalDate today, AppLocalizations l) {
+String dayLabel(LocalDate d, LocalDate today, AppLocalizations l) =>
+    _dayLabel(d, today, l, _patterns(l.localeName).weekday);
+
+/// [dayLabel] without the weekday, for small buttons: "23 ديسمبر".
+String shortDayLabel(LocalDate d, LocalDate today, AppLocalizations l) =>
+    _dayLabel(d, today, l, '');
+
+String _dayLabel(
+  LocalDate d,
+  LocalDate today,
+  AppLocalizations l,
+  String weekday,
+) {
   if (d == today) return l.today;
   if (d == today.addDays(-1)) return l.yesterday;
   final lang = l.localeName;
   final patterns = _patterns(lang);
   final date = d.year == today.year ? patterns.day : patterns.dayYear;
-  return _format('${patterns.weekday}$date', d, lang);
+  return _format('$weekday$date', d, lang);
 }
 
 /// "من 25 إلى 31 ديسمبر". The years are shown only when they differ.

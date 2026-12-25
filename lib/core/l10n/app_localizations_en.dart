@@ -250,4 +250,210 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get saveFailed => 'Couldn\'t save. Try again.';
+
+  @override
+  String get deleteDigit => 'Delete digit';
+
+  @override
+  String get decimalPoint => 'Decimal point';
+
+  @override
+  String get newTxn => 'New transaction';
+
+  @override
+  String get editTxn => 'Edit transaction';
+
+  @override
+  String get deleteTxn => 'Delete transaction';
+
+  @override
+  String get txnNotFound => 'This transaction no longer exists';
+
+  @override
+  String get txnType => 'Transaction type';
+
+  @override
+  String get expense => 'Expense';
+
+  @override
+  String get income => 'Income';
+
+  @override
+  String get category => 'Category';
+
+  @override
+  String get allShort => 'All';
+
+  @override
+  String get allCategories => 'All categories';
+
+  @override
+  String get wallet => 'Wallet';
+
+  @override
+  String get date => 'Date';
+
+  @override
+  String get note => 'Note';
+
+  @override
+  String get fromWallet => 'From wallet';
+
+  @override
+  String get toWallet => 'To wallet';
+
+  @override
+  String get swapWallets => 'Swap wallets';
+
+  @override
+  String get needSecondWallet => 'A transfer needs two wallets.';
+
+  @override
+  String get addSecondWallet => 'Add a second wallet';
+
+  @override
+  String get save => 'Save';
+
+  @override
+  String get saveChanges => 'Save changes';
+
+  @override
+  String get saveTransfer => 'Save transfer';
+
+  @override
+  String get saved => 'Saved';
+
+  @override
+  String get deleteFailed => 'Couldn\'t delete. Try again.';
+
+  @override
+  String get undoFailed => 'Couldn\'t undo the deletion.';
+
+  @override
+  String get txnDeleted => 'Transaction deleted';
+
+  @override
+  String get undo => 'Undo';
+
+  @override
+  String get discardTitle => 'Discard changes?';
+
+  @override
+  String get discardBody => 'What you changed on this page won\'t be saved.';
+
+  @override
+  String get discard => 'Discard';
+
+  @override
+  String get keepEditing => 'Keep editing';
+
+  @override
+  String budgetOfCategory(String category) {
+    return '$category budget';
+  }
+
+  @override
+  String get budgetOfMonth => 'monthly budget';
+
+  @override
+  String budgetNear(String percent, String budget) {
+    return 'You\'ve spent $percent of your $budget';
+  }
+
+  @override
+  String budgetReached(String budget) {
+    return 'You\'ve reached the limit of your $budget';
+  }
+
+  @override
+  String budgetOver(String budget, String amount) {
+    return 'You\'re $amount over your $budget';
+  }
+
+  @override
+  String get budgetLink => 'Budget';
+
+  @override
+  String get newCategory => 'New category';
+
+  @override
+  String get editCategory => 'Edit category';
+
+  @override
+  String get name => 'Name';
+
+  @override
+  String get icon => 'Icon';
+
+  @override
+  String get saveCategory => 'Save category';
+
+  @override
+  String get iconCoffee => 'Coffee';
+
+  @override
+  String get iconFood => 'Restaurant';
+
+  @override
+  String get iconCart => 'Basket';
+
+  @override
+  String get iconBag => 'Bag';
+
+  @override
+  String get iconCar => 'Car';
+
+  @override
+  String get iconBuilding => 'Building';
+
+  @override
+  String get iconEducation => 'Education';
+
+  @override
+  String get iconGames => 'Games';
+
+  @override
+  String get iconGift => 'Gift';
+
+  @override
+  String get iconHealth => 'Health';
+
+  @override
+  String get iconPhone => 'Phone';
+
+  @override
+  String get iconLaptop => 'Laptop';
+
+  @override
+  String get iconCurrent => 'Current icon';
+
+  @override
+  String get colorBlue => 'Blue';
+
+  @override
+  String get colorOrange => 'Orange';
+
+  @override
+  String get colorAqua => 'Turquoise';
+
+  @override
+  String get colorYellow => 'Yellow';
+
+  @override
+  String get colorPink => 'Pink';
+
+  @override
+  String get colorGreen => 'Green';
+
+  @override
+  String get colorViolet => 'Violet';
+
+  @override
+  String get colorRed => 'Red';
+
+  @override
+  String get colorGray => 'Gray';
+
+  @override
+  String get noteLabel => 'Something to remember it by';
 }

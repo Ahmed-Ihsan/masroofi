@@ -29,6 +29,9 @@ class TxnRepository {
 
   $TransactionsTable get _txns => _db.transactions;
 
+  /// Null when there is no such transaction.
+  Future<Txn?> find(String id) async => (await _row(id))?.toModel();
+
   /// Newest first. A wallet's transactions include transfers it received.
   Stream<List<Txn>> watch({DateRange? range, String? walletId, int? limit}) {
     final query = _db.select(_txns)
@@ -92,16 +95,16 @@ class TxnRepository {
   }
 
   /// The number of transactions of each category, expenses and income.
-  Stream<Map<String, int>> watchCategoryUse(DateRange range) {
+  Future<Map<String, int>> categoryUse(DateRange range) async {
     final count = countAll();
     final query = _db.selectOnly(_txns)
       ..addColumns([_txns.categoryId, count])
       ..where(_isIn(range) & _txns.categoryId.isNotNull())
       ..groupBy([_txns.categoryId]);
-    return query
-        .map((row) => (row.read(_txns.categoryId)!, row.read(count)!))
-        .watch()
-        .map(_toMap);
+    return {
+      for (final row in await query.get())
+        row.read(_txns.categoryId)!: row.read(count)!,
+    };
   }
 
   /// The wallet of the last transaction created, or the first active wallet
@@ -138,9 +141,7 @@ class TxnRepository {
   /// may have been saved before the phone's clock was moved back.
   Future<BudgetAlert?> save(Txn txn, {required LocalDate today}) =>
       _db.transaction(() async {
-        final saved = await (_db.select(
-          _txns,
-        )..where((t) => t.id.equals(txn.id))).getSingleOrNull();
+        final saved = await _row(txn.id);
         if (txn.date.isAfter(today) && txn.date != saved?.date) {
           throw const FutureDateException();
         }
@@ -169,6 +170,9 @@ class TxnRepository {
 
   /// Undoes [delete], with the same id and times.
   Future<void> restore(Txn txn) => _write(txn);
+
+  Future<TxnRow?> _row(String id) =>
+      (_db.select(_txns)..where((t) => t.id.equals(id))).getSingleOrNull();
 
   Future<void> _write(Txn txn) =>
       _db.into(_txns).insertOnConflictUpdate(txn.toCompanion());

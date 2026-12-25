@@ -24,8 +24,21 @@ void showToast(
   String text, {
   String icon = 'check',
   ToastAction? action,
+}) => showToastIn(
+  Overlay.of(context, rootOverlay: true),
+  text,
+  icon: icon,
+  action: action,
+);
+
+/// [showToast] for work that may outlive the page it started on. [overlay] is
+/// the root one, taken before the work.
+void showToastIn(
+  OverlayState overlay,
+  String text, {
+  String icon = 'check',
+  ToastAction? action,
 }) {
-  final overlay = Overlay.of(context, rootOverlay: true);
   dismissToast();
 
   late final OverlayEntry entry;

@@ -117,6 +117,13 @@ void main() {
     });
   });
 
+  test('find gives one transaction, or null', () async {
+    await addWallets();
+    await saveAll([expense('a', note: 'x'), expense('b')]);
+    expect(await txns.find('a'), await byId('a'));
+    expect(await txns.find('gone'), isNull);
+  });
+
   group('totals', () {
     final range = DateRange(LocalDate(2026, 12, 24), demoToday);
 
@@ -151,7 +158,7 @@ void main() {
     });
 
     test('category use counts transactions of both types', () async {
-      expect(await txns.watchCategoryUse(range).first, {
+      expect(await txns.categoryUse(range), {
         categories['groceries']: 2,
         categories['dining']: 1,
         categories['salary']: 1,

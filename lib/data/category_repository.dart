@@ -24,6 +24,15 @@ class CategoryRepository {
   Future<void> save(TxnCategory c) =>
       _db.into(_db.categories).insertOnConflictUpdate(c.toCompanion());
 
+  /// The place after every category of [type], archived ones included.
+  Future<int> nextSortOrder(CategoryType type) async {
+    final last = _db.categories.sortOrder.max();
+    final query = _db.selectOnly(_db.categories)
+      ..addColumns([last])
+      ..where(_db.categories.type.equalsValue(type));
+    return ((await query.getSingle()).read(last) ?? -1) + 1;
+  }
+
   /// Orders the categories of one type.
   Future<void> reorder(List<String> ids) => _db.batch((batch) {
     for (final (index, id) in ids.indexed) {

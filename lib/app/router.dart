@@ -2,11 +2,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../domain/models.dart';
 import '../features/onboarding/currency_screen.dart';
 import '../features/onboarding/first_budget_screen.dart';
 import '../features/onboarding/first_wallet_screen.dart';
 import '../features/onboarding/welcome_screen.dart';
 import '../features/placeholder_screen.dart';
+import '../features/txn_form/txn_form_screen.dart';
 import '../ui/app_nav_bar.dart';
 import '../ui/toast.dart';
 import 'providers.dart';
@@ -58,8 +60,17 @@ GoRouter buildRouter(Ref ref) {
       _placeholder('/wallets/new'),
       _placeholder('/wallets/:id'),
       _placeholder('/wallets/:id/edit'),
-      _placeholder('/txn/new'),
-      _placeholder('/txn/:id'),
+      GoRoute(
+        path: '/txn/new',
+        builder: (_, state) => TxnFormScreen(
+          type: TxnType.values.asNameMap()[state.uri.queryParameters['type']],
+          walletId: state.uri.queryParameters['wallet'],
+        ),
+      ),
+      GoRoute(
+        path: '/txn/:id',
+        builder: (_, state) => TxnFormScreen(id: state.pathParameters['id']),
+      ),
       _placeholder('/budgets'),
       _placeholder('/categories'),
       _placeholder('/settings'),

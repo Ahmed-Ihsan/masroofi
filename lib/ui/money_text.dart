@@ -25,20 +25,28 @@ class MoneyText extends ConsumerWidget {
   const MoneyText(
     this.minor, {
     super.key,
+    this.typed,
     this.sign = MoneySign.balance,
     this.showCurrency = false,
     this.style,
     this.currencySize = 16,
+    this.currencyColor,
     this.alignment = AlignmentDirectional.centerStart,
   });
 
   final int minor;
+
+  /// Shown in place of [minor] while it is typed: `3.` is not yet `3`.
+  final String? typed;
   final MoneySign sign;
   final bool showCurrency;
   final TextStyle? style;
 
   /// The font size of the currency.
   final double currencySize;
+
+  /// That of the amount when null.
+  final Color? currencyColor;
 
   /// Where a shrunk amount is placed.
   final AlignmentGeometry alignment;
@@ -48,7 +56,7 @@ class MoneyText extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final active = ref.watch(activeCurrencyProvider);
-    final digits = formatMinor(minor, active?.decimals ?? 0);
+    final digits = typed ?? formatMinor(minor, active?.decimals ?? 0);
     final signText = switch (sign) {
       _ when minor == 0 => '',
       MoneySign.balance => minor < 0 ? _minus : '',
@@ -86,6 +94,7 @@ class MoneyText extends ConsumerWidget {
                   text: isArabic ? currency.symbolAr : currency.code,
                   style: TextStyle(
                     fontSize: currencySize,
+                    color: currencyColor,
                     fontWeight: FontWeight.w500,
                     letterSpacing: 0,
                   ),

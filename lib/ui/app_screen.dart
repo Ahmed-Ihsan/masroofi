@@ -15,6 +15,9 @@ class AppScreen extends StatelessWidget {
     required this.slivers,
     this.bottom,
     this.gap = 20,
+    this.topSpace = 32,
+    this.bottomSpace = 24,
+    this.avoidKeyboard = true,
   });
 
   static const double _maxWidth = 560;
@@ -32,6 +35,13 @@ class AppScreen extends StatelessWidget {
 
   /// The space between the header and the slivers, and between these.
   final double gap;
+
+  /// From the edges of the screen to the header, and to [bottom].
+  final double topSpace;
+  final double bottomSpace;
+
+  /// Whether the page shrinks to stay above the keyboard.
+  final bool avoidKeyboard;
 
   @override
   Widget build(BuildContext context) {
@@ -51,6 +61,7 @@ class AppScreen extends StatelessWidget {
           ),
       child: Scaffold(
         backgroundColor: tokens.bg,
+        resizeToAvoidBottomInset: avoidKeyboard,
         body: LayoutBuilder(
           builder: (context, constraints) {
             final side = max(20.0, (constraints.maxWidth - _maxWidth) / 2);
@@ -85,7 +96,9 @@ class AppScreen extends StatelessWidget {
                               SliverPadding(
                                 padding: EdgeInsets.fromLTRB(
                                   side,
-                                  index == 0 ? max(8, 32 - safe.top) : gap,
+                                  index == 0
+                                      ? max(8, topSpace - safe.top)
+                                      : gap,
                                   side,
                                   0,
                                 ),
@@ -107,7 +120,7 @@ class AppScreen extends StatelessWidget {
                             side,
                             12,
                             side,
-                            max(24, safe.bottom + 8),
+                            max(bottomSpace, safe.bottom + 8),
                           ),
                           child: bottom,
                         ),
