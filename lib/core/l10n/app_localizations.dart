@@ -274,6 +274,60 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'اكتب مبلغًا صحيحًا'**
   String get invalidAmount;
+
+  /// No description provided for @tabHome.
+  ///
+  /// In ar, this message translates to:
+  /// **'الرئيسية'**
+  String get tabHome;
+
+  /// No description provided for @tabActivity.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحركات'**
+  String get tabActivity;
+
+  /// No description provided for @tabStats.
+  ///
+  /// In ar, this message translates to:
+  /// **'الإحصائيات'**
+  String get tabStats;
+
+  /// No description provided for @tabWallets.
+  ///
+  /// In ar, this message translates to:
+  /// **'المحافظ'**
+  String get tabWallets;
+
+  /// الشريط السفلي، لقارئ الشاشة
+  ///
+  /// In ar, this message translates to:
+  /// **'التنقل'**
+  String get navigation;
+
+  /// زر + في الشريط السفلي، لقارئ الشاشة
+  ///
+  /// In ar, this message translates to:
+  /// **'إضافة حركة'**
+  String get addTxn;
+
+  /// عند فشل فتح قاعدة البيانات
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر فتح بياناتك'**
+  String get openFailedTitle;
+
+  /// No description provided for @openFailedBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم يُحذف شيء. تأكد من وجود مساحة فارغة في هاتفك، ثم أعد المحاولة.'**
+  String get openFailedBody;
+
+  /// No description provided for @retry.
+  ///
+  /// In ar, this message translates to:
+  /// **'إعادة المحاولة'**
+  String get retry;
 }
 
 class _AppLocalizationsDelegate

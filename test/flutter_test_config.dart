@@ -15,6 +15,10 @@ Future<void> testExecutable(FutureOr<void> Function() testMain) async {
     );
   }
   await loader.load();
+  // The icons of the date picker.
+  await (FontLoader(
+    'MaterialIcons',
+  )..addFont(rootBundle.load('fonts/MaterialIcons-Regular.otf'))).load();
   await initApp();
   await testMain();
 }

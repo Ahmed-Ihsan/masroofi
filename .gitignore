@@ -10,6 +10,9 @@ build/
 .flutter-plugins-dependencies
 coverage/
 
+# What golden tests write when an image differs
+test/**/failures/
+
 # IDE
 .idea/
 *.iml

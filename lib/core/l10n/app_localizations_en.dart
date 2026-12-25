@@ -108,4 +108,32 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get invalidAmount => 'Enter a valid amount';
+
+  @override
+  String get tabHome => 'Home';
+
+  @override
+  String get tabActivity => 'Activity';
+
+  @override
+  String get tabStats => 'Stats';
+
+  @override
+  String get tabWallets => 'Wallets';
+
+  @override
+  String get navigation => 'Navigation';
+
+  @override
+  String get addTxn => 'Add transaction';
+
+  @override
+  String get openFailedTitle => 'Couldn\'t open your data';
+
+  @override
+  String get openFailedBody =>
+      'Nothing was deleted. Make sure your phone has free space, then try again.';
+
+  @override
+  String get retry => 'Try again';
 }

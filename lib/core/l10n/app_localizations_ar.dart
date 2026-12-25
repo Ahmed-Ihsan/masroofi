@@ -108,4 +108,32 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get invalidAmount => 'اكتب مبلغًا صحيحًا';
+
+  @override
+  String get tabHome => 'الرئيسية';
+
+  @override
+  String get tabActivity => 'الحركات';
+
+  @override
+  String get tabStats => 'الإحصائيات';
+
+  @override
+  String get tabWallets => 'المحافظ';
+
+  @override
+  String get navigation => 'التنقل';
+
+  @override
+  String get addTxn => 'إضافة حركة';
+
+  @override
+  String get openFailedTitle => 'تعذّر فتح بياناتك';
+
+  @override
+  String get openFailedBody =>
+      'لم يُحذف شيء. تأكد من وجود مساحة فارغة في هاتفك، ثم أعد المحاولة.';
+
+  @override
+  String get retry => 'إعادة المحاولة';
 }

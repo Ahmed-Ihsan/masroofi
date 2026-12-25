@@ -12,6 +12,7 @@ import 'package:msrofy/ui/txn_row.dart';
 import '../support/demo_data.dart';
 import '../support/gallery.dart';
 import '../support/pump_widget.dart';
+import '../support/usable.dart';
 
 /// Every shared widget, in both languages and themes, on a small phone.
 void main() {
@@ -31,7 +32,7 @@ void main() {
             brightness: brightness,
             textScale: textScale,
           );
-          await _expectUsable(tester);
+          await expectUsable(tester);
           semantics.dispose();
         });
 
@@ -58,7 +59,7 @@ void main() {
             seed: seedDemo,
           );
           expect(find.byType(TxnRow), findsNWidgets(9));
-          await _expectUsable(tester);
+          await expectUsable(tester);
 
           showToast(
             page,
@@ -67,7 +68,7 @@ void main() {
             action: ToastAction('الميزانية', () {}),
           );
           await tester.pumpAndSettle();
-          await _expectUsable(tester);
+          await expectUsable(tester);
           await tester.pump(const Duration(seconds: 10));
           await tester.pumpAndSettle();
 
@@ -78,7 +79,7 @@ void main() {
           ).ignore();
           await tester.pumpAndSettle();
           expect(find.text('حفظ'), findsOneWidget);
-          await _expectUsable(tester);
+          await expectUsable(tester);
           semantics.dispose();
         });
       }
@@ -100,12 +101,4 @@ void _setSize(WidgetTester tester, double height) {
   tester.view.physicalSize = Size(360, height);
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
-}
-
-/// Nothing overflows, and everything that can be tapped is large enough and
-/// has a name.
-Future<void> _expectUsable(WidgetTester tester) async {
-  expect(tester.takeException(), isNull);
-  await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
-  await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
 }

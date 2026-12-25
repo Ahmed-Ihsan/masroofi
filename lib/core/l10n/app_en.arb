@@ -29,5 +29,14 @@
   "spokenExpense": "Expense {amount}",
   "spokenIncome": "Income {amount}",
   "spokenNegative": "Minus {amount}",
-  "invalidAmount": "Enter a valid amount"
+  "invalidAmount": "Enter a valid amount",
+  "tabHome": "Home",
+  "tabActivity": "Activity",
+  "tabStats": "Stats",
+  "tabWallets": "Wallets",
+  "navigation": "Navigation",
+  "addTxn": "Add transaction",
+  "openFailedTitle": "Couldn't open your data",
+  "openFailedBody": "Nothing was deleted. Make sure your phone has free space, then try again.",
+  "retry": "Try again"
 }

@@ -12,11 +12,11 @@ import '../data/wallet_repository.dart';
 import '../domain/models.dart';
 import 'today.dart';
 
-final databaseProvider = Provider<AppDatabase>((ref) {
-  final db = AppDatabase.open();
-  ref.onDispose(db.close);
-  return db;
-});
+/// The database opened before the first frame. Overridden like
+/// [initialSettingsProvider].
+final databaseProvider = Provider<AppDatabase>(
+  (_) => throw UnimplementedError('Override databaseProvider'),
+);
 
 final walletRepositoryProvider = Provider(
   (ref) => WalletRepository(ref.watch(databaseProvider)),

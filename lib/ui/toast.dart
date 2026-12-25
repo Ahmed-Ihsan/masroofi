@@ -26,7 +26,7 @@ void showToast(
   ToastAction? action,
 }) {
   final overlay = Overlay.of(context, rootOverlay: true);
-  if (_shown case final old?) _remove(old);
+  dismissToast();
 
   late final OverlayEntry entry;
   entry = OverlayEntry(
@@ -39,6 +39,11 @@ void showToast(
   );
   _shown = entry;
   overlay.insert(entry);
+}
+
+/// Removes the toast at once, if there is one.
+void dismissToast() {
+  if (_shown case final entry?) _remove(entry);
 }
 
 void _remove(OverlayEntry entry) {

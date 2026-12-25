@@ -1,0 +1,97 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../features/placeholder_screen.dart';
+import '../ui/app_nav_bar.dart';
+import '../ui/toast.dart';
+import 'providers.dart';
+
+final routerProvider = Provider<GoRouter>(buildRouter);
+
+/// The addresses of the app. Until a currency is saved, only onboarding opens.
+///
+/// The settings are listened to, not watched: a new router would lose the open
+/// pages.
+GoRouter buildRouter(Ref ref) {
+  final hasCurrency = ValueNotifier(false);
+  ref.listen(
+    currentSettingsProvider.select((s) => s.currencyCode != null),
+    (_, saved) => hasCurrency.value = saved,
+    fireImmediately: true,
+  );
+
+  final router = GoRouter(
+    refreshListenable: hasCurrency,
+    redirect: (_, state) {
+      final path = state.uri.path;
+      final isOnboarding = path == '/welcome' || path.startsWith('/welcome/');
+      if (hasCurrency.value) return isOnboarding ? '/' : null;
+      return isOnboarding ? null : '/welcome';
+    },
+    onException: (_, _, router) => router.go('/'),
+    observers: [_ToastDismisser()],
+    routes: [
+      StatefulShellRoute.indexedStack(
+        builder: (_, _, shell) => _TabShell(shell),
+        branches: [
+          for (final path in ['/', '/activity', '/stats', '/wallets'])
+            StatefulShellBranch(routes: [_placeholder(path)]),
+        ],
+      ),
+      GoRoute(
+        path: '/welcome',
+        builder: (_, _) => const PlaceholderScreen('/welcome'),
+        routes: [
+          _placeholder('currency'),
+          _placeholder('wallet'),
+          _placeholder('budget'),
+        ],
+      ),
+      // Fixed addresses come before the ones with an id, which match anything.
+      _placeholder('/wallets/new'),
+      _placeholder('/wallets/:id'),
+      _placeholder('/wallets/:id/edit'),
+      _placeholder('/txn/new'),
+      _placeholder('/txn/:id'),
+      _placeholder('/budgets'),
+      _placeholder('/categories'),
+      _placeholder('/settings'),
+      _placeholder('/privacy'),
+    ],
+  );
+  ref.onDispose(() {
+    router.dispose();
+    hasCurrency.dispose();
+  });
+  return router;
+}
+
+GoRoute _placeholder(String path) =>
+    GoRoute(path: path, builder: (_, _) => PlaceholderScreen(path));
+
+/// The four tabs, which keep their state, above the bottom bar.
+class _TabShell extends StatelessWidget {
+  const _TabShell(this.shell);
+
+  final StatefulNavigationShell shell;
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    extendBody: true,
+    body: shell,
+    bottomNavigationBar: AppNavBar(
+      current: shell.currentIndex,
+      onTab: shell.goBranch,
+      onAdd: () => context.push<void>('/txn/new'),
+    ),
+  );
+}
+
+/// A toast is above every page, so it would cover the one that opens. It stays
+/// when a page closes, to report what was done there.
+class _ToastDismisser extends NavigatorObserver {
+  @override
+  void didPush(Route<dynamic> route, Route<dynamic>? previousRoute) =>
+      dismissToast();
+}

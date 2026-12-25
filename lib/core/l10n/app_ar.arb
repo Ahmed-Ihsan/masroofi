@@ -93,5 +93,23 @@
   "invalidAmount": "اكتب مبلغًا صحيحًا",
   "@invalidAmount": {
     "description": "خطأ تحت حقل المبلغ"
-  }
+  },
+  "tabHome": "الرئيسية",
+  "tabActivity": "الحركات",
+  "tabStats": "الإحصائيات",
+  "tabWallets": "المحافظ",
+  "navigation": "التنقل",
+  "@navigation": {
+    "description": "الشريط السفلي، لقارئ الشاشة"
+  },
+  "addTxn": "إضافة حركة",
+  "@addTxn": {
+    "description": "زر + في الشريط السفلي، لقارئ الشاشة"
+  },
+  "openFailedTitle": "تعذّر فتح بياناتك",
+  "@openFailedTitle": {
+    "description": "عند فشل فتح قاعدة البيانات"
+  },
+  "openFailedBody": "لم يُحذف شيء. تأكد من وجود مساحة فارغة في هاتفك، ثم أعد المحاولة.",
+  "retry": "إعادة المحاولة"
 }
