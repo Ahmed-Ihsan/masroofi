@@ -1546,6 +1546,132 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'هذه محفظتك الوحيدة المستخدمة، فلا يمكن أرشفتها أو حذفها.'**
   String get onlyActiveWallet;
+
+  /// No description provided for @budgets.
+  ///
+  /// In ar, this message translates to:
+  /// **'الميزانيات'**
+  String get budgets;
+
+  /// No description provided for @budgetOfNamedMonth.
+  ///
+  /// In ar, this message translates to:
+  /// **'ميزانية {month}'**
+  String budgetOfNamedMonth(String month);
+
+  /// No description provided for @editMonthBudget.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعديل ميزانية الشهر'**
+  String get editMonthBudget;
+
+  /// بعد المبلغ المتبقي في بطاقة ميزانية الشهر
+  ///
+  /// In ar, this message translates to:
+  /// **'باقي'**
+  String get leftOfBudget;
+
+  /// بعد مبلغ التجاوز في بطاقة ميزانية الشهر
+  ///
+  /// In ar, this message translates to:
+  /// **'فوق الميزانية'**
+  String get aboveBudget;
+
+  /// No description provided for @fullBudgetStarts.
+  ///
+  /// In ar, this message translates to:
+  /// **'الميزانية الكاملة تبدأ في {date}'**
+  String fullBudgetStarts(String date);
+
+  /// No description provided for @categoryBudgets.
+  ///
+  /// In ar, this message translates to:
+  /// **'ميزانيات الفئات'**
+  String get categoryBudgets;
+
+  /// المصروف من ميزانية فئة
+  ///
+  /// In ar, this message translates to:
+  /// **'{spent} من {limit}'**
+  String amountOf(String spent, String limit);
+
+  /// No description provided for @addCategoryBudget.
+  ///
+  /// In ar, this message translates to:
+  /// **'أضف ميزانية لفئة'**
+  String get addCategoryBudget;
+
+  /// No description provided for @chooseCategory.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر فئة'**
+  String get chooseCategory;
+
+  /// No description provided for @categoriesAboveMonth.
+  ///
+  /// In ar, this message translates to:
+  /// **'مجموع ميزانيات الفئات {sum}، وهو أكبر من ميزانية الشهر {total}'**
+  String categoriesAboveMonth(String sum, String total);
+
+  /// No description provided for @amountPerMonth.
+  ///
+  /// In ar, this message translates to:
+  /// **'المبلغ في الشهر'**
+  String get amountPerMonth;
+
+  /// No description provided for @spentThisMonth.
+  ///
+  /// In ar, this message translates to:
+  /// **'صرفت {spent} هذا الشهر'**
+  String spentThisMonth(String spent);
+
+  /// No description provided for @budgetWillLeave.
+  ///
+  /// In ar, this message translates to:
+  /// **'صرفت {spent} هذا الشهر، وسيبقى لك {left}'**
+  String budgetWillLeave(String spent, String left);
+
+  /// No description provided for @budgetWillPass.
+  ///
+  /// In ar, this message translates to:
+  /// **'صرفت {spent} هذا الشهر، وستتجاوزها بـ {over}'**
+  String budgetWillPass(String spent, String over);
+
+  /// No description provided for @firstMonthWillLeave.
+  ///
+  /// In ar, this message translates to:
+  /// **'{range}: ميزانيتك {budget}، وسيبقى لك {left}'**
+  String firstMonthWillLeave(String range, String budget, String left);
+
+  /// No description provided for @firstMonthWillPass.
+  ///
+  /// In ar, this message translates to:
+  /// **'{range}: ميزانيتك {budget}، وستتجاوزها بـ {over}'**
+  String firstMonthWillPass(String range, String budget, String over);
+
+  /// No description provided for @deleteBudget.
+  ///
+  /// In ar, this message translates to:
+  /// **'حذف هذه الميزانية'**
+  String get deleteBudget;
+
+  /// No description provided for @deleteBudgetTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'حذف «{budget}»؟'**
+  String deleteBudgetTitle(String budget);
+
+  /// No description provided for @deleteBudgetBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'حركاتك تبقى كما هي. لا يمكن التراجع عن حذف الميزانية.'**
+  String get deleteBudgetBody;
+
+  /// No description provided for @budgetDeleted.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم حذف الميزانية'**
+  String get budgetDeleted;
 }
 
 class _AppLocalizationsDelegate

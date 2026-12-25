@@ -823,4 +823,88 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get onlyActiveWallet =>
       'هذه محفظتك الوحيدة المستخدمة، فلا يمكن أرشفتها أو حذفها.';
+
+  @override
+  String get budgets => 'الميزانيات';
+
+  @override
+  String budgetOfNamedMonth(String month) {
+    return 'ميزانية $month';
+  }
+
+  @override
+  String get editMonthBudget => 'تعديل ميزانية الشهر';
+
+  @override
+  String get leftOfBudget => 'باقي';
+
+  @override
+  String get aboveBudget => 'فوق الميزانية';
+
+  @override
+  String fullBudgetStarts(String date) {
+    return 'الميزانية الكاملة تبدأ في $date';
+  }
+
+  @override
+  String get categoryBudgets => 'ميزانيات الفئات';
+
+  @override
+  String amountOf(String spent, String limit) {
+    return '$spent من $limit';
+  }
+
+  @override
+  String get addCategoryBudget => 'أضف ميزانية لفئة';
+
+  @override
+  String get chooseCategory => 'اختر فئة';
+
+  @override
+  String categoriesAboveMonth(String sum, String total) {
+    return 'مجموع ميزانيات الفئات $sum، وهو أكبر من ميزانية الشهر $total';
+  }
+
+  @override
+  String get amountPerMonth => 'المبلغ في الشهر';
+
+  @override
+  String spentThisMonth(String spent) {
+    return 'صرفت $spent هذا الشهر';
+  }
+
+  @override
+  String budgetWillLeave(String spent, String left) {
+    return 'صرفت $spent هذا الشهر، وسيبقى لك $left';
+  }
+
+  @override
+  String budgetWillPass(String spent, String over) {
+    return 'صرفت $spent هذا الشهر، وستتجاوزها بـ $over';
+  }
+
+  @override
+  String firstMonthWillLeave(String range, String budget, String left) {
+    return '$range: ميزانيتك $budget، وسيبقى لك $left';
+  }
+
+  @override
+  String firstMonthWillPass(String range, String budget, String over) {
+    return '$range: ميزانيتك $budget، وستتجاوزها بـ $over';
+  }
+
+  @override
+  String get deleteBudget => 'حذف هذه الميزانية';
+
+  @override
+  String deleteBudgetTitle(String budget) {
+    return 'حذف «$budget»؟';
+  }
+
+  @override
+  String get deleteBudgetBody =>
+      'حركاتك تبقى كما هي. لا يمكن التراجع عن حذف الميزانية.';
+
+  @override
+  String get budgetDeleted => 'تم حذف الميزانية';
 }

@@ -819,4 +819,88 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get onlyActiveWallet =>
       'This is your only active wallet, so it cannot be archived or deleted.';
+
+  @override
+  String get budgets => 'Budgets';
+
+  @override
+  String budgetOfNamedMonth(String month) {
+    return '$month budget';
+  }
+
+  @override
+  String get editMonthBudget => 'Edit monthly budget';
+
+  @override
+  String get leftOfBudget => 'left';
+
+  @override
+  String get aboveBudget => 'over budget';
+
+  @override
+  String fullBudgetStarts(String date) {
+    return 'The full budget starts on $date';
+  }
+
+  @override
+  String get categoryBudgets => 'Category budgets';
+
+  @override
+  String amountOf(String spent, String limit) {
+    return '$spent of $limit';
+  }
+
+  @override
+  String get addCategoryBudget => 'Add a category budget';
+
+  @override
+  String get chooseCategory => 'Choose a category';
+
+  @override
+  String categoriesAboveMonth(String sum, String total) {
+    return 'Category budgets add up to $sum, more than the monthly budget of $total';
+  }
+
+  @override
+  String get amountPerMonth => 'Amount per month';
+
+  @override
+  String spentThisMonth(String spent) {
+    return 'Spent $spent this month';
+  }
+
+  @override
+  String budgetWillLeave(String spent, String left) {
+    return 'Spent $spent this month, which leaves $left';
+  }
+
+  @override
+  String budgetWillPass(String spent, String over) {
+    return 'Spent $spent this month, which is $over over';
+  }
+
+  @override
+  String firstMonthWillLeave(String range, String budget, String left) {
+    return '$range: your budget is $budget, with $left left';
+  }
+
+  @override
+  String firstMonthWillPass(String range, String budget, String over) {
+    return '$range: your budget is $budget, and you\'re $over over';
+  }
+
+  @override
+  String get deleteBudget => 'Delete this budget';
+
+  @override
+  String deleteBudgetTitle(String budget) {
+    return 'Delete “$budget”?';
+  }
+
+  @override
+  String get deleteBudgetBody =>
+      'Your transactions stay. This cannot be undone.';
+
+  @override
+  String get budgetDeleted => 'Budget deleted';
 }

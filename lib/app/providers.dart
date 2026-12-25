@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../core/currency.dart';
+import '../core/local_date.dart';
 import '../core/money.dart';
 import '../data/app_data_repository.dart';
 import '../data/budget_repository.dart';
@@ -57,6 +58,20 @@ final categoriesProvider = StreamProvider<List<TxnCategory>>(
 /// Every budget, those of archived categories included.
 final budgetsProvider = StreamProvider<List<Budget>>(
   (ref) => ref.watch(budgetRepositoryProvider).watchAll(),
+);
+
+/// What was spent on each day of this month up to today.
+final monthSpentByDayProvider = StreamProvider<Map<LocalDate, int>>(
+  (ref) => ref
+      .watch(txnRepositoryProvider)
+      .watchSpentByDay(ref.watch(monthToDateProvider)),
+);
+
+/// What was spent this month up to today, by the id of the category.
+final monthSpentByCategoryProvider = StreamProvider<Map<String, int>>(
+  (ref) => ref
+      .watch(txnRepositoryProvider)
+      .watchSpentByCategory(ref.watch(monthToDateProvider)),
 );
 
 /// The settings read before the first frame. Overridden in `main` and tests.

@@ -3,26 +3,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/providers.dart';
 import '../../app/today.dart';
-import '../../core/local_date.dart';
 import '../../data/txn_repository.dart';
 import '../../domain/budget_rules.dart';
+import '../../domain/category_budgets.dart';
 import '../../domain/daily_allowance.dart';
 import '../../domain/models.dart';
 
 const _recentCount = 5;
 const _nearCount = 3;
-
-final _spentByDayProvider = StreamProvider<Map<LocalDate, int>>(
-  (ref) => ref
-      .watch(txnRepositoryProvider)
-      .watchSpentByDay(ref.watch(monthToDateProvider)),
-);
-
-final _spentByCategoryProvider = StreamProvider<Map<String, int>>(
-  (ref) => ref
-      .watch(txnRepositoryProvider)
-      .watchSpentByCategory(ref.watch(monthToDateProvider)),
-);
 
 final _monthTotalsProvider = StreamProvider<FlowTotals>(
   (ref) => ref
@@ -33,23 +21,6 @@ final _monthTotalsProvider = StreamProvider<FlowTotals>(
 final _recentTxnsProvider = StreamProvider<List<Txn>>(
   (ref) => ref.watch(txnRepositoryProvider).watch(limit: _recentCount),
 );
-
-/// The budget of a category that is at 80% or more.
-@immutable
-final class NearBudget {
-  const NearBudget({
-    required this.category,
-    required this.spent,
-    required this.limit,
-  });
-
-  final TxnCategory category;
-  final int spent;
-  final int limit;
-
-  int get percent => usagePercent(spent, limit);
-  bool get isOver => usageLevel(spent, limit) == UsageLevel.over;
-}
 
 /// Everything the main page shows.
 @immutable
@@ -68,7 +39,9 @@ final class HomeData {
   /// One bar for each day of the month.
   final List<DayBar> strip;
   final FlowTotals totals;
-  final List<NearBudget> nearBudgets;
+
+  /// The first few at 80% or more.
+  final List<CategoryBudget> nearBudgets;
 
   /// The last transactions of any month, newest first.
   final List<Txn> recent;
@@ -83,8 +56,8 @@ final class HomeData {
 AsyncValue<HomeData> watchHome(WidgetRef ref) {
   final budgets = ref.watch(budgetsProvider);
   final categories = ref.watch(categoriesProvider);
-  final spentByDay = ref.watch(_spentByDayProvider);
-  final spentByCategory = ref.watch(_spentByCategoryProvider);
+  final spentByDay = ref.watch(monthSpentByDayProvider);
+  final spentByCategory = ref.watch(monthSpentByCategoryProvider);
   final totals = ref.watch(_monthTotalsProvider);
   final recent = ref.watch(_recentTxnsProvider);
 
@@ -122,11 +95,11 @@ AsyncValue<HomeData> watchHome(WidgetRef ref) {
               today: today,
             ),
       totals: totals.requireValue,
-      nearBudgets: _nearBudgets(
-        budgets.requireValue,
-        categories.requireValue,
-        spentByCategory.requireValue,
-      ),
+      nearBudgets: categoryBudgets(
+        budgets: budgets.requireValue,
+        categories: categories.requireValue,
+        spentByCategory: spentByCategory.requireValue,
+      ).where((b) => b.level != UsageLevel.normal).take(_nearCount).toList(),
       recent: recent.requireValue,
     ),
   );
@@ -137,34 +110,7 @@ void retryHome(WidgetRef ref) => ref
   ..invalidate(budgetsProvider)
   ..invalidate(categoriesProvider)
   ..invalidate(walletsProvider)
-  ..invalidate(_spentByDayProvider)
-  ..invalidate(_spentByCategoryProvider)
+  ..invalidate(monthSpentByDayProvider)
+  ..invalidate(monthSpentByCategoryProvider)
   ..invalidate(_monthTotalsProvider)
   ..invalidate(_recentTxnsProvider);
-
-/// The most used first. Without those of archived categories.
-List<NearBudget> _nearBudgets(
-  List<Budget> budgets,
-  List<TxnCategory> categories,
-  Map<String, int> spentByCategory,
-) {
-  final limits = {
-    for (final budget in budgets) ?budget.categoryId: budget.amount,
-  };
-  final near = [
-    for (final category in categories)
-      if (limits[category.id] case final limit? when !category.archived)
-        NearBudget(
-          category: category,
-          spent: spentByCategory[category.id] ?? 0,
-          limit: limit,
-        ),
-  ].where((b) => usageLevel(b.spent, b.limit) != UsageLevel.normal).toList();
-  near.sort((a, b) {
-    final byPercent = b.percent.compareTo(a.percent);
-    return byPercent != 0
-        ? byPercent
-        : a.category.sortOrder.compareTo(b.category.sortOrder);
-  });
-  return near.take(_nearCount).toList();
-}

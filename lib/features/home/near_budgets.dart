@@ -7,10 +7,11 @@ import '../../app/providers.dart';
 import '../../core/context.dart';
 import '../../core/money.dart';
 import '../../core/theme/app_theme.dart';
+import '../../domain/budget_rules.dart';
+import '../../domain/category_budgets.dart';
 import '../../ui/category_disk.dart';
 import '../../ui/pressable.dart';
 import '../../ui/section_header.dart';
-import 'home_providers.dart';
 
 /// Up to three categories that used most of their budget, or passed it.
 class NearBudgets extends StatelessWidget {
@@ -18,7 +19,7 @@ class NearBudgets extends StatelessWidget {
 
   static const _columns = 3;
 
-  final List<NearBudget> budgets;
+  final List<CategoryBudget> budgets;
 
   @override
   Widget build(BuildContext context) => Column(
@@ -44,14 +45,14 @@ class NearBudgets extends StatelessWidget {
 class _NearCard extends ConsumerWidget {
   const _NearCard(this.budget);
 
-  final NearBudget budget;
+  final CategoryBudget budget;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l10n;
     final tokens = context.tokens;
     final decimals = ref.watch(activeCurrencyProvider)?.decimals ?? 0;
-    final NearBudget(:category, :spent, :limit) = budget;
+    final CategoryBudget(:category, :spent, :limit) = budget;
     final difference = ltrIsolate(formatMinor((limit - spent).abs(), decimals));
     final radius = BorderRadius.circular(22);
 
@@ -83,7 +84,9 @@ class _NearCard extends ConsumerWidget {
                         15,
                         24,
                         FontWeight.w600,
-                        budget.isOver ? tokens.danger : tokens.warn,
+                        budget.level == UsageLevel.over
+                            ? tokens.danger
+                            : tokens.warn,
                       ),
                     ),
                   ),

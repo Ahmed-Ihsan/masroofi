@@ -14,9 +14,10 @@ Future<TxnCategory?> showCategoryPicker(
   required CategoryType type,
   required List<TxnCategory> categories,
   required String? selectedId,
+  String? title,
 }) => showAppSheet<TxnCategory>(
   context,
-  title: context.l10n.allCategories,
+  title: title ?? context.l10n.allCategories,
   builder: (context) => Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
     spacing: 18,

@@ -25,6 +25,7 @@ class MoneyField extends ConsumerStatefulWidget {
     this.emptyValue,
     this.allowNegative = false,
     this.helper,
+    this.onSheet = false,
   }) : _isLarge = false;
 
   /// The only field of its page: a centred amount without a background, which
@@ -37,6 +38,7 @@ class MoneyField extends ConsumerStatefulWidget {
   }) : emptyValue = null,
        allowNegative = false,
        helper = null,
+       onSheet = false,
        _isLarge = true;
 
   final String label;
@@ -49,6 +51,9 @@ class MoneyField extends ConsumerStatefulWidget {
   final int? emptyValue;
   final bool allowNegative;
   final String? helper;
+
+  /// As in [AppTextField].
+  final bool onSheet;
   final bool _isLarge;
 
   @override
@@ -134,6 +139,7 @@ class _MoneyFieldState extends ConsumerState<MoneyField> {
         final minor => formatMinor(minor, decimals),
       },
       helper: widget.helper,
+      onSheet: widget.onSheet,
       error: error,
       suffix: currency,
       style: appText(

@@ -659,5 +659,127 @@
   "delete": "حذف",
   "walletDeleted": "تم حذف المحفظة",
   "cancel": "إلغاء",
-  "onlyActiveWallet": "هذه محفظتك الوحيدة المستخدمة، فلا يمكن أرشفتها أو حذفها."
+  "onlyActiveWallet": "هذه محفظتك الوحيدة المستخدمة، فلا يمكن أرشفتها أو حذفها.",
+  "budgets": "الميزانيات",
+  "budgetOfNamedMonth": "ميزانية {month}",
+  "@budgetOfNamedMonth": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "editMonthBudget": "تعديل ميزانية الشهر",
+  "leftOfBudget": "باقي",
+  "@leftOfBudget": {
+    "description": "بعد المبلغ المتبقي في بطاقة ميزانية الشهر"
+  },
+  "aboveBudget": "فوق الميزانية",
+  "@aboveBudget": {
+    "description": "بعد مبلغ التجاوز في بطاقة ميزانية الشهر"
+  },
+  "fullBudgetStarts": "الميزانية الكاملة تبدأ في {date}",
+  "@fullBudgetStarts": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "categoryBudgets": "ميزانيات الفئات",
+  "amountOf": "{spent} من {limit}",
+  "@amountOf": {
+    "description": "المصروف من ميزانية فئة",
+    "placeholders": {
+      "spent": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "addCategoryBudget": "أضف ميزانية لفئة",
+  "chooseCategory": "اختر فئة",
+  "categoriesAboveMonth": "مجموع ميزانيات الفئات {sum}، وهو أكبر من ميزانية الشهر {total}",
+  "@categoriesAboveMonth": {
+    "placeholders": {
+      "sum": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "amountPerMonth": "المبلغ في الشهر",
+  "spentThisMonth": "صرفت {spent} هذا الشهر",
+  "@spentThisMonth": {
+    "placeholders": {
+      "spent": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetWillLeave": "صرفت {spent} هذا الشهر، وسيبقى لك {left}",
+  "@budgetWillLeave": {
+    "placeholders": {
+      "spent": {
+        "type": "String"
+      },
+      "left": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetWillPass": "صرفت {spent} هذا الشهر، وستتجاوزها بـ {over}",
+  "@budgetWillPass": {
+    "placeholders": {
+      "spent": {
+        "type": "String"
+      },
+      "over": {
+        "type": "String"
+      }
+    }
+  },
+  "firstMonthWillLeave": "{range}: ميزانيتك {budget}، وسيبقى لك {left}",
+  "@firstMonthWillLeave": {
+    "placeholders": {
+      "range": {
+        "type": "String"
+      },
+      "budget": {
+        "type": "String"
+      },
+      "left": {
+        "type": "String"
+      }
+    }
+  },
+  "firstMonthWillPass": "{range}: ميزانيتك {budget}، وستتجاوزها بـ {over}",
+  "@firstMonthWillPass": {
+    "placeholders": {
+      "range": {
+        "type": "String"
+      },
+      "budget": {
+        "type": "String"
+      },
+      "over": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteBudget": "حذف هذه الميزانية",
+  "deleteBudgetTitle": "حذف «{budget}»؟",
+  "@deleteBudgetTitle": {
+    "placeholders": {
+      "budget": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteBudgetBody": "حركاتك تبقى كما هي. لا يمكن التراجع عن حذف الميزانية.",
+  "budgetDeleted": "تم حذف الميزانية"
 }
