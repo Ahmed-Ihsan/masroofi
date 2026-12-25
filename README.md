@@ -1,10 +1,36 @@
-# مصروفي
+<p align="center"><img src="docs/images/logo.svg" width="96" alt="شعار مصروفي"></p>
+
+<h1 align="center">مصروفي</h1>
 
 تطبيق أندرويد لتتبع المصروف، بالعربية والإنجليزية. يعمل كله بلا إنترنت، وبلا حساب، والبيانات تبقى على الهاتف.
 
 - يوضح كم تقدر تصرف اليوم من ميزانية الشهر.
 - محافظ وتحويلات بينها، وميزانيات وفئات، وإحصائيات.
 - قفل ببصمة الهاتف أو رمزه.
+
+<table align="center" dir="rtl">
+  <tr><th>الرئيسية</th><th>إضافة حركة</th><th>الإحصائيات</th><th>المحافظ</th></tr>
+  <tr>
+    <td><picture>
+      <source media="(prefers-color-scheme: dark)" srcset="docs/images/home-dark.svg">
+      <img src="docs/images/home-light.svg" width="200" alt="الصفحة الرئيسية: تقدر تصرف اليوم 27,500 د.ع">
+    </picture></td>
+    <td><picture>
+      <source media="(prefers-color-scheme: dark)" srcset="docs/images/add-dark.svg">
+      <img src="docs/images/add-light.svg" width="200" alt="إضافة مصروف: المبلغ والفئة ثم الحفظ">
+    </picture></td>
+    <td><picture>
+      <source media="(prefers-color-scheme: dark)" srcset="docs/images/stats-dark.svg">
+      <img src="docs/images/stats-light.svg" width="200" alt="الإحصائيات: توزيع المصروف على الفئات">
+    </picture></td>
+    <td><picture>
+      <source media="(prefers-color-scheme: dark)" srcset="docs/images/wallets-dark.svg">
+      <img src="docs/images/wallets-light.svg" width="200" alt="المحافظ وأرصدتها">
+    </picture></td>
+  </tr>
+</table>
+
+الصور من [التصميم](docs/design/README.md)، والأسماء والمبالغ فيها أمثلة فقط.
 
 ## التشغيل
 
