@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:msrofy/features/lock/secure_window.dart';
 
 const _main = 'android/app/src/main';
 
@@ -69,6 +70,22 @@ void main() {
       contains('class MainActivity : FlutterFragmentActivity()'),
     );
     expect(Directory('$_main/kotlin/com/msrofy/msrofy').existsSync(), isFalse);
+  });
+
+  // A channel with another name on one side fails only on a phone.
+  test('MainActivity hides the window on the channel the app calls', () {
+    final activity = _read('$_main/kotlin/com/msrofy/app/MainActivity.kt');
+    expect(activity, contains('"${ChannelSecureWindow.channel.name}"'));
+    expect(activity, contains('"setSecure"'));
+    expect(activity, contains('super.configureFlutterEngine('));
+    expect(
+      activity,
+      contains('addFlags(WindowManager.LayoutParams.FLAG_SECURE'),
+    );
+    expect(
+      activity,
+      contains('clearFlags(WindowManager.LayoutParams.FLAG_SECURE'),
+    );
   });
 
   test('window themes use AppCompat with the app background', () {

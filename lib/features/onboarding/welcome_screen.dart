@@ -1,5 +1,3 @@
-import 'dart:math';
-
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -11,6 +9,7 @@ import '../../ui/app_button.dart';
 import '../../ui/app_icon.dart';
 import '../../ui/app_logo.dart';
 import '../../ui/app_screen.dart';
+import '../../ui/fill_sliver.dart';
 import '../../ui/pressable.dart';
 
 /// The first page of a new app: what it does, and its language.
@@ -35,38 +34,26 @@ class WelcomeScreen extends ConsumerWidget {
     return AppScreen(
       slivers: [
         // In the middle of the page, or as tall as it needs with large text.
-        SliverLayoutBuilder(
-          builder: (_, constraints) => SliverToBoxAdapter(
-            child: ConstrainedBox(
-              constraints: BoxConstraints(
-                minHeight: max(
-                  0,
-                  constraints.viewportMainAxisExtent -
-                      constraints.precedingScrollExtent -
-                      AppScreen.endSpace,
+        FillSliver(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const AppLogo(size: 96),
+              const SizedBox(height: 18),
+              Semantics(
+                header: true,
+                child: Text(
+                  l.welcomeTitle,
+                  style: appText(36, 52, FontWeight.w600),
                 ),
               ),
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const AppLogo(size: 96),
-                  const SizedBox(height: 18),
-                  Semantics(
-                    header: true,
-                    child: Text(
-                      l.welcomeTitle,
-                      style: appText(36, 52, FontWeight.w600),
-                    ),
-                  ),
-                  const SizedBox(height: 10),
-                  Text(
-                    l.welcomeBody,
-                    style: appText(17, 29, FontWeight.w400, ink2),
-                  ),
-                ],
+              const SizedBox(height: 10),
+              Text(
+                l.welcomeBody,
+                style: appText(17, 29, FontWeight.w400, ink2),
               ),
-            ),
+            ],
           ),
         ),
       ],

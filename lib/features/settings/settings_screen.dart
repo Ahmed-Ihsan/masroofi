@@ -16,6 +16,8 @@ import '../../ui/segmented_choice.dart';
 import '../../ui/settings_row.dart';
 import '../../ui/surface_card.dart';
 import '../../ui/toast.dart';
+import '../lock/device_auth.dart';
+import '../lock/lock_controller.dart';
 import 'choice_sheet.dart';
 import 'delete_data_sheet.dart';
 
@@ -279,53 +281,107 @@ class _WeekStartRow extends ConsumerWidget {
   }
 }
 
-/// Turns the lock of the app on and off. Always off until the lock is built.
-class LockSettingRow extends StatelessWidget {
+/// Whether the phone has a screen lock, asked again when the user comes back
+/// from the settings of the phone.
+final _hasScreenLockProvider = FutureProvider.autoDispose<bool>((ref) {
+  final lifecycle = AppLifecycleListener(onResume: ref.invalidateSelf);
+  ref.onDispose(lifecycle.dispose);
+  return ref.watch(deviceAuthProvider).isAvailable();
+});
+
+/// Turns the lock of the app on and off.
+class LockSettingRow extends ConsumerWidget {
   const LockSettingRow({super.key});
 
+  Future<void> _turnOn(BuildContext context, WidgetRef ref) async {
+    final result = await ref
+        .read(lockProvider.notifier)
+        .authenticate(context.l10n);
+    if (!context.mounted) return;
+    switch (result) {
+      case AuthResult.success:
+        await _setLock(context, ref, true);
+      case AuthResult.unavailable:
+        ref.invalidate(_hasScreenLockProvider);
+      case AuthResult.failed:
+        // The prompt has said why.
+        break;
+    }
+  }
+
+  Future<void> _setLock(BuildContext context, WidgetRef ref, bool isOn) =>
+      _save(
+        context,
+        ref,
+        (settings) => settings.update((s) => s.copyWith(lockEnabled: isOn)),
+      );
+
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l10n;
+    final isOn = ref.watch(
+      currentSettingsProvider.select((s) => s.lockEnabled),
+    );
+    // Null until the phone answers, and when it cannot.
+    final hasScreenLock = ref.watch(_hasScreenLockProvider).value;
+    final canChange = isOn || (hasScreenLock ?? false);
     return MergeSemantics(
       child: Semantics(
-        enabled: false,
-        toggled: false,
+        enabled: canChange,
+        toggled: isOn,
         child: SettingsRow(
           icon: 'finger',
           label: l.appLock,
-          hint: l.appLockHint,
-          trailing: const _Toggle(),
+          hint: !isOn && hasScreenLock == false
+              ? l.appLockUnavailable
+              : l.appLockHint,
+          trailing: _Toggle(isOn: isOn, isEnabled: canChange),
           isLast: true,
+          onTap: !canChange
+              ? null
+              : isOn
+              ? () => _setLock(context, ref, false)
+              : () => _turnOn(context, ref),
         ),
       ),
     );
   }
 }
 
-/// A switch that is off.
 class _Toggle extends StatelessWidget {
-  const _Toggle();
+  const _Toggle({required this.isOn, required this.isEnabled});
+
+  final bool isOn;
+  final bool isEnabled;
 
   @override
-  Widget build(BuildContext context) => Opacity(
-    opacity: 0.45,
-    child: Container(
-      width: 52,
-      height: 32,
-      padding: const EdgeInsets.all(4),
-      alignment: AlignmentDirectional.centerStart,
-      decoration: BoxDecoration(
-        color: context.tokens.s2,
-        borderRadius: BorderRadius.circular(16),
-      ),
-      child: Container(
-        width: 24,
-        height: 24,
+  Widget build(BuildContext context) {
+    final tokens = context.tokens;
+    return Opacity(
+      opacity: isEnabled ? 1 : 0.45,
+      child: AnimatedContainer(
+        duration: MediaQuery.disableAnimationsOf(context)
+            ? Duration.zero
+            : const Duration(milliseconds: 150),
+        width: 52,
+        height: 32,
+        padding: const EdgeInsets.all(4),
+        alignment: isOn
+            ? AlignmentDirectional.centerEnd
+            : AlignmentDirectional.centerStart,
         decoration: BoxDecoration(
-          color: context.tokens.ink2,
-          shape: BoxShape.circle,
+          color: isOn ? tokens.lime : tokens.s2,
+          borderRadius: BorderRadius.circular(16),
+        ),
+        child: Container(
+          width: 24,
+          height: 24,
+          decoration: BoxDecoration(
+            color: isOn ? tokens.onLime : tokens.ink2,
+            shape: BoxShape.circle,
+          ),
         ),
       ),
-    ),
-  );
+    );
+  }
 }

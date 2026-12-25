@@ -972,6 +972,25 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appLockHint => 'With your fingerprint or device PIN';
 
   @override
+  String get appLockUnavailable => 'Set up a screen lock on your phone first';
+
+  @override
+  String get appLockStopped =>
+      'App lock was turned off because your phone has no screen lock';
+
+  @override
+  String get lockTitle => 'Msrofy is locked';
+
+  @override
+  String get lockHint => 'Use your fingerprint or device PIN';
+
+  @override
+  String get lockPromptTitle => 'Confirm it\'s you';
+
+  @override
+  String get unlock => 'Unlock';
+
+  @override
   String get version => 'Version';
 
   @override

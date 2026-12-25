@@ -239,18 +239,6 @@ void main() {
     }
   });
 
-  testWidgets('the lock is off and cannot be turned on yet', (t) async {
-    final semantics = t.ensureSemantics();
-    await _pump(t);
-    final flags = t
-        .getSemantics(find.text('قفل التطبيق'))
-        .getSemanticsData()
-        .flagsCollection;
-    expect(flags.isToggled, Tristate.isFalse);
-    expect(flags.isEnabled, Tristate.isFalse);
-    semantics.dispose();
-  });
-
   testWidgets('the version is that of the installed app', (t) async {
     PackageInfo.setMockInitialValues(
       appName: '',

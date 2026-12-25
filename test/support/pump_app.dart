@@ -12,7 +12,10 @@ import 'package:msrofy/core/currency.dart';
 import 'package:msrofy/data/db/database.dart';
 import 'package:msrofy/data/settings_repository.dart';
 import 'package:msrofy/domain/models.dart';
+import 'package:msrofy/features/lock/device_auth.dart';
+import 'package:msrofy/features/lock/secure_window.dart';
 
+import 'lock_fakes.dart';
 import 'test_db.dart';
 import 'usable.dart';
 
@@ -24,7 +27,8 @@ import 'usable.dart';
 /// place of a fixed [now]. Without [settle], it stops at the first frame.
 ///
 /// [reopen] is the database of an earlier call in the same test, to start the
-/// app again with what it saved.
+/// app again with what it saved. [auth] and [window] stand for the phone's
+/// lock and the window of the app.
 Future<AppDatabase> pumpApp(
   WidgetTester t, {
   AppDatabase? reopen,
@@ -36,6 +40,8 @@ Future<AppDatabase> pumpApp(
   DateTime? now,
   DateTime Function()? clock,
   Future<void> Function(AppDatabase)? seed,
+  FakeDeviceAuth? auth,
+  FakeSecureWindow? window,
   bool settle = true,
 }) async {
   setPhone(
@@ -69,6 +75,8 @@ Future<AppDatabase> pumpApp(
         databaseProvider.overrideWithValue(db),
         initialSettingsProvider.overrideWithValue(settings),
         nowProvider.overrideWithValue(clock ?? () => fixed),
+        deviceAuthProvider.overrideWithValue(auth ?? FakeDeviceAuth()),
+        secureWindowProvider.overrideWithValue(window ?? FakeSecureWindow()),
       ],
       child: const MsrofyApp(),
     ),
@@ -129,7 +137,7 @@ String appLocation(WidgetTester t) => appRouter(t).state.uri.toString();
 /// themes, and its use on a small phone with the largest text.
 ///
 /// [act] opens a sheet or fills a form first. [region] is the country of the
-/// phone. The images are in
+/// phone. [auth] makes the phone's lock of each test. The images are in
 /// `test/goldens`, and are made with `flutter test --update-goldens <file>`.
 void screenMatrix(
   String name, {
@@ -138,6 +146,7 @@ void screenMatrix(
   double height = 844,
   Future<void> Function(AppDatabase)? seed,
   Future<void> Function(WidgetTester)? act,
+  FakeDeviceAuth Function()? auth,
 }) {
   for (final lang in ['ar', 'en']) {
     final phone = region == null ? lang : '$lang-$region';
@@ -155,6 +164,7 @@ void screenMatrix(
             brightness: brightness,
             size: Size(390, height),
             seed: seed,
+            auth: auth?.call(),
           );
           await act?.call(t);
           await t.pumpAndSettle();
@@ -184,6 +194,7 @@ void screenMatrix(
         textScale: 2,
         size: const Size(360, 640),
         seed: seed,
+        auth: auth?.call(),
       );
       await act?.call(t);
       await t.pumpAndSettle();

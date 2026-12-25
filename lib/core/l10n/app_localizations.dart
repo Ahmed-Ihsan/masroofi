@@ -1805,6 +1805,42 @@ abstract class AppLocalizations {
   /// **'بالبصمة أو رمز الجهاز'**
   String get appLockHint;
 
+  /// No description provided for @appLockUnavailable.
+  ///
+  /// In ar, this message translates to:
+  /// **'فعّل قفل شاشة الهاتف أولًا'**
+  String get appLockUnavailable;
+
+  /// No description provided for @appLockStopped.
+  ///
+  /// In ar, this message translates to:
+  /// **'أُوقف قفل التطبيق لأن الهاتف بلا قفل شاشة'**
+  String get appLockStopped;
+
+  /// No description provided for @lockTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'مصروفي مقفل'**
+  String get lockTitle;
+
+  /// No description provided for @lockHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'استخدم بصمتك أو رمز الجهاز'**
+  String get lockHint;
+
+  /// No description provided for @lockPromptTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تأكيد هويتك'**
+  String get lockPromptTitle;
+
+  /// No description provided for @unlock.
+  ///
+  /// In ar, this message translates to:
+  /// **'فتح'**
+  String get unlock;
+
   /// No description provided for @version.
   ///
   /// In ar, this message translates to:

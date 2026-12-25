@@ -976,6 +976,24 @@ class AppLocalizationsAr extends AppLocalizations {
   String get appLockHint => 'بالبصمة أو رمز الجهاز';
 
   @override
+  String get appLockUnavailable => 'فعّل قفل شاشة الهاتف أولًا';
+
+  @override
+  String get appLockStopped => 'أُوقف قفل التطبيق لأن الهاتف بلا قفل شاشة';
+
+  @override
+  String get lockTitle => 'مصروفي مقفل';
+
+  @override
+  String get lockHint => 'استخدم بصمتك أو رمز الجهاز';
+
+  @override
+  String get lockPromptTitle => 'تأكيد هويتك';
+
+  @override
+  String get unlock => 'فتح';
+
+  @override
   String get version => 'الإصدار';
 
   @override

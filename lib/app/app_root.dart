@@ -9,6 +9,7 @@ import '../core/theme/app_theme.dart';
 import '../data/db/database.dart';
 import '../data/settings_repository.dart';
 import '../domain/models.dart';
+import '../features/lock/secure_window.dart';
 import '../ui/app_button.dart';
 import '../ui/app_screen.dart';
 import 'app.dart';
@@ -22,7 +23,10 @@ typedef AppData = ({AppDatabase db, AppSettings settings});
 Future<AppData?> openAppData(AppDatabase Function() open) async {
   final db = open();
   try {
-    return (db: db, settings: await SettingsRepository(db).load());
+    final settings = await SettingsRepository(db).load();
+    // Before the first frame, so that it is never in the recent apps.
+    if (settings.lockEnabled) await const ChannelSecureWindow().setSecure(true);
+    return (db: db, settings: settings);
   } catch (error, stack) {
     FlutterError.reportError(
       FlutterErrorDetails(
