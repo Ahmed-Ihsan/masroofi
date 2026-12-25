@@ -247,4 +247,94 @@ void main() {
     );
     expect(value(tester).text, '\u22121,500.50');
   });
+
+  testWidgets('an empty field can stand for an amount', (tester) async {
+    reported = [];
+    await pumpUi(
+      tester,
+      Center(
+        child: MoneyField(
+          label: 'الرصيد',
+          emptyValue: 0,
+          allowNegative: true,
+          onChanged: reported.add,
+        ),
+      ),
+    );
+    expect(find.text('0'), findsOneWidget);
+    await tester.showKeyboard(find.byType(TextField));
+    await type(tester, '5');
+    await tester.enterText(find.byType(TextField), '');
+    expect(reported.last, 0);
+    // Unfinished or unreadable text is not empty.
+    for (final text in ['-', '1,5']) {
+      await tester.enterText(find.byType(TextField), text);
+      expect(reported.last, isNull, reason: text);
+    }
+  });
+
+  group('the large field', () {
+    Future<void> pumpLarge(WidgetTester tester, {double textScale = 1}) async {
+      reported = [];
+      tester.view
+        ..physicalSize = const Size(360, 640)
+        ..devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      await pumpUi(
+        tester,
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 20),
+          child: MoneyField.large(
+            label: 'ميزانية الشهر',
+            onChanged: reported.add,
+          ),
+        ),
+        textScale: textScale,
+      );
+    }
+
+    testWidgets('reads, groups and checks like the other one', (tester) async {
+      await pumpLarge(tester);
+      expect(find.text('ميزانية الشهر'), findsOneWidget);
+      expect(find.text('د.ع'), findsOneWidget);
+      await tester.enterText(find.byType(TextField), '١٢٠٠٠٠٠');
+      await tester.pump();
+      expect(value(tester).text, '1,200,000');
+      expect(reported.last, 1200000);
+
+      await tester.enterText(find.byType(TextField), '1,5');
+      await tester.pump();
+      expect(reported.last, isNull);
+      expect(find.text('اكتب مبلغًا صحيحًا'), findsOneWidget);
+    });
+
+    for (final textScale in [1.0, 2.0]) {
+      testWidgets('shrinks the longest amount to fit, text ×$textScale', (
+        tester,
+      ) async {
+        await pumpLarge(tester, textScale: textScale);
+        double height() => tester
+            .renderObject<RenderBox>(find.byType(EditableText))
+            .size
+            .height;
+        await tester.enterText(find.byType(TextField), '5');
+        await tester.pumpAndSettle();
+        final before = height();
+
+        await tester.enterText(find.byType(TextField), '999999999999');
+        await tester.pumpAndSettle();
+        final position = tester
+            .state<ScrollableState>(
+              find.descendant(
+                of: find.byType(TextField),
+                matching: find.byType(Scrollable),
+              ),
+            )
+            .position;
+        expect(position.maxScrollExtent, 0);
+        expect(height(), lessThan(before));
+        expect(tester.takeException(), isNull);
+      });
+    }
+  });
 }

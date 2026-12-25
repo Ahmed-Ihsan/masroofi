@@ -111,5 +111,77 @@
     "description": "عند فشل فتح قاعدة البيانات"
   },
   "openFailedBody": "لم يُحذف شيء. تأكد من وجود مساحة فارغة في هاتفك، ثم أعد المحاولة.",
-  "retry": "إعادة المحاولة"
+  "retry": "إعادة المحاولة",
+  "languageGroup": "اللغة",
+  "@languageGroup": {
+    "description": "مجموعة اختيار اللغة، لقارئ الشاشة"
+  },
+  "languageArabic": "العربية",
+  "@languageArabic": {
+    "description": "اسم اللغة بلغتها، لا يُترجم"
+  },
+  "languageEnglish": "English",
+  "@languageEnglish": {
+    "description": "اسم اللغة بلغتها، لا يُترجم"
+  },
+  "welcomeTitle": "اعرف أين يذهب مصروفك",
+  "welcomeBody": "سجّل ما تصرفه في ثوانٍ، واعرف كم تقدر تصرف اليوم.",
+  "welcomeStart": "ابدأ",
+  "welcomePrivacy": "بدون تسجيل دخول. بياناتك على هاتفك.",
+  "onboardingStep": "الخطوة {step} من {count}",
+  "@onboardingStep": {
+    "description": "نقاط التقدم، لقارئ الشاشة",
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "next": "التالي",
+  "currencyTitle": "ما عملتك؟",
+  "currencySearch": "ابحث بالاسم أو الرمز",
+  "currencySuggested": "مقترحة لك",
+  "currencyArab": "العملات العربية",
+  "currencyOthers": "بقية العملات",
+  "currencyNoMatch": "لا توجد عملة مطابقة",
+  "currencyLockNote": "لا يمكن تغييرها بعد تسجيل بيانات",
+  "firstWalletTitle": "أضف أول محفظة",
+  "walletDefaultName": "كاش",
+  "@walletDefaultName": {
+    "description": "اسم أول محفظة المقترح"
+  },
+  "walletCurrentBalance": "رصيدك الحالي",
+  "@walletCurrentBalance": {
+    "description": "تحت الرصيد على بطاقة المحفظة"
+  },
+  "walletName": "اسم المحفظة",
+  "walletBalanceNow": "كم فيها الآن؟",
+  "color": "اللون",
+  "walletColorGroup": "لون البطاقة",
+  "@walletColorGroup": {
+    "description": "مجموعة الألوان، لقارئ الشاشة"
+  },
+  "walletColorLime": "ليموني",
+  "walletColorSky": "سماوي",
+  "walletColorCoal": "فحمي",
+  "walletColorCoral": "مرجاني",
+  "walletColorViolet": "بنفسجي",
+  "walletColorSand": "رملي",
+  "firstBudgetTitle": "كم تريد أن تصرف في الشهر؟",
+  "firstBudgetBody": "نقسم المبلغ على الأيام، ونعرض لك كم تقدر تصرف كل يوم.",
+  "monthBudget": "ميزانية الشهر",
+  "budgetPerDay": "يعني تقريبًا {amount} في اليوم",
+  "@budgetPerDay": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "startUsing": "ابدأ الاستخدام",
+  "skipNow": "تخطَّ الآن",
+  "saveFailed": "تعذّر الحفظ. حاول مرة أخرى."
 }

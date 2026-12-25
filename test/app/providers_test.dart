@@ -74,6 +74,29 @@ void main() {
     });
   });
 
+  group('another currency in onboarding keeps the typed balance', () {
+    for (final (from, balance, to, expected) in [
+      ('IQD', 150000, 'KWD', 150000000),
+      ('KWD', 1500, 'SAR', 150),
+      ('KWD', -1500, 'SAR', -150),
+      ('KWD', 2000, 'IQD', 2),
+      ('SAR', 150, 'USD', 150),
+      // 1.255 and 1.5 cannot be written there, and the last is too large.
+      ('KWD', 1255, 'SAR', 0),
+      ('KWD', 1500, 'IQD', 0),
+      ('IQD', 999999999999, 'KWD', 0),
+    ]) {
+      test('$balance $from is $expected $to', () {
+        final c = container();
+        c.read(onboardingDraftProvider.notifier)
+          ..selectCurrency(currencyByCode(from))
+          ..update((d) => d.copyWith(walletBalance: balance))
+          ..selectCurrency(currencyByCode(to));
+        expect(c.read(onboardingDraftProvider).walletBalance, expected);
+      });
+    }
+  });
+
   test('edits are stamped with the app clock', () async {
     await seedDemo(db);
     final now = DateTime(2030, 1, 2, 3, 4);

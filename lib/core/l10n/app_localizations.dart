@@ -328,6 +328,222 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'إعادة المحاولة'**
   String get retry;
+
+  /// مجموعة اختيار اللغة، لقارئ الشاشة
+  ///
+  /// In ar, this message translates to:
+  /// **'اللغة'**
+  String get languageGroup;
+
+  /// اسم اللغة بلغتها، لا يُترجم
+  ///
+  /// In ar, this message translates to:
+  /// **'العربية'**
+  String get languageArabic;
+
+  /// اسم اللغة بلغتها، لا يُترجم
+  ///
+  /// In ar, this message translates to:
+  /// **'English'**
+  String get languageEnglish;
+
+  /// No description provided for @welcomeTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'اعرف أين يذهب مصروفك'**
+  String get welcomeTitle;
+
+  /// No description provided for @welcomeBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'سجّل ما تصرفه في ثوانٍ، واعرف كم تقدر تصرف اليوم.'**
+  String get welcomeBody;
+
+  /// No description provided for @welcomeStart.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابدأ'**
+  String get welcomeStart;
+
+  /// No description provided for @welcomePrivacy.
+  ///
+  /// In ar, this message translates to:
+  /// **'بدون تسجيل دخول. بياناتك على هاتفك.'**
+  String get welcomePrivacy;
+
+  /// نقاط التقدم، لقارئ الشاشة
+  ///
+  /// In ar, this message translates to:
+  /// **'الخطوة {step} من {count}'**
+  String onboardingStep(int step, int count);
+
+  /// No description provided for @next.
+  ///
+  /// In ar, this message translates to:
+  /// **'التالي'**
+  String get next;
+
+  /// No description provided for @currencyTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما عملتك؟'**
+  String get currencyTitle;
+
+  /// No description provided for @currencySearch.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابحث بالاسم أو الرمز'**
+  String get currencySearch;
+
+  /// No description provided for @currencySuggested.
+  ///
+  /// In ar, this message translates to:
+  /// **'مقترحة لك'**
+  String get currencySuggested;
+
+  /// No description provided for @currencyArab.
+  ///
+  /// In ar, this message translates to:
+  /// **'العملات العربية'**
+  String get currencyArab;
+
+  /// No description provided for @currencyOthers.
+  ///
+  /// In ar, this message translates to:
+  /// **'بقية العملات'**
+  String get currencyOthers;
+
+  /// No description provided for @currencyNoMatch.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد عملة مطابقة'**
+  String get currencyNoMatch;
+
+  /// No description provided for @currencyLockNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يمكن تغييرها بعد تسجيل بيانات'**
+  String get currencyLockNote;
+
+  /// No description provided for @firstWalletTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'أضف أول محفظة'**
+  String get firstWalletTitle;
+
+  /// اسم أول محفظة المقترح
+  ///
+  /// In ar, this message translates to:
+  /// **'كاش'**
+  String get walletDefaultName;
+
+  /// تحت الرصيد على بطاقة المحفظة
+  ///
+  /// In ar, this message translates to:
+  /// **'رصيدك الحالي'**
+  String get walletCurrentBalance;
+
+  /// No description provided for @walletName.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسم المحفظة'**
+  String get walletName;
+
+  /// No description provided for @walletBalanceNow.
+  ///
+  /// In ar, this message translates to:
+  /// **'كم فيها الآن؟'**
+  String get walletBalanceNow;
+
+  /// No description provided for @color.
+  ///
+  /// In ar, this message translates to:
+  /// **'اللون'**
+  String get color;
+
+  /// مجموعة الألوان، لقارئ الشاشة
+  ///
+  /// In ar, this message translates to:
+  /// **'لون البطاقة'**
+  String get walletColorGroup;
+
+  /// No description provided for @walletColorLime.
+  ///
+  /// In ar, this message translates to:
+  /// **'ليموني'**
+  String get walletColorLime;
+
+  /// No description provided for @walletColorSky.
+  ///
+  /// In ar, this message translates to:
+  /// **'سماوي'**
+  String get walletColorSky;
+
+  /// No description provided for @walletColorCoal.
+  ///
+  /// In ar, this message translates to:
+  /// **'فحمي'**
+  String get walletColorCoal;
+
+  /// No description provided for @walletColorCoral.
+  ///
+  /// In ar, this message translates to:
+  /// **'مرجاني'**
+  String get walletColorCoral;
+
+  /// No description provided for @walletColorViolet.
+  ///
+  /// In ar, this message translates to:
+  /// **'بنفسجي'**
+  String get walletColorViolet;
+
+  /// No description provided for @walletColorSand.
+  ///
+  /// In ar, this message translates to:
+  /// **'رملي'**
+  String get walletColorSand;
+
+  /// No description provided for @firstBudgetTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'كم تريد أن تصرف في الشهر؟'**
+  String get firstBudgetTitle;
+
+  /// No description provided for @firstBudgetBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'نقسم المبلغ على الأيام، ونعرض لك كم تقدر تصرف كل يوم.'**
+  String get firstBudgetBody;
+
+  /// No description provided for @monthBudget.
+  ///
+  /// In ar, this message translates to:
+  /// **'ميزانية الشهر'**
+  String get monthBudget;
+
+  /// No description provided for @budgetPerDay.
+  ///
+  /// In ar, this message translates to:
+  /// **'يعني تقريبًا {amount} في اليوم'**
+  String budgetPerDay(String amount);
+
+  /// No description provided for @startUsing.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابدأ الاستخدام'**
+  String get startUsing;
+
+  /// No description provided for @skipNow.
+  ///
+  /// In ar, this message translates to:
+  /// **'تخطَّ الآن'**
+  String get skipNow;
+
+  /// No description provided for @saveFailed.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر الحفظ. حاول مرة أخرى.'**
+  String get saveFailed;
 }
 
 class _AppLocalizationsDelegate

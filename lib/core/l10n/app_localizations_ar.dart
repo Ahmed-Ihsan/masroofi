@@ -136,4 +136,117 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get retry => 'إعادة المحاولة';
+
+  @override
+  String get languageGroup => 'اللغة';
+
+  @override
+  String get languageArabic => 'العربية';
+
+  @override
+  String get languageEnglish => 'English';
+
+  @override
+  String get welcomeTitle => 'اعرف أين يذهب مصروفك';
+
+  @override
+  String get welcomeBody => 'سجّل ما تصرفه في ثوانٍ، واعرف كم تقدر تصرف اليوم.';
+
+  @override
+  String get welcomeStart => 'ابدأ';
+
+  @override
+  String get welcomePrivacy => 'بدون تسجيل دخول. بياناتك على هاتفك.';
+
+  @override
+  String onboardingStep(int step, int count) {
+    return 'الخطوة $step من $count';
+  }
+
+  @override
+  String get next => 'التالي';
+
+  @override
+  String get currencyTitle => 'ما عملتك؟';
+
+  @override
+  String get currencySearch => 'ابحث بالاسم أو الرمز';
+
+  @override
+  String get currencySuggested => 'مقترحة لك';
+
+  @override
+  String get currencyArab => 'العملات العربية';
+
+  @override
+  String get currencyOthers => 'بقية العملات';
+
+  @override
+  String get currencyNoMatch => 'لا توجد عملة مطابقة';
+
+  @override
+  String get currencyLockNote => 'لا يمكن تغييرها بعد تسجيل بيانات';
+
+  @override
+  String get firstWalletTitle => 'أضف أول محفظة';
+
+  @override
+  String get walletDefaultName => 'كاش';
+
+  @override
+  String get walletCurrentBalance => 'رصيدك الحالي';
+
+  @override
+  String get walletName => 'اسم المحفظة';
+
+  @override
+  String get walletBalanceNow => 'كم فيها الآن؟';
+
+  @override
+  String get color => 'اللون';
+
+  @override
+  String get walletColorGroup => 'لون البطاقة';
+
+  @override
+  String get walletColorLime => 'ليموني';
+
+  @override
+  String get walletColorSky => 'سماوي';
+
+  @override
+  String get walletColorCoal => 'فحمي';
+
+  @override
+  String get walletColorCoral => 'مرجاني';
+
+  @override
+  String get walletColorViolet => 'بنفسجي';
+
+  @override
+  String get walletColorSand => 'رملي';
+
+  @override
+  String get firstBudgetTitle => 'كم تريد أن تصرف في الشهر؟';
+
+  @override
+  String get firstBudgetBody =>
+      'نقسم المبلغ على الأيام، ونعرض لك كم تقدر تصرف كل يوم.';
+
+  @override
+  String get monthBudget => 'ميزانية الشهر';
+
+  @override
+  String budgetPerDay(String amount) {
+    return 'يعني تقريبًا $amount في اليوم';
+  }
+
+  @override
+  String get startUsing => 'ابدأ الاستخدام';
+
+  @override
+  String get skipNow => 'تخطَّ الآن';
+
+  @override
+  String get saveFailed => 'تعذّر الحفظ. حاول مرة أخرى.';
 }

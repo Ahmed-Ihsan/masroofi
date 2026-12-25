@@ -11,6 +11,7 @@ class AppTextField extends StatelessWidget {
     required this.label,
     required this.controller,
     this.onChanged,
+    this.hint,
     this.helper,
     this.error,
     this.suffix,
@@ -24,6 +25,9 @@ class AppTextField extends StatelessWidget {
   final String label;
   final TextEditingController controller;
   final ValueChanged<String>? onChanged;
+
+  /// Shown in the field while it is empty.
+  final String? hint;
 
   /// A line under the field. [error] takes its place.
   final String? helper;
@@ -43,6 +47,7 @@ class AppTextField extends StatelessWidget {
   Widget build(BuildContext context) {
     final tokens = context.tokens;
     final note = error ?? helper;
+    final style = this.style ?? appText(17, 24, FontWeight.w500, tokens.ink);
     return MergeSemantics(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -52,7 +57,7 @@ class AppTextField extends StatelessWidget {
           TextField(
             controller: controller,
             onChanged: onChanged,
-            style: style ?? appText(17, 24, FontWeight.w500, tokens.ink),
+            style: style,
             textDirection: textDirection,
             textAlign: textAlign,
             keyboardType: keyboardType,
@@ -61,6 +66,8 @@ class AppTextField extends StatelessWidget {
               filled: true,
               fillColor: tokens.s1,
               hoverColor: Colors.transparent,
+              hintText: hint,
+              hintStyle: style.copyWith(color: tokens.ink2),
               contentPadding: const EdgeInsets.symmetric(
                 horizontal: 18,
                 vertical: 16,
@@ -68,6 +75,7 @@ class AppTextField extends StatelessWidget {
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(18),
                 borderSide: BorderSide.none,
+                gapPadding: 0,
               ),
               suffixIconConstraints: const BoxConstraints(),
               suffixIcon: switch (suffix) {

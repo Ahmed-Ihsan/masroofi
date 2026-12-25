@@ -12,9 +12,15 @@ Future<void> expectUsable(WidgetTester t) async {
   await expectLater(t, meetsGuideline(labeledTapTargetGuideline));
 }
 
-/// [expectUsable] for the whole page or sheet in front. It is scrolled to its
-/// end, because what is out of view is not laid out.
+/// [expectUsable] for the whole page or sheet in front. It is scrolled from its
+/// start to its end, because what is out of view is not laid out.
 Future<void> expectUsableToTheEnd(WidgetTester t) async {
+  // Typing in a field may have scrolled to it.
+  final start = _mainScrollPosition(t);
+  if (start != null && start.pixels > 0) {
+    start.jumpTo(0);
+    await t.pumpAndSettle();
+  }
   while (true) {
     await expectUsable(t);
     final position = _mainScrollPosition(t);

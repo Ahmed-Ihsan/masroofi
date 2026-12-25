@@ -13,7 +13,11 @@ import 'usable.dart';
 void main() {
   late BuildContext page;
 
-  Future<void> pumpLongPage(WidgetTester t, {required Widget last}) async {
+  Future<void> pumpLongPage(
+    WidgetTester t, {
+    Widget? first,
+    required Widget last,
+  }) async {
     setPhone(t, size: const Size(360, 640));
     await pumpUi(
       t,
@@ -23,6 +27,7 @@ void main() {
           return AppScreen(
             bottom: AppButton('حفظ', () {}),
             slivers: [
+              if (first != null) SliverToBoxAdapter(child: first),
               for (var i = 0; i < 15; i++)
                 SliverToBoxAdapter(child: AppButton('صف $i', () {})),
               SliverToBoxAdapter(child: last),
@@ -73,6 +78,34 @@ void main() {
     expect(position.maxScrollExtent, greaterThan(100));
     expect(position.pixels, position.maxScrollExtent);
     expect(positionIn(t, AppScreen).pixels, 0);
+    semantics.dispose();
+  });
+
+  testWidgets('goes back to the start of a scrolled page', (t) async {
+    final semantics = t.ensureSemantics();
+    await pumpLongPage(
+      t,
+      first: Center(
+        child: GestureDetector(
+          onTap: () {},
+          child: const SizedBox(width: 60, height: 60),
+        ),
+      ),
+      last: const Text('end'),
+    );
+    final position = positionIn(t, AppScreen);
+    position.jumpTo(position.maxScrollExtent);
+    await t.pumpAndSettle();
+    await expectUsable(t);
+
+    TestFailure? failure;
+    try {
+      await expectUsableToTheEnd(t);
+    } on TestFailure catch (error) {
+      failure = error;
+    }
+    expect(failure, isNotNull);
+    expect(position.pixels, 0);
     semantics.dispose();
   });
 

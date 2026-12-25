@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../core/currency.dart';
+import '../core/money.dart';
 import '../data/app_data_repository.dart';
 import '../data/budget_repository.dart';
 import '../data/category_repository.dart';
@@ -110,10 +111,28 @@ final onboardingDraftProvider =
 
 class OnboardingDraftNotifier extends Notifier<OnboardingDraft> {
   @override
-  OnboardingDraft build() => const OnboardingDraft();
+  OnboardingDraft build() {
+    // Starts over once onboarding is finished, and when all data is deleted.
+    ref.watch(currentSettingsProvider.select((s) => s.currencyCode));
+    return const OnboardingDraft();
+  }
 
   void update(OnboardingDraft Function(OnboardingDraft) change) =>
       state = change(state);
+
+  /// Keeps the balance as it was typed: 150,000 stays 150,000 in a currency
+  /// with other decimals. It goes back to 0 when it cannot be written there.
+  void selectCurrency(Currency currency) {
+    final balance = rescaleMinor(
+      state.walletBalance,
+      from: state.currency?.decimals ?? currency.decimals,
+      to: currency.decimals,
+    );
+    state = state.copyWith(
+      currency: () => currency,
+      walletBalance: balance ?? 0,
+    );
+  }
 }
 
 /// The saved currency, or else the one chosen in onboarding.

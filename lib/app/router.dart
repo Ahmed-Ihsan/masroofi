@@ -2,6 +2,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../features/onboarding/currency_screen.dart';
+import '../features/onboarding/first_budget_screen.dart';
+import '../features/onboarding/first_wallet_screen.dart';
+import '../features/onboarding/welcome_screen.dart';
 import '../features/placeholder_screen.dart';
 import '../ui/app_nav_bar.dart';
 import '../ui/toast.dart';
@@ -43,11 +47,11 @@ GoRouter buildRouter(Ref ref) {
       ),
       GoRoute(
         path: '/welcome',
-        builder: (_, _) => const PlaceholderScreen('/welcome'),
+        builder: (_, _) => const WelcomeScreen(),
         routes: [
-          _placeholder('currency'),
-          _placeholder('wallet'),
-          _placeholder('budget'),
+          GoRoute(path: 'currency', builder: (_, _) => const CurrencyScreen()),
+          GoRoute(path: 'wallet', builder: (_, _) => const FirstWalletScreen()),
+          GoRoute(path: 'budget', builder: (_, _) => const FirstBudgetScreen()),
         ],
       ),
       // Fixed addresses come before the ones with an id, which match anything.

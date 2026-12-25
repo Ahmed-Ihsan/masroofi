@@ -112,16 +112,19 @@ String appLocation(WidgetTester t) => appRouter(t).state.uri.toString();
 /// Registers the tests every page needs: its look in both languages and
 /// themes, and its use on a small phone with the largest text.
 ///
-/// [act] opens a sheet or fills a form first. The images are in
+/// [act] opens a sheet or fills a form first. [region] is the country of the
+/// phone. The images are in
 /// `test/goldens`, and are made with `flutter test --update-goldens <file>`.
 void screenMatrix(
   String name, {
   required String location,
+  String? region,
   double height = 844,
   Future<void> Function(AppDatabase)? seed,
   Future<void> Function(WidgetTester)? act,
 }) {
   for (final lang in ['ar', 'en']) {
+    final phone = region == null ? lang : '$lang-$region';
     for (final brightness in Brightness.values) {
       testWidgets('$name: $lang, ${brightness.name}', (t) async {
         final semantics = t.ensureSemantics();
@@ -132,7 +135,7 @@ void screenMatrix(
           await pumpApp(
             t,
             location: location,
-            lang: lang,
+            lang: phone,
             brightness: brightness,
             size: Size(390, height),
             seed: seed,
@@ -161,7 +164,7 @@ void screenMatrix(
       await pumpApp(
         t,
         location: location,
-        lang: lang,
+        lang: phone,
         textScale: 2,
         size: const Size(360, 640),
         seed: seed,

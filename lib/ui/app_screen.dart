@@ -20,6 +20,9 @@ class AppScreen extends StatelessWidget {
   static const double _maxWidth = 560;
   static const double _glowHeight = 260;
 
+  /// Below the last sliver, when there is a [bottom].
+  static const double endSpace = 8;
+
   /// Scrolls away with the content.
   final Widget? header;
   final List<Widget> slivers;
@@ -90,7 +93,9 @@ class AppScreen extends StatelessWidget {
                               ),
                             SliverPadding(
                               padding: EdgeInsets.only(
-                                bottom: bottom == null ? 24 + safe.bottom : 8,
+                                bottom: bottom == null
+                                    ? 24 + safe.bottom
+                                    : endSpace,
                               ),
                             ),
                           ],

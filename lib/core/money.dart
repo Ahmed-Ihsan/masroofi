@@ -57,6 +57,20 @@ int? parseMinor(String input, int decimals, {bool allowNegative = false}) {
   return isNegative ? -minor : minor;
 }
 
+/// The same written amount in a currency with [to] decimal places instead of
+/// [from], or null when it is too large or has a fraction that does not fit.
+int? rescaleMinor(int minor, {required int from, required int to}) {
+  var result = minor;
+  for (var places = from; places < to; places++) {
+    result *= 10;
+  }
+  for (var places = from; places > to; places--) {
+    if (result % 10 != 0) return null;
+    result ~/= 10;
+  }
+  return result.abs() > kMaxMinor ? null : result;
+}
+
 /// Keeps [s] left-to-right inside right-to-left text.
 String ltrIsolate(String s) => '\u2066$s\u2069';
 

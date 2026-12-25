@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -8,6 +10,7 @@ import '../core/currency.dart';
 import '../core/money.dart';
 import '../core/text_normalize.dart';
 import '../core/theme/app_theme.dart';
+import '../core/theme/tokens.dart';
 import 'app_text_field.dart';
 
 const _minus = '\u2212';
@@ -19,17 +22,34 @@ class MoneyField extends ConsumerStatefulWidget {
     required this.label,
     required this.onChanged,
     this.initial,
+    this.emptyValue,
     this.allowNegative = false,
     this.helper,
-  });
+  }) : _isLarge = false;
+
+  /// The only field of its page: a centred amount without a background, which
+  /// shrinks when there is no room for it.
+  const MoneyField.large({
+    super.key,
+    required this.label,
+    required this.onChanged,
+    this.initial,
+  }) : emptyValue = null,
+       allowNegative = false,
+       helper = null,
+       _isLarge = true;
 
   final String label;
 
   /// Called with null while the field holds no valid amount.
   final ValueChanged<int?> onChanged;
   final int? initial;
+
+  /// The amount an empty field stands for. By default it is not valid.
+  final int? emptyValue;
   final bool allowNegative;
   final String? helper;
+  final bool _isLarge;
 
   @override
   ConsumerState<MoneyField> createState() => _MoneyFieldState();
@@ -58,11 +78,13 @@ class _MoneyFieldState extends ConsumerState<MoneyField> {
     super.dispose();
   }
 
-  int? _parse(int decimals) => parseMinor(
-    _controller.text,
-    decimals,
-    allowNegative: widget.allowNegative,
-  );
+  int? _parse(int decimals) => _controller.text.isEmpty
+      ? widget.emptyValue
+      : parseMinor(
+          _controller.text,
+          decimals,
+          allowNegative: widget.allowNegative,
+        );
 
   @override
   Widget build(BuildContext context) {
@@ -71,23 +93,49 @@ class _MoneyFieldState extends ConsumerState<MoneyField> {
     // A sign or a point alone is the start of an amount, not a mistake.
     final isStarted = _controller.text.contains(RegExp(r'\d'));
     final isRtl = Directionality.of(context) == TextDirection.rtl;
+    final error = isStarted && _parse(decimals) == null
+        ? context.l10n.invalidAmount
+        : null;
+    final currency = switch (active) {
+      null => null,
+      (:final code, decimals: _) =>
+        isRtl ? currencyByCode(code).symbolAr : code,
+    };
+    void onChanged(String _) {
+      setState(() {});
+      widget.onChanged(_parse(decimals));
+    }
 
+    final keyboardType = TextInputType.numberWithOptions(
+      decimal: decimals > 0,
+      signed: widget.allowNegative,
+    );
+    final inputFormatters = [
+      MoneyInputFormatter(allowNegative: widget.allowNegative),
+    ];
+
+    if (widget._isLarge) {
+      return _LargeField(
+        label: widget.label,
+        controller: _controller,
+        onChanged: onChanged,
+        error: error,
+        currency: currency,
+        keyboardType: keyboardType,
+        inputFormatters: inputFormatters,
+      );
+    }
     return AppTextField(
       label: widget.label,
       controller: _controller,
-      onChanged: (_) {
-        setState(() {});
-        widget.onChanged(_parse(decimals));
+      onChanged: onChanged,
+      hint: switch (widget.emptyValue) {
+        null => null,
+        final minor => formatMinor(minor, decimals),
       },
       helper: widget.helper,
-      error: isStarted && _parse(decimals) == null
-          ? context.l10n.invalidAmount
-          : null,
-      suffix: switch (active) {
-        null => null,
-        (:final code, decimals: _) =>
-          isRtl ? currencyByCode(code).symbolAr : code,
-      },
+      error: error,
+      suffix: currency,
       style: appText(
         20,
         24,
@@ -96,14 +144,142 @@ class _MoneyFieldState extends ConsumerState<MoneyField> {
       ).copyWith(fontFeatures: const [FontFeature.tabularFigures()]),
       textDirection: TextDirection.ltr,
       textAlign: isRtl ? TextAlign.right : TextAlign.left,
-      keyboardType: TextInputType.numberWithOptions(
-        decimal: decimals > 0,
-        signed: widget.allowNegative,
+      keyboardType: keyboardType,
+      inputFormatters: inputFormatters,
+    );
+  }
+}
+
+/// The look of [MoneyField.large].
+class _LargeField extends StatelessWidget {
+  const _LargeField({
+    required this.label,
+    required this.controller,
+    required this.onChanged,
+    required this.error,
+    required this.currency,
+    required this.keyboardType,
+    required this.inputFormatters,
+  });
+
+  static const double _fontSize = 52;
+  static const double _minFontSize = 20;
+  static const double _minWidth = 264;
+  static const double _gap = 8;
+
+  /// Room for the caret beside the text.
+  static const double _caretSpace = 6;
+
+  final String label;
+  final TextEditingController controller;
+  final ValueChanged<String> onChanged;
+  final String? error;
+  final String? currency;
+  final TextInputType keyboardType;
+  final List<TextInputFormatter> inputFormatters;
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens = context.tokens;
+    return MergeSemantics(
+      child: Column(
+        spacing: 14,
+        children: [
+          Text(label, style: appText(14, 22, FontWeight.w400, tokens.ink2)),
+          LayoutBuilder(
+            builder: (context, constraints) =>
+                _amount(context, constraints.maxWidth),
+          ),
+          if (error case final error?)
+            Text(
+              error,
+              textAlign: TextAlign.center,
+              style: appText(13, 20, FontWeight.w400, tokens.danger),
+            ),
+        ],
       ),
-      inputFormatters: [
-        MoneyInputFormatter(allowNegative: widget.allowNegative),
+    );
+  }
+
+  /// The input and the currency, in the middle of [width].
+  Widget _amount(BuildContext context, double width) {
+    final tokens = context.tokens;
+    final scaler = MediaQuery.textScalerOf(context);
+    final currency = this.currency ?? '';
+    final currencyStyle = appText(
+      18,
+      28,
+      FontWeight.w400,
+      tokens.ink,
+    ).copyWith(fontFamily: appFontFamily);
+    final room =
+        width - _gap - _textWidth(currency, currencyStyle, scaler).ceil();
+
+    final fullSize = scaler.scale(_fontSize);
+    final fullWidth = _textWidth(controller.text, _style(fullSize));
+    final size = fullWidth <= room - _caretSpace
+        ? fullSize
+        : max(_minFontSize, fullSize * (room - _caretSpace) / fullWidth);
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      crossAxisAlignment: CrossAxisAlignment.baseline,
+      textBaseline: TextBaseline.alphabetic,
+      spacing: _gap,
+      children: [
+        SizedBox(
+          width: min(room, max(_minWidth, fullWidth + _caretSpace)),
+          child: _input(tokens, size),
+        ),
+        Text(currency, style: currencyStyle),
       ],
     );
+  }
+
+  Widget _input(AppTokens tokens, double size) {
+    final style = _style(size).copyWith(color: tokens.ink);
+    // The size already includes the user's text scale.
+    return MediaQuery.withNoTextScaling(
+      child: TextField(
+        controller: controller,
+        onChanged: onChanged,
+        style: style,
+        textDirection: TextDirection.ltr,
+        textAlign: TextAlign.center,
+        textAlignVertical: TextAlignVertical.center,
+        keyboardType: keyboardType,
+        inputFormatters: inputFormatters,
+        decoration: InputDecoration(
+          isCollapsed: true,
+          border: InputBorder.none,
+          constraints: const BoxConstraints(minHeight: 64),
+          hintText: '0',
+          hintStyle: style.copyWith(color: tokens.ink2),
+        ),
+      ),
+    );
+  }
+
+  static TextStyle _style(double size) =>
+      appText(size, size * 64 / _fontSize, FontWeight.w600).copyWith(
+        fontFamily: appFontFamily,
+        letterSpacing: -size / _fontSize,
+        fontFeatures: const [FontFeature.tabularFigures()],
+      );
+
+  static double _textWidth(
+    String text,
+    TextStyle style, [
+    TextScaler scaler = TextScaler.noScaling,
+  ]) {
+    final painter = TextPainter(
+      text: TextSpan(text: text, style: style),
+      textDirection: TextDirection.ltr,
+      textScaler: scaler,
+      maxLines: 1,
+    )..layout();
+    final width = painter.width;
+    painter.dispose();
+    return width;
   }
 }
 

@@ -136,4 +136,118 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get retry => 'Try again';
+
+  @override
+  String get languageGroup => 'Language';
+
+  @override
+  String get languageArabic => 'العربية';
+
+  @override
+  String get languageEnglish => 'English';
+
+  @override
+  String get welcomeTitle => 'Know where your money goes';
+
+  @override
+  String get welcomeBody =>
+      'Log what you spend in seconds, and see how much you can spend today.';
+
+  @override
+  String get welcomeStart => 'Get started';
+
+  @override
+  String get welcomePrivacy => 'No sign-in. Your data stays on your phone.';
+
+  @override
+  String onboardingStep(int step, int count) {
+    return 'Step $step of $count';
+  }
+
+  @override
+  String get next => 'Next';
+
+  @override
+  String get currencyTitle => 'What\'s your currency?';
+
+  @override
+  String get currencySearch => 'Search by name or code';
+
+  @override
+  String get currencySuggested => 'Suggested for you';
+
+  @override
+  String get currencyArab => 'Arab currencies';
+
+  @override
+  String get currencyOthers => 'Other currencies';
+
+  @override
+  String get currencyNoMatch => 'No matching currency';
+
+  @override
+  String get currencyLockNote => 'It can\'t be changed once you\'ve added data';
+
+  @override
+  String get firstWalletTitle => 'Add your first wallet';
+
+  @override
+  String get walletDefaultName => 'Cash';
+
+  @override
+  String get walletCurrentBalance => 'Current balance';
+
+  @override
+  String get walletName => 'Wallet name';
+
+  @override
+  String get walletBalanceNow => 'How much is in it now?';
+
+  @override
+  String get color => 'Color';
+
+  @override
+  String get walletColorGroup => 'Card color';
+
+  @override
+  String get walletColorLime => 'Lime';
+
+  @override
+  String get walletColorSky => 'Sky';
+
+  @override
+  String get walletColorCoal => 'Charcoal';
+
+  @override
+  String get walletColorCoral => 'Coral';
+
+  @override
+  String get walletColorViolet => 'Violet';
+
+  @override
+  String get walletColorSand => 'Sand';
+
+  @override
+  String get firstBudgetTitle => 'How much do you want to spend a month?';
+
+  @override
+  String get firstBudgetBody =>
+      'We split it over the days, and show how much you can spend each day.';
+
+  @override
+  String get monthBudget => 'Monthly budget';
+
+  @override
+  String budgetPerDay(String amount) {
+    return 'That\'s about $amount a day';
+  }
+
+  @override
+  String get startUsing => 'Start using Msrofy';
+
+  @override
+  String get skipNow => 'Skip for now';
+
+  @override
+  String get saveFailed => 'Couldn\'t save. Try again.';
 }
