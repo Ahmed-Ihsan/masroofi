@@ -33,6 +33,8 @@ GoRouter buildRouter(Ref ref) {
     observers: [_ToastDismisser()],
     routes: [
       StatefulShellRoute.indexedStack(
+        // Opening a tab for the first time is not a page over the others.
+        notifyRootObserver: false,
         builder: (_, _, shell) => _TabShell(shell),
         branches: [
           for (final path in ['/', '/activity', '/stats', '/wallets'])

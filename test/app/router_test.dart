@@ -106,6 +106,16 @@ void main() {
       expect(find.text('تم الحفظ'), findsNothing);
     });
 
+    testWidgets('stays when a tab is opened for the first time', (t) async {
+      await pumpApp(t, seed: seedCurrency);
+      showToast(page(t), 'تم الحفظ');
+      await t.pump();
+
+      appRouter(t).go('/activity');
+      await t.pumpAndSettle();
+      expect(find.text('تم الحفظ'), findsOneWidget);
+    });
+
     testWidgets('stays when the page that shows it closes', (t) async {
       await pumpApp(t, seed: seedCurrency);
       appRouter(t).push('/settings').ignore();
