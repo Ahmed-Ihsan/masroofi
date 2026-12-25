@@ -99,5 +99,43 @@ void main() {
     test('writes a single day as a day', () {
       check(today, today, '25 ديسمبر', 'December 25');
     });
+
+    test('adds the year once when it is not the current one', () {
+      void checkPast(
+        LocalDate start,
+        LocalDate end,
+        String arabic,
+        String english,
+      ) {
+        final range = DateRange(start, end);
+        expect(rangeLabel(range, 'ar', today: today), arabic);
+        expect(rangeLabel(range, 'en', today: today), english);
+      }
+
+      checkPast(
+        LocalDate(2025, 3, 1),
+        LocalDate(2025, 3, 7),
+        'من 1 إلى 7 مارس 2025',
+        'March 1 to 7, 2025',
+      );
+      checkPast(
+        LocalDate(2025, 3, 29),
+        LocalDate(2025, 4, 4),
+        'من 29 مارس إلى 4 أبريل 2025',
+        'March 29 to April 4, 2025',
+      );
+      checkPast(
+        LocalDate(2025, 3, 1),
+        LocalDate(2025, 3, 1),
+        '1 مارس 2025',
+        'March 1, 2025',
+      );
+      checkPast(
+        LocalDate(2026, 12, 19),
+        today,
+        'من 19 إلى 25 ديسمبر',
+        'December 19 to 25',
+      );
+    });
   });
 }

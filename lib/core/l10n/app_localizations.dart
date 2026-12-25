@@ -1084,6 +1084,132 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'{detail}، {day}'**
   String detailWithDay(String detail, String day);
+
+  /// No description provided for @activitySubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'كل مصاريفك في مكان واحد'**
+  String get activitySubtitle;
+
+  /// No description provided for @searchTxns.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابحث في الملاحظات والفئات'**
+  String get searchTxns;
+
+  /// اختيار يومي أو أسبوعي أو شهري، لقارئ الشاشة
+  ///
+  /// In ar, this message translates to:
+  /// **'تجميع الحركات'**
+  String get groupBy;
+
+  /// No description provided for @daily.
+  ///
+  /// In ar, this message translates to:
+  /// **'يومي'**
+  String get daily;
+
+  /// No description provided for @weekly.
+  ///
+  /// In ar, this message translates to:
+  /// **'أسبوعي'**
+  String get weekly;
+
+  /// No description provided for @monthly.
+  ///
+  /// In ar, this message translates to:
+  /// **'شهري'**
+  String get monthly;
+
+  /// مجموع مصروف اليوم أو الأسبوع أو الشهر
+  ///
+  /// In ar, this message translates to:
+  /// **'مصروف {amount}'**
+  String groupSpent(String amount);
+
+  /// زر، لقارئ الشاشة
+  ///
+  /// In ar, this message translates to:
+  /// **'فلترة'**
+  String get filter;
+
+  /// الزر نفسه عندما تكون الفلترة مفعّلة، لقارئ الشاشة
+  ///
+  /// In ar, this message translates to:
+  /// **'فلترة، مفعّلة'**
+  String get filterOn;
+
+  /// No description provided for @filterTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'فلترة الحركات'**
+  String get filterTitle;
+
+  /// نوع الحركة
+  ///
+  /// In ar, this message translates to:
+  /// **'النوع'**
+  String get filterType;
+
+  /// كل أنواع الحركات
+  ///
+  /// In ar, this message translates to:
+  /// **'الكل'**
+  String get allTypes;
+
+  /// No description provided for @period.
+  ///
+  /// In ar, this message translates to:
+  /// **'الفترة'**
+  String get period;
+
+  /// No description provided for @thisMonth.
+  ///
+  /// In ar, this message translates to:
+  /// **'هذا الشهر'**
+  String get thisMonth;
+
+  /// No description provided for @lastMonth.
+  ///
+  /// In ar, this message translates to:
+  /// **'الشهر السابق'**
+  String get lastMonth;
+
+  /// يفتح منتقي التاريخ
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر التاريخ'**
+  String get pickDates;
+
+  /// يلغي الفلترة
+  ///
+  /// In ar, this message translates to:
+  /// **'مسح'**
+  String get clear;
+
+  /// No description provided for @apply.
+  ///
+  /// In ar, this message translates to:
+  /// **'تطبيق'**
+  String get apply;
+
+  /// No description provided for @noTxns.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد حركات بعد'**
+  String get noTxns;
+
+  /// No description provided for @noResults.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا نتائج مطابقة'**
+  String get noResults;
+
+  /// يلغي البحث أيضًا
+  ///
+  /// In ar, this message translates to:
+  /// **'مسح الفلترة'**
+  String get clearFilter;
 }
 
 class _AppLocalizationsDelegate

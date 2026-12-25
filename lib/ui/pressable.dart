@@ -11,6 +11,7 @@ class Pressable extends StatelessWidget {
     this.borderRadius = BorderRadius.zero,
     this.label,
     this.selected,
+    this.exclusive = true,
   });
 
   /// Disabled when null.
@@ -24,13 +25,16 @@ class Pressable extends StatelessWidget {
   /// Null when this is not one of several options.
   final bool? selected;
 
+  /// Whether selecting this one takes the place of another.
+  final bool exclusive;
+
   @override
   Widget build(BuildContext context) => MergeSemantics(
     child: Semantics(
       button: true,
       enabled: onTap != null,
       selected: selected,
-      inMutuallyExclusiveGroup: selected == null ? null : true,
+      inMutuallyExclusiveGroup: selected != null && exclusive ? true : null,
       label: label,
       child: Material(
         type: MaterialType.transparency,

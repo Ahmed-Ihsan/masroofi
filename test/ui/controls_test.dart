@@ -1,9 +1,12 @@
+import 'dart:ui' show Tristate;
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:msrofy/ui/app_button.dart';
 import 'package:msrofy/ui/app_icon.dart';
 import 'package:msrofy/ui/app_screen.dart';
 import 'package:msrofy/ui/app_text_field.dart';
+import 'package:msrofy/ui/choice_pill.dart';
 import 'package:msrofy/ui/page_header.dart';
 import 'package:msrofy/ui/progress_bar.dart';
 import 'package:msrofy/ui/segmented_choice.dart';
@@ -160,5 +163,34 @@ void main() {
       final rect = tester.getRect(find.byKey(key));
       expect((rect.left, rect.right), (220, 780));
     }
+  });
+
+  testWidgets('a pill is read as one of several, or on its own', (
+    tester,
+  ) async {
+    final semantics = tester.ensureSemantics();
+    await pumpUi(
+      tester,
+      Column(
+        children: [
+          ChoicePill('مصروف', selected: true, onTap: () {}),
+          ChoicePill('بقالة', selected: true, exclusive: false, onTap: () {}),
+          ChoicePill('كل الفئات', selected: null, onTap: () {}),
+        ],
+      ),
+    );
+    void check(String label, {required bool selected, required bool isOneOf}) {
+      final flags = tester
+          .getSemantics(find.text(label))
+          .getSemanticsData()
+          .flagsCollection;
+      expect(flags.isSelected == Tristate.isTrue, selected);
+      expect(flags.isInMutuallyExclusiveGroup, isOneOf);
+    }
+
+    check('مصروف', selected: true, isOneOf: true);
+    check('بقالة', selected: true, isOneOf: false);
+    check('كل الفئات', selected: false, isOneOf: false);
+    semantics.dispose();
   });
 }

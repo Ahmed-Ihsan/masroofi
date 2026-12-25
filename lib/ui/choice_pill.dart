@@ -13,28 +13,36 @@ class ChoicePill extends StatelessWidget {
     required this.selected,
     required this.onTap,
     this.icon,
+    this.exclusive = true,
   });
 
   final String label;
-  final bool selected;
+
+  /// Null when it opens something and is not an option itself.
+  final bool? selected;
   final VoidCallback? onTap;
   final String? icon;
+
+  /// False when several can be selected together.
+  final bool exclusive;
 
   @override
   Widget build(BuildContext context) {
     final tokens = context.tokens;
-    final color = selected ? tokens.onLime : tokens.ink;
+    final isSelected = selected ?? false;
+    final color = isSelected ? tokens.onLime : tokens.ink;
     final radius = BorderRadius.circular(22);
     return Pressable(
       onTap: onTap,
       selected: selected,
+      exclusive: exclusive,
       borderRadius: radius,
       // 48 pixels to tap around a shape of 44.
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 2),
         child: Ink(
           decoration: BoxDecoration(
-            color: selected ? tokens.lime : tokens.s2,
+            color: isSelected ? tokens.lime : tokens.s2,
             borderRadius: radius,
           ),
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),

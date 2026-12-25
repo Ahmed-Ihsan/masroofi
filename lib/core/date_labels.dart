@@ -58,20 +58,38 @@ String _dayLabel(
   return _format('$weekday$date', d, lang);
 }
 
-/// "من 25 إلى 31 ديسمبر". The years are shown only when they differ.
-String rangeLabel(DateRange r, String lang) {
+/// "من 25 إلى 31 ديسمبر". The years are shown when they differ, and otherwise
+/// once if it is not the year of [today].
+String rangeLabel(DateRange r, String lang, {LocalDate? today}) {
   final (start, end) = (r.start, r.end);
   final patterns = _patterns(lang);
-  if (start == end) return _format(patterns.day, start, lang);
-
   final sameYear = start.year == end.year;
+  final endsWithYear = !sameYear || (today != null && end.year != today.year);
+  final full = endsWithYear ? patterns.dayYear : patterns.day;
+  if (start == end) return _format(full, start, lang);
+
   final sameMonth = sameYear && start.month == end.month;
-  final full = sameYear ? patterns.day : patterns.dayYear;
   // The month goes with the day it is next to: last in Arabic, first in
   // English.
   final isArabic = lang == 'ar';
   return lookupAppLocalizations(Locale(lang)).dateRange(
-    _format(sameMonth && isArabic ? 'd' : full, start, lang),
-    _format(sameMonth && !isArabic ? 'd' : full, end, lang),
+    _format(
+      switch (sameYear) {
+        false => patterns.dayYear,
+        true when sameMonth && isArabic => 'd',
+        true => patterns.day,
+      },
+      start,
+      lang,
+    ),
+    _format(
+      switch (endsWithYear) {
+        _ when !sameMonth || isArabic => full,
+        true => 'd, y',
+        false => 'd',
+      },
+      end,
+      lang,
+    ),
   );
 }

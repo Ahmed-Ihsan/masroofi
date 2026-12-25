@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../domain/models.dart';
+import '../features/activity/activity_screen.dart';
 import '../features/home/home_screen.dart';
 import '../features/onboarding/currency_screen.dart';
 import '../features/onboarding/first_budget_screen.dart';
@@ -47,7 +48,15 @@ GoRouter buildRouter(Ref ref) {
           StatefulShellBranch(
             routes: [GoRoute(path: '/', builder: (_, _) => const HomeScreen())],
           ),
-          for (final path in ['/activity', '/stats', '/wallets'])
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/activity',
+                builder: (_, _) => const ActivityScreen(),
+              ),
+            ],
+          ),
+          for (final path in ['/stats', '/wallets'])
             StatefulShellBranch(routes: [_placeholder(path)]),
         ],
       ),

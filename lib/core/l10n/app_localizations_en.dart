@@ -553,4 +553,69 @@ class AppLocalizationsEn extends AppLocalizations {
   String detailWithDay(String detail, String day) {
     return '$detail, $day';
   }
+
+  @override
+  String get activitySubtitle => 'All your spending in one place';
+
+  @override
+  String get searchTxns => 'Search notes and categories';
+
+  @override
+  String get groupBy => 'Group transactions';
+
+  @override
+  String get daily => 'Daily';
+
+  @override
+  String get weekly => 'Weekly';
+
+  @override
+  String get monthly => 'Monthly';
+
+  @override
+  String groupSpent(String amount) {
+    return 'Spent $amount';
+  }
+
+  @override
+  String get filter => 'Filter';
+
+  @override
+  String get filterOn => 'Filter, on';
+
+  @override
+  String get filterTitle => 'Filter transactions';
+
+  @override
+  String get filterType => 'Type';
+
+  @override
+  String get allTypes => 'All';
+
+  @override
+  String get period => 'Period';
+
+  @override
+  String get thisMonth => 'This month';
+
+  @override
+  String get lastMonth => 'Last month';
+
+  @override
+  String get pickDates => 'Choose dates';
+
+  @override
+  String get clear => 'Clear';
+
+  @override
+  String get apply => 'Apply';
+
+  @override
+  String get noTxns => 'No transactions yet';
+
+  @override
+  String get noResults => 'No matching results';
+
+  @override
+  String get clearFilter => 'Clear filters';
 }

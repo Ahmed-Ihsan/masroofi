@@ -37,3 +37,18 @@ Future<void> deleteTxnWithUndo(
     action: ToastAction(l.undo, undo),
   );
 }
+
+/// [deleteTxnWithUndo] for a row in a list, where a failure is a message of its
+/// own. Returns whether the transaction is gone.
+Future<bool> tryDeleteTxn(BuildContext context, WidgetRef ref, Txn txn) async {
+  final failed = context.l10n.deleteFailed;
+  final overlay = Overlay.of(context, rootOverlay: true);
+  try {
+    await deleteTxnWithUndo(context, ref, txn);
+    return true;
+  } catch (error, stack) {
+    reportError(error, stack, 'while deleting a transaction');
+    if (overlay.mounted) showToastIn(overlay, failed, icon: 'alert');
+    return false;
+  }
+}

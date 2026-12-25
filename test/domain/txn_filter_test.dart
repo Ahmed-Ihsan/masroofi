@@ -92,4 +92,31 @@ void main() {
     final day = LocalDate(2026, 12, 25);
     expect(TxnFilter(range: DateRange(day, day)).isActive, isTrue);
   });
+
+  test('a copy changes, clears or keeps each part', () {
+    final day = LocalDate(2026, 12, 25);
+    final filter = TxnFilter(
+      type: TxnType.expense,
+      categoryIds: const {'dining'},
+      walletIds: const {'cash'},
+      range: DateRange(day, day),
+      query: 'قهوة',
+    );
+    final same = filter.copyWith();
+    expect(same.type, TxnType.expense);
+    expect(same.categoryIds, {'dining'});
+    expect(same.walletIds, {'cash'});
+    expect(same.range, DateRange(day, day));
+    expect(same.query, 'قهوة');
+
+    final cleared = filter.copyWith(
+      type: () => null,
+      categoryIds: const {},
+      walletIds: const {},
+      range: () => null,
+    );
+    expect(cleared.isActive, isFalse);
+    expect(cleared.query, 'قهوة');
+    expect(cleared.copyWith(query: '').query, isEmpty);
+  });
 }

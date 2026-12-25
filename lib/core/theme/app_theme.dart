@@ -82,5 +82,7 @@ DatePickerThemeData _datePickerTheme(AppTokens tokens) {
     todayForegroundColor: whenSelected(tokens.onLime, tokens.accent),
     todayBackgroundColor: background,
     todayBorder: BorderSide(color: tokens.accent),
+    // Between the two ends of a range, which are lime.
+    rangeSelectionBackgroundColor: tokens.s2,
   );
 }

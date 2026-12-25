@@ -433,5 +433,58 @@
         "type": "String"
       }
     }
+  },
+  "activitySubtitle": "كل مصاريفك في مكان واحد",
+  "searchTxns": "ابحث في الملاحظات والفئات",
+  "groupBy": "تجميع الحركات",
+  "@groupBy": {
+    "description": "اختيار يومي أو أسبوعي أو شهري، لقارئ الشاشة"
+  },
+  "daily": "يومي",
+  "weekly": "أسبوعي",
+  "monthly": "شهري",
+  "groupSpent": "مصروف {amount}",
+  "@groupSpent": {
+    "description": "مجموع مصروف اليوم أو الأسبوع أو الشهر",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "filter": "فلترة",
+  "@filter": {
+    "description": "زر، لقارئ الشاشة"
+  },
+  "filterOn": "فلترة، مفعّلة",
+  "@filterOn": {
+    "description": "الزر نفسه عندما تكون الفلترة مفعّلة، لقارئ الشاشة"
+  },
+  "filterTitle": "فلترة الحركات",
+  "filterType": "النوع",
+  "@filterType": {
+    "description": "نوع الحركة"
+  },
+  "allTypes": "الكل",
+  "@allTypes": {
+    "description": "كل أنواع الحركات"
+  },
+  "period": "الفترة",
+  "thisMonth": "هذا الشهر",
+  "lastMonth": "الشهر السابق",
+  "pickDates": "اختر التاريخ",
+  "@pickDates": {
+    "description": "يفتح منتقي التاريخ"
+  },
+  "clear": "مسح",
+  "@clear": {
+    "description": "يلغي الفلترة"
+  },
+  "apply": "تطبيق",
+  "noTxns": "لا توجد حركات بعد",
+  "noResults": "لا نتائج مطابقة",
+  "clearFilter": "مسح الفلترة",
+  "@clearFilter": {
+    "description": "يلغي البحث أيضًا"
   }
 }

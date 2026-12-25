@@ -22,6 +22,20 @@ final class TxnFilter {
   /// Looked up in the note and the category name.
   final String query;
 
+  TxnFilter copyWith({
+    TxnType? Function()? type,
+    Set<String>? categoryIds,
+    Set<String>? walletIds,
+    DateRange? Function()? range,
+    String? query,
+  }) => TxnFilter(
+    type: type == null ? this.type : type(),
+    categoryIds: categoryIds ?? this.categoryIds,
+    walletIds: walletIds ?? this.walletIds,
+    range: range == null ? this.range : range(),
+    query: query ?? this.query,
+  );
+
   /// Whether the filter sheet restricts the list. The search box is visible
   /// on its own, so [query] does not count.
   bool get isActive =>

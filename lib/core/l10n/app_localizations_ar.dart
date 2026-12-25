@@ -555,4 +555,69 @@ class AppLocalizationsAr extends AppLocalizations {
   String detailWithDay(String detail, String day) {
     return '$detail، $day';
   }
+
+  @override
+  String get activitySubtitle => 'كل مصاريفك في مكان واحد';
+
+  @override
+  String get searchTxns => 'ابحث في الملاحظات والفئات';
+
+  @override
+  String get groupBy => 'تجميع الحركات';
+
+  @override
+  String get daily => 'يومي';
+
+  @override
+  String get weekly => 'أسبوعي';
+
+  @override
+  String get monthly => 'شهري';
+
+  @override
+  String groupSpent(String amount) {
+    return 'مصروف $amount';
+  }
+
+  @override
+  String get filter => 'فلترة';
+
+  @override
+  String get filterOn => 'فلترة، مفعّلة';
+
+  @override
+  String get filterTitle => 'فلترة الحركات';
+
+  @override
+  String get filterType => 'النوع';
+
+  @override
+  String get allTypes => 'الكل';
+
+  @override
+  String get period => 'الفترة';
+
+  @override
+  String get thisMonth => 'هذا الشهر';
+
+  @override
+  String get lastMonth => 'الشهر السابق';
+
+  @override
+  String get pickDates => 'اختر التاريخ';
+
+  @override
+  String get clear => 'مسح';
+
+  @override
+  String get apply => 'تطبيق';
+
+  @override
+  String get noTxns => 'لا توجد حركات بعد';
+
+  @override
+  String get noResults => 'لا نتائج مطابقة';
+
+  @override
+  String get clearFilter => 'مسح الفلترة';
 }
