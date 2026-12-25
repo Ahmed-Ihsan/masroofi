@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 
 import '../core/currency.dart';
 import '../core/local_date.dart';
@@ -92,6 +93,21 @@ final currentSettingsProvider = Provider<AppSettings>(
   (ref) =>
       ref.watch(settingsProvider.select((settings) => settings.value)) ??
       ref.watch(initialSettingsProvider),
+);
+
+/// Whether no amount is saved yet. Afterwards the currency is fixed.
+final canChangeCurrencyProvider = StreamProvider.autoDispose<bool>(
+  (ref) => ref.watch(settingsRepositoryProvider).watchCanChangeCurrency(),
+);
+
+/// How much the user has saved, counted again each time it is asked for.
+final dataCountsProvider = FutureProvider.autoDispose<DataCounts>(
+  (ref) => ref.watch(appDataRepositoryProvider).counts(),
+);
+
+/// The version of the installed app: "1.0.0".
+final appVersionProvider = FutureProvider.autoDispose<String>(
+  (_) async => (await PackageInfo.fromPlatform()).version,
 );
 
 /// What has been chosen in onboarding. Nothing is saved before its last step.

@@ -11,11 +11,15 @@ class SearchField extends StatelessWidget {
     required this.hint,
     required this.controller,
     required this.onChanged,
+    this.onSheet = false,
   });
 
   final String hint;
   final TextEditingController controller;
   final ValueChanged<String> onChanged;
+
+  /// Whether it is on a bottom sheet, which needs a background that stands out.
+  final bool onSheet;
 
   @override
   Widget build(BuildContext context) {
@@ -30,7 +34,7 @@ class SearchField extends StatelessWidget {
         textInputAction: TextInputAction.search,
         decoration: InputDecoration(
           filled: true,
-          fillColor: tokens.s1,
+          fillColor: onSheet ? tokens.sheetField : tokens.s1,
           hoverColor: Colors.transparent,
           contentPadding: const EdgeInsets.symmetric(vertical: 14),
           border: OutlineInputBorder(

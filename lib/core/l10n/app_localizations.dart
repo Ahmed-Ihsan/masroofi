@@ -1702,6 +1702,228 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'هذه فئتك الوحيدة المستخدمة من هذا النوع، فلا يمكن أرشفتها.'**
   String get onlyActiveCategory;
+
+  /// No description provided for @money.
+  ///
+  /// In ar, this message translates to:
+  /// **'المال'**
+  String get money;
+
+  /// No description provided for @appearance.
+  ///
+  /// In ar, this message translates to:
+  /// **'المظهر واللغة'**
+  String get appearance;
+
+  /// No description provided for @security.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأمان'**
+  String get security;
+
+  /// No description provided for @data.
+  ///
+  /// In ar, this message translates to:
+  /// **'البيانات'**
+  String get data;
+
+  /// No description provided for @about.
+  ///
+  /// In ar, this message translates to:
+  /// **'عن التطبيق'**
+  String get about;
+
+  /// No description provided for @currency.
+  ///
+  /// In ar, this message translates to:
+  /// **'العملة'**
+  String get currency;
+
+  /// No description provided for @currencyLocked.
+  ///
+  /// In ar, this message translates to:
+  /// **'ثابتة بعد تسجيل البيانات'**
+  String get currencyLocked;
+
+  /// No description provided for @theme.
+  ///
+  /// In ar, this message translates to:
+  /// **'المظهر'**
+  String get theme;
+
+  /// No description provided for @themeSystem.
+  ///
+  /// In ar, this message translates to:
+  /// **'حسب النظام'**
+  String get themeSystem;
+
+  /// No description provided for @themeLight.
+  ///
+  /// In ar, this message translates to:
+  /// **'فاتح'**
+  String get themeLight;
+
+  /// No description provided for @themeDark.
+  ///
+  /// In ar, this message translates to:
+  /// **'داكن'**
+  String get themeDark;
+
+  /// No description provided for @weekStart.
+  ///
+  /// In ar, this message translates to:
+  /// **'بداية الأسبوع'**
+  String get weekStart;
+
+  /// No description provided for @saturday.
+  ///
+  /// In ar, this message translates to:
+  /// **'السبت'**
+  String get saturday;
+
+  /// No description provided for @sunday.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأحد'**
+  String get sunday;
+
+  /// No description provided for @monday.
+  ///
+  /// In ar, this message translates to:
+  /// **'الاثنين'**
+  String get monday;
+
+  /// No description provided for @appLock.
+  ///
+  /// In ar, this message translates to:
+  /// **'قفل التطبيق'**
+  String get appLock;
+
+  /// No description provided for @appLockHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'بالبصمة أو رمز الجهاز'**
+  String get appLockHint;
+
+  /// No description provided for @version.
+  ///
+  /// In ar, this message translates to:
+  /// **'الإصدار'**
+  String get version;
+
+  /// No description provided for @deleteAll.
+  ///
+  /// In ar, this message translates to:
+  /// **'حذف كل البيانات'**
+  String get deleteAll;
+
+  /// No description provided for @deleteAllTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'حذف كل البيانات؟'**
+  String get deleteAllTitle;
+
+  /// items قائمة مثل: 3 محافظ، و148 حركة، و5 ميزانيات
+  ///
+  /// In ar, this message translates to:
+  /// **'سيُحذف من هذا الهاتف: {items}. لا يمكن التراجع.'**
+  String deleteAllBody(String items);
+
+  /// No description provided for @deleteAllBodyEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'سيُحذف كل ما سجّلته على هذا الهاتف. لا يمكن التراجع.'**
+  String get deleteAllBodyEmpty;
+
+  /// No description provided for @walletCount.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, zero{لا محافظ} one{محفظة واحدة} two{محفظتان} few{{count} محافظ} many{{count} محفظة} other{{count} محفظة}}'**
+  String walletCount(int count);
+
+  /// No description provided for @txnCount.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, zero{لا حركات} one{حركة واحدة} two{حركتان} few{{count} حركات} many{{count} حركة} other{{count} حركة}}'**
+  String txnCount(int count);
+
+  /// No description provided for @budgetCount.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, zero{لا ميزانيات} one{ميزانية واحدة} two{ميزانيتان} few{{count} ميزانيات} many{{count} ميزانية} other{{count} ميزانية}}'**
+  String budgetCount(int count);
+
+  /// بين عناصر القائمة قبل الأخير
+  ///
+  /// In ar, this message translates to:
+  /// **'{items}، و{item}'**
+  String listAnd(String items, String item);
+
+  /// قبل آخر عنصر في القائمة
+  ///
+  /// In ar, this message translates to:
+  /// **'{items}، و{item}'**
+  String listLast(String items, String item);
+
+  /// الكلمة التي يكتبها المستخدم لتأكيد حذف كل البيانات
+  ///
+  /// In ar, this message translates to:
+  /// **'حذف'**
+  String get deleteWord;
+
+  /// No description provided for @deleteWordLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب كلمة «{word}» للتأكيد'**
+  String deleteWordLabel(String word);
+
+  /// No description provided for @privacy.
+  ///
+  /// In ar, this message translates to:
+  /// **'سياسة الخصوصية'**
+  String get privacy;
+
+  /// No description provided for @privacyTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'بياناتك على هاتفك فقط.'**
+  String get privacyTitle;
+
+  /// No description provided for @privacyKept.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما نحفظه'**
+  String get privacyKept;
+
+  /// No description provided for @privacyKeptBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'المحافظ والحركات والميزانيات التي تكتبها أنت، داخل ذاكرة التطبيق على هاتفك.'**
+  String get privacyKeptBody;
+
+  /// No description provided for @privacyNever.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما لا نفعله'**
+  String get privacyNever;
+
+  /// No description provided for @privacyNeverBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا إعلانات، ولا تتبع، ولا سيرفر يستقبل بياناتك.'**
+  String get privacyNeverBody;
+
+  /// No description provided for @privacyDelete.
+  ///
+  /// In ar, this message translates to:
+  /// **'حذف بياناتك'**
+  String get privacyDelete;
+
+  /// No description provided for @privacyDeleteBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'من الإعدادات، اختر «حذف كل البيانات».'**
+  String get privacyDeleteBody;
 }
 
 class _AppLocalizationsDelegate

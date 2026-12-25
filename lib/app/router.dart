@@ -11,7 +11,8 @@ import '../features/onboarding/currency_screen.dart';
 import '../features/onboarding/first_budget_screen.dart';
 import '../features/onboarding/first_wallet_screen.dart';
 import '../features/onboarding/welcome_screen.dart';
-import '../features/placeholder_screen.dart';
+import '../features/settings/privacy_screen.dart';
+import '../features/settings/settings_screen.dart';
 import '../features/stats/stats_screen.dart';
 import '../features/txn_form/txn_form_screen.dart';
 import '../features/wallets/wallet_details_screen.dart';
@@ -112,8 +113,8 @@ GoRouter buildRouter(Ref ref) {
       ),
       GoRoute(path: '/budgets', builder: (_, _) => const BudgetsScreen()),
       GoRoute(path: '/categories', builder: (_, _) => const CategoriesScreen()),
-      _placeholder('/settings'),
-      _placeholder('/privacy'),
+      GoRoute(path: '/settings', builder: (_, _) => const SettingsScreen()),
+      GoRoute(path: '/privacy', builder: (_, _) => const PrivacyScreen()),
     ],
   );
   ref.onDispose(() {
@@ -122,9 +123,6 @@ GoRouter buildRouter(Ref ref) {
   });
   return router;
 }
-
-GoRoute _placeholder(String path) =>
-    GoRoute(path: path, builder: (_, _) => PlaceholderScreen(path));
 
 /// The four tabs, which keep their state, above the bottom bar.
 class _TabShell extends StatelessWidget {

@@ -22,11 +22,15 @@ class CurrencyList extends StatefulWidget {
     super.key,
     required this.selected,
     required this.onSelect,
+    this.onSheet = false,
   });
 
   /// The code of the marked currency.
   final String? selected;
   final ValueChanged<Currency> onSelect;
+
+  /// Whether it is on a bottom sheet, which needs backgrounds that stand out.
+  final bool onSheet;
 
   @override
   State<CurrencyList> createState() => _CurrencyListState();
@@ -52,6 +56,7 @@ class _CurrencyListState extends State<CurrencyList> {
           hint: l.currencySearch,
           controller: _search,
           onChanged: (_) => setState(() {}),
+          onSheet: widget.onSheet,
         ),
         if (_search.text.trim().isEmpty)
           ..._sections(context)
@@ -106,6 +111,7 @@ class _CurrencyListState extends State<CurrencyList> {
 
   Widget _card(BuildContext context, List<Currency> currencies) => SurfaceCard(
     padding: const EdgeInsets.symmetric(horizontal: 18),
+    color: widget.onSheet ? context.tokens.sheetField : null,
     child: Column(
       children: [
         for (final (index, currency) in currencies.indexed)

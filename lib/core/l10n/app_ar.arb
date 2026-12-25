@@ -786,5 +786,103 @@
   "categoryTypes": "نوع الفئات",
   "archiveCategory": "أرشفة الفئة",
   "categoryArchived": "تمت أرشفة الفئة",
-  "onlyActiveCategory": "هذه فئتك الوحيدة المستخدمة من هذا النوع، فلا يمكن أرشفتها."
+  "onlyActiveCategory": "هذه فئتك الوحيدة المستخدمة من هذا النوع، فلا يمكن أرشفتها.",
+  "money": "المال",
+  "appearance": "المظهر واللغة",
+  "security": "الأمان",
+  "data": "البيانات",
+  "about": "عن التطبيق",
+  "currency": "العملة",
+  "currencyLocked": "ثابتة بعد تسجيل البيانات",
+  "theme": "المظهر",
+  "themeSystem": "حسب النظام",
+  "themeLight": "فاتح",
+  "themeDark": "داكن",
+  "weekStart": "بداية الأسبوع",
+  "saturday": "السبت",
+  "sunday": "الأحد",
+  "monday": "الاثنين",
+  "appLock": "قفل التطبيق",
+  "appLockHint": "بالبصمة أو رمز الجهاز",
+  "version": "الإصدار",
+  "deleteAll": "حذف كل البيانات",
+  "deleteAllTitle": "حذف كل البيانات؟",
+  "deleteAllBody": "سيُحذف من هذا الهاتف: {items}. لا يمكن التراجع.",
+  "@deleteAllBody": {
+    "description": "items قائمة مثل: 3 محافظ، و148 حركة، و5 ميزانيات",
+    "placeholders": {
+      "items": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteAllBodyEmpty": "سيُحذف كل ما سجّلته على هذا الهاتف. لا يمكن التراجع.",
+  "walletCount": "{count, plural, zero{لا محافظ} one{محفظة واحدة} two{محفظتان} few{{count} محافظ} many{{count} محفظة} other{{count} محفظة}}",
+  "@walletCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "txnCount": "{count, plural, zero{لا حركات} one{حركة واحدة} two{حركتان} few{{count} حركات} many{{count} حركة} other{{count} حركة}}",
+  "@txnCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "budgetCount": "{count, plural, zero{لا ميزانيات} one{ميزانية واحدة} two{ميزانيتان} few{{count} ميزانيات} many{{count} ميزانية} other{{count} ميزانية}}",
+  "@budgetCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "listAnd": "{items}، و{item}",
+  "@listAnd": {
+    "description": "بين عناصر القائمة قبل الأخير",
+    "placeholders": {
+      "items": {
+        "type": "String"
+      },
+      "item": {
+        "type": "String"
+      }
+    }
+  },
+  "listLast": "{items}، و{item}",
+  "@listLast": {
+    "description": "قبل آخر عنصر في القائمة",
+    "placeholders": {
+      "items": {
+        "type": "String"
+      },
+      "item": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteWord": "حذف",
+  "@deleteWord": {
+    "description": "الكلمة التي يكتبها المستخدم لتأكيد حذف كل البيانات"
+  },
+  "deleteWordLabel": "اكتب كلمة «{word}» للتأكيد",
+  "@deleteWordLabel": {
+    "placeholders": {
+      "word": {
+        "type": "String"
+      }
+    }
+  },
+  "privacy": "سياسة الخصوصية",
+  "privacyTitle": "بياناتك على هاتفك فقط.",
+  "privacyKept": "ما نحفظه",
+  "privacyKeptBody": "المحافظ والحركات والميزانيات التي تكتبها أنت، داخل ذاكرة التطبيق على هاتفك.",
+  "privacyNever": "ما لا نفعله",
+  "privacyNeverBody": "لا إعلانات، ولا تتبع، ولا سيرفر يستقبل بياناتك.",
+  "privacyDelete": "حذف بياناتك",
+  "privacyDeleteBody": "من الإعدادات، اختر «حذف كل البيانات»."
 }

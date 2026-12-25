@@ -919,4 +919,150 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get onlyActiveCategory =>
       'This is your only active category of this type, so it cannot be archived.';
+
+  @override
+  String get money => 'Money';
+
+  @override
+  String get appearance => 'Appearance and language';
+
+  @override
+  String get security => 'Security';
+
+  @override
+  String get data => 'Data';
+
+  @override
+  String get about => 'About';
+
+  @override
+  String get currency => 'Currency';
+
+  @override
+  String get currencyLocked => 'Fixed once you\'ve added data';
+
+  @override
+  String get theme => 'Theme';
+
+  @override
+  String get themeSystem => 'System';
+
+  @override
+  String get themeLight => 'Light';
+
+  @override
+  String get themeDark => 'Dark';
+
+  @override
+  String get weekStart => 'Week starts on';
+
+  @override
+  String get saturday => 'Saturday';
+
+  @override
+  String get sunday => 'Sunday';
+
+  @override
+  String get monday => 'Monday';
+
+  @override
+  String get appLock => 'App lock';
+
+  @override
+  String get appLockHint => 'With your fingerprint or device PIN';
+
+  @override
+  String get version => 'Version';
+
+  @override
+  String get deleteAll => 'Delete all data';
+
+  @override
+  String get deleteAllTitle => 'Delete all data?';
+
+  @override
+  String deleteAllBody(String items) {
+    return 'This will be deleted from this phone: $items. This cannot be undone.';
+  }
+
+  @override
+  String get deleteAllBodyEmpty =>
+      'Everything you\'ve added on this phone will be deleted. This cannot be undone.';
+
+  @override
+  String walletCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count wallets',
+      one: '1 wallet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String txnCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count transactions',
+      one: '1 transaction',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String budgetCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count budgets',
+      one: '1 budget',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String listAnd(String items, String item) {
+    return '$items, $item';
+  }
+
+  @override
+  String listLast(String items, String item) {
+    return '$items and $item';
+  }
+
+  @override
+  String get deleteWord => 'delete';
+
+  @override
+  String deleteWordLabel(String word) {
+    return 'Type “$word” to confirm';
+  }
+
+  @override
+  String get privacy => 'Privacy policy';
+
+  @override
+  String get privacyTitle => 'Your data is on your phone only.';
+
+  @override
+  String get privacyKept => 'What we keep';
+
+  @override
+  String get privacyKeptBody =>
+      'The wallets, transactions and budgets you enter, in the app\'s storage on your phone.';
+
+  @override
+  String get privacyNever => 'What we never do';
+
+  @override
+  String get privacyNeverBody =>
+      'No ads, no tracking, and no server that receives your data.';
+
+  @override
+  String get privacyDelete => 'Deleting your data';
+
+  @override
+  String get privacyDeleteBody => 'In Settings, choose “Delete all data”.';
 }

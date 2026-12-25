@@ -11,6 +11,7 @@ import 'package:msrofy/app/today.dart';
 import 'package:msrofy/core/currency.dart';
 import 'package:msrofy/data/db/database.dart';
 import 'package:msrofy/data/settings_repository.dart';
+import 'package:msrofy/domain/models.dart';
 
 import 'test_db.dart';
 import 'usable.dart';
@@ -21,8 +22,12 @@ import 'usable.dart';
 /// The database is new and filled by [seed]. Without one there is no currency,
 /// so the app opens onboarding. [clock] is for tests where time goes on, in
 /// place of a fixed [now]. Without [settle], it stops at the first frame.
+///
+/// [reopen] is the database of an earlier call in the same test, to start the
+/// app again with what it saved.
 Future<AppDatabase> pumpApp(
   WidgetTester t, {
+  AppDatabase? reopen,
   String location = '/',
   String lang = 'ar',
   Brightness brightness = Brightness.dark,
@@ -41,10 +46,18 @@ Future<AppDatabase> pumpApp(
     textScale: textScale,
     size: size,
   );
-  final db = testDb();
-  addTearDown(db.close);
-  await seed?.call(db);
-  final settings = await SettingsRepository(db).load();
+  final db = reopen ?? testDb();
+  late final AppSettings settings;
+  if (reopen == null) {
+    addTearDown(db.close);
+    await seed?.call(db);
+    settings = await SettingsRepository(db).load();
+  } else {
+    await pumpWork(
+      t,
+      SettingsRepository(db).load().then((saved) => settings = saved),
+    );
+  }
   final fixed = now ?? DateTime(2026, 12, 25, 12);
 
   await t.pumpWidget(

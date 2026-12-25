@@ -923,4 +923,162 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get onlyActiveCategory =>
       'هذه فئتك الوحيدة المستخدمة من هذا النوع، فلا يمكن أرشفتها.';
+
+  @override
+  String get money => 'المال';
+
+  @override
+  String get appearance => 'المظهر واللغة';
+
+  @override
+  String get security => 'الأمان';
+
+  @override
+  String get data => 'البيانات';
+
+  @override
+  String get about => 'عن التطبيق';
+
+  @override
+  String get currency => 'العملة';
+
+  @override
+  String get currencyLocked => 'ثابتة بعد تسجيل البيانات';
+
+  @override
+  String get theme => 'المظهر';
+
+  @override
+  String get themeSystem => 'حسب النظام';
+
+  @override
+  String get themeLight => 'فاتح';
+
+  @override
+  String get themeDark => 'داكن';
+
+  @override
+  String get weekStart => 'بداية الأسبوع';
+
+  @override
+  String get saturday => 'السبت';
+
+  @override
+  String get sunday => 'الأحد';
+
+  @override
+  String get monday => 'الاثنين';
+
+  @override
+  String get appLock => 'قفل التطبيق';
+
+  @override
+  String get appLockHint => 'بالبصمة أو رمز الجهاز';
+
+  @override
+  String get version => 'الإصدار';
+
+  @override
+  String get deleteAll => 'حذف كل البيانات';
+
+  @override
+  String get deleteAllTitle => 'حذف كل البيانات؟';
+
+  @override
+  String deleteAllBody(String items) {
+    return 'سيُحذف من هذا الهاتف: $items. لا يمكن التراجع.';
+  }
+
+  @override
+  String get deleteAllBodyEmpty =>
+      'سيُحذف كل ما سجّلته على هذا الهاتف. لا يمكن التراجع.';
+
+  @override
+  String walletCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count محفظة',
+      many: '$count محفظة',
+      few: '$count محافظ',
+      two: 'محفظتان',
+      one: 'محفظة واحدة',
+      zero: 'لا محافظ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String txnCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count حركة',
+      many: '$count حركة',
+      few: '$count حركات',
+      two: 'حركتان',
+      one: 'حركة واحدة',
+      zero: 'لا حركات',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String budgetCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ميزانية',
+      many: '$count ميزانية',
+      few: '$count ميزانيات',
+      two: 'ميزانيتان',
+      one: 'ميزانية واحدة',
+      zero: 'لا ميزانيات',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String listAnd(String items, String item) {
+    return '$items، و$item';
+  }
+
+  @override
+  String listLast(String items, String item) {
+    return '$items، و$item';
+  }
+
+  @override
+  String get deleteWord => 'حذف';
+
+  @override
+  String deleteWordLabel(String word) {
+    return 'اكتب كلمة «$word» للتأكيد';
+  }
+
+  @override
+  String get privacy => 'سياسة الخصوصية';
+
+  @override
+  String get privacyTitle => 'بياناتك على هاتفك فقط.';
+
+  @override
+  String get privacyKept => 'ما نحفظه';
+
+  @override
+  String get privacyKeptBody =>
+      'المحافظ والحركات والميزانيات التي تكتبها أنت، داخل ذاكرة التطبيق على هاتفك.';
+
+  @override
+  String get privacyNever => 'ما لا نفعله';
+
+  @override
+  String get privacyNeverBody =>
+      'لا إعلانات، ولا تتبع، ولا سيرفر يستقبل بياناتك.';
+
+  @override
+  String get privacyDelete => 'حذف بياناتك';
+
+  @override
+  String get privacyDeleteBody => 'من الإعدادات، اختر «حذف كل البيانات».';
 }

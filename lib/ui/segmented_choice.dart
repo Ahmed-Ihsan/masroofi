@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../core/context.dart';
 import '../core/theme/app_theme.dart';
+import 'app_icon.dart';
 import 'pressable.dart';
 
 /// A few options side by side, one of which is selected.
@@ -12,13 +13,30 @@ class SegmentedChoice<T> extends StatelessWidget {
     required this.options,
     required this.selected,
     required this.onChanged,
+  }) : icons = null,
+       flexes = null;
+
+  /// Inside a card: smaller, with an icon in each option. [flexes] shares the
+  /// width between the options.
+  const SegmentedChoice.onCard({
+    super.key,
+    required this.label,
+    required this.options,
+    required List<String> this.icons,
+    required List<int> this.flexes,
+    required this.selected,
+    required this.onChanged,
   });
 
   /// Names the group for screen readers.
   final String label;
   final List<(T value, String label)> options;
+  final List<String>? icons;
+  final List<int>? flexes;
   final T selected;
   final ValueChanged<T> onChanged;
+
+  bool get _isOnCard => icons != null;
 
   @override
   Widget build(BuildContext context) => Semantics(
@@ -27,25 +45,34 @@ class SegmentedChoice<T> extends StatelessWidget {
     label: label,
     child: DecoratedBox(
       decoration: BoxDecoration(
-        color: context.tokens.s1,
-        borderRadius: BorderRadius.circular(22),
+        color: _isOnCard ? context.tokens.s2 : context.tokens.s1,
+        borderRadius: BorderRadius.circular(_isOnCard ? 20 : 22),
       ),
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 2),
         child: Row(
           children: [
-            for (final (value, label) in options)
-              Expanded(child: _segment(context, value, label)),
+            for (final (index, (value, label)) in options.indexed)
+              Expanded(
+                flex: flexes?[index] ?? 1,
+                child: _segment(context, value, label, icons?[index]),
+              ),
           ],
         ),
       ),
     ),
   );
 
-  Widget _segment(BuildContext context, T value, String label) {
+  Widget _segment(BuildContext context, T value, String label, String? icon) {
     final tokens = context.tokens;
     final isSelected = value == selected;
-    final radius = BorderRadius.circular(18);
+    final color = isSelected
+        ? tokens.onLime
+        : _isOnCard
+        ? tokens.ink
+        : tokens.ink2;
+    final weight = isSelected ? FontWeight.w600 : FontWeight.w500;
+    final radius = BorderRadius.circular(_isOnCard ? 16 : 18);
     return Pressable(
       onTap: () => onChanged(value),
       selected: isSelected,
@@ -66,14 +93,18 @@ class SegmentedChoice<T> extends StatelessWidget {
               heightFactor: 1,
               child: FittedBox(
                 fit: BoxFit.scaleDown,
-                child: Text(
-                  label,
-                  style: appText(
-                    15,
-                    23,
-                    isSelected ? FontWeight.w600 : FontWeight.w500,
-                    isSelected ? tokens.onLime : tokens.ink2,
-                  ),
+                child: Row(
+                  spacing: 6,
+                  children: [
+                    if (icon != null)
+                      AppIcon(icon, size: 17, color: color, strokeWidth: 2),
+                    Text(
+                      label,
+                      style: _isOnCard
+                          ? appText(14, 22, weight, color)
+                          : appText(15, 23, weight, color),
+                    ),
+                  ],
                 ),
               ),
             ),
