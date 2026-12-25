@@ -100,6 +100,180 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'مصروفي'**
   String get appName;
+
+  /// No description provided for @categoryGroceries.
+  ///
+  /// In ar, this message translates to:
+  /// **'بقالة'**
+  String get categoryGroceries;
+
+  /// No description provided for @categoryDining.
+  ///
+  /// In ar, this message translates to:
+  /// **'مطاعم وقهوة'**
+  String get categoryDining;
+
+  /// No description provided for @categoryTransport.
+  ///
+  /// In ar, this message translates to:
+  /// **'مواصلات'**
+  String get categoryTransport;
+
+  /// No description provided for @categoryHousing.
+  ///
+  /// In ar, this message translates to:
+  /// **'سكن'**
+  String get categoryHousing;
+
+  /// No description provided for @categoryBills.
+  ///
+  /// In ar, this message translates to:
+  /// **'فواتير واتصالات'**
+  String get categoryBills;
+
+  /// No description provided for @categoryHealth.
+  ///
+  /// In ar, this message translates to:
+  /// **'صحة'**
+  String get categoryHealth;
+
+  /// No description provided for @categoryShopping.
+  ///
+  /// In ar, this message translates to:
+  /// **'تسوق'**
+  String get categoryShopping;
+
+  /// No description provided for @categoryEducation.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعليم'**
+  String get categoryEducation;
+
+  /// No description provided for @categoryFun.
+  ///
+  /// In ar, this message translates to:
+  /// **'ترفيه'**
+  String get categoryFun;
+
+  /// No description provided for @categoryFamily.
+  ///
+  /// In ar, this message translates to:
+  /// **'عائلة وهدايا'**
+  String get categoryFamily;
+
+  /// No description provided for @categorySubscriptions.
+  ///
+  /// In ar, this message translates to:
+  /// **'اشتراكات'**
+  String get categorySubscriptions;
+
+  /// No description provided for @categoryOther.
+  ///
+  /// In ar, this message translates to:
+  /// **'أخرى'**
+  String get categoryOther;
+
+  /// No description provided for @categorySalary.
+  ///
+  /// In ar, this message translates to:
+  /// **'راتب'**
+  String get categorySalary;
+
+  /// No description provided for @categoryFreelance.
+  ///
+  /// In ar, this message translates to:
+  /// **'عمل حر'**
+  String get categoryFreelance;
+
+  /// No description provided for @categoryGiftIncome.
+  ///
+  /// In ar, this message translates to:
+  /// **'هدية'**
+  String get categoryGiftIncome;
+
+  /// No description provided for @categoryRefund.
+  ///
+  /// In ar, this message translates to:
+  /// **'استرداد'**
+  String get categoryRefund;
+
+  /// No description provided for @categoryOtherIncome.
+  ///
+  /// In ar, this message translates to:
+  /// **'أخرى'**
+  String get categoryOtherIncome;
+
+  /// No description provided for @today.
+  ///
+  /// In ar, this message translates to:
+  /// **'اليوم'**
+  String get today;
+
+  /// No description provided for @yesterday.
+  ///
+  /// In ar, this message translates to:
+  /// **'أمس'**
+  String get yesterday;
+
+  /// فترة بين يومين
+  ///
+  /// In ar, this message translates to:
+  /// **'من {start} إلى {end}'**
+  String dateRange(String start, String end);
+
+  /// زر الرجوع، لقارئ الشاشة
+  ///
+  /// In ar, this message translates to:
+  /// **'رجوع'**
+  String get back;
+
+  /// زر الإغلاق، لقارئ الشاشة
+  ///
+  /// In ar, this message translates to:
+  /// **'إغلاق'**
+  String get close;
+
+  /// وصف الشعار لقارئ الشاشة
+  ///
+  /// In ar, this message translates to:
+  /// **'شعار مصروفي'**
+  String get logoLabel;
+
+  /// نوع الحركة
+  ///
+  /// In ar, this message translates to:
+  /// **'تحويل'**
+  String get transfer;
+
+  /// محفظتا التحويل
+  ///
+  /// In ar, this message translates to:
+  /// **'من {from} إلى {to}'**
+  String transferRoute(String from, String to);
+
+  /// مبلغ مصروف لقارئ الشاشة
+  ///
+  /// In ar, this message translates to:
+  /// **'مصروف {amount}'**
+  String spokenExpense(String amount);
+
+  /// مبلغ دخل لقارئ الشاشة
+  ///
+  /// In ar, this message translates to:
+  /// **'دخل {amount}'**
+  String spokenIncome(String amount);
+
+  /// رصيد سالب لقارئ الشاشة
+  ///
+  /// In ar, this message translates to:
+  /// **'سالب {amount}'**
+  String spokenNegative(String amount);
+
+  /// خطأ تحت حقل المبلغ
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب مبلغًا صحيحًا'**
+  String get invalidAmount;
 }
 
 class _AppLocalizationsDelegate

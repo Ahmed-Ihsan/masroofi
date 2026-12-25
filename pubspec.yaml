@@ -39,6 +39,7 @@ flutter:
   generate: true
   assets:
     - assets/fonts/OFL.txt
+    - assets/icons.json
   fonts:
     - family: IBMPlexSansArabic
       fonts:

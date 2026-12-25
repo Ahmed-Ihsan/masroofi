@@ -1,0 +1,95 @@
+import 'package:flutter/widgets.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:msrofy/core/date_labels.dart';
+import 'package:msrofy/core/l10n/app_localizations.dart';
+import 'package:msrofy/core/local_date.dart';
+
+void main() {
+  final ar = lookupAppLocalizations(const Locale('ar'));
+  final en = lookupAppLocalizations(const Locale('en'));
+  final today = LocalDate(2026, 12, 25);
+
+  test('names the month and year', () {
+    expect(monthYearLabel(today, 'ar'), 'ديسمبر 2026');
+    expect(monthYearLabel(today, 'en'), 'December 2026');
+  });
+
+  group('dayLabel', () {
+    test('uses words for today and yesterday', () {
+      expect(dayLabel(today, today, ar), 'اليوم');
+      expect(dayLabel(LocalDate(2026, 12, 24), today, ar), 'أمس');
+      expect(dayLabel(today, today, en), 'Today');
+      expect(dayLabel(LocalDate(2026, 12, 24), today, en), 'Yesterday');
+    });
+
+    test('calls 31 December yesterday on New Year\'s Day', () {
+      final newYear = LocalDate(2027, 1, 1);
+      expect(dayLabel(LocalDate(2026, 12, 31), newYear, ar), 'أمس');
+    });
+
+    test('names the weekday of older days', () {
+      expect(
+        dayLabel(LocalDate(2026, 12, 23), today, ar),
+        'الأربعاء 23 ديسمبر',
+      );
+      expect(
+        dayLabel(LocalDate(2026, 12, 23), today, en),
+        'Wednesday, December 23',
+      );
+    });
+
+    test('adds the year when it is not the current one', () {
+      expect(
+        dayLabel(LocalDate(2025, 12, 23), today, ar),
+        'الثلاثاء 23 ديسمبر 2025',
+      );
+      expect(
+        dayLabel(LocalDate(2025, 12, 23), today, en),
+        'Tuesday, December 23, 2025',
+      );
+    });
+
+    test('does not call tomorrow anything special', () {
+      expect(dayLabel(LocalDate(2026, 12, 26), today, ar), 'السبت 26 ديسمبر');
+    });
+  });
+
+  group('rangeLabel', () {
+    void check(LocalDate start, LocalDate end, String arabic, String english) {
+      final range = DateRange(start, end);
+      expect(rangeLabel(range, 'ar'), arabic);
+      expect(rangeLabel(range, 'en'), english);
+    }
+
+    test('names a shared month once', () {
+      check(
+        LocalDate(2026, 12, 25),
+        LocalDate(2026, 12, 31),
+        'من 25 إلى 31 ديسمبر',
+        'December 25 to 31',
+      );
+    });
+
+    test('names both months when they differ', () {
+      check(
+        LocalDate(2026, 11, 28),
+        LocalDate(2026, 12, 4),
+        'من 28 نوفمبر إلى 4 ديسمبر',
+        'November 28 to December 4',
+      );
+    });
+
+    test('adds both years when they differ', () {
+      check(
+        LocalDate(2026, 12, 26),
+        LocalDate(2027, 1, 1),
+        'من 26 ديسمبر 2026 إلى 1 يناير 2027',
+        'December 26, 2026 to January 1, 2027',
+      );
+    });
+
+    test('writes a single day as a day', () {
+      check(today, today, '25 ديسمبر', 'December 25');
+    });
+  });
+}

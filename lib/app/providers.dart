@@ -1,0 +1,128 @@
+import 'package:flutter/foundation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../core/currency.dart';
+import '../data/app_data_repository.dart';
+import '../data/budget_repository.dart';
+import '../data/category_repository.dart';
+import '../data/db/database.dart';
+import '../data/settings_repository.dart';
+import '../data/txn_repository.dart';
+import '../data/wallet_repository.dart';
+import '../domain/models.dart';
+import 'today.dart';
+
+final databaseProvider = Provider<AppDatabase>((ref) {
+  final db = AppDatabase.open();
+  ref.onDispose(db.close);
+  return db;
+});
+
+final walletRepositoryProvider = Provider(
+  (ref) => WalletRepository(ref.watch(databaseProvider)),
+);
+final categoryRepositoryProvider = Provider(
+  (ref) => CategoryRepository(ref.watch(databaseProvider)),
+);
+final txnRepositoryProvider = Provider(
+  (ref) =>
+      TxnRepository(ref.watch(databaseProvider), now: ref.watch(nowProvider)),
+);
+final budgetRepositoryProvider = Provider(
+  (ref) => BudgetRepository(ref.watch(databaseProvider)),
+);
+final settingsRepositoryProvider = Provider(
+  (ref) => SettingsRepository(ref.watch(databaseProvider)),
+);
+final appDataRepositoryProvider = Provider(
+  (ref) => AppDataRepository(ref.watch(databaseProvider)),
+);
+
+/// Every wallet, archived ones included.
+final walletsProvider = StreamProvider<List<Wallet>>(
+  (ref) => ref.watch(walletRepositoryProvider).watchAll(),
+);
+
+/// The balance of each wallet by its id.
+final balancesProvider = StreamProvider<Map<String, int>>(
+  (ref) => ref.watch(walletRepositoryProvider).watchBalances(),
+);
+
+/// Every category, archived ones included.
+final categoriesProvider = StreamProvider<List<TxnCategory>>(
+  (ref) => ref.watch(categoryRepositoryProvider).watchAll(),
+);
+
+/// Every budget, those of archived categories included.
+final budgetsProvider = StreamProvider<List<Budget>>(
+  (ref) => ref.watch(budgetRepositoryProvider).watchAll(),
+);
+
+/// The settings read before the first frame. Overridden in `main` and tests.
+final initialSettingsProvider = Provider<AppSettings>(
+  (_) => throw UnimplementedError('Override initialSettingsProvider'),
+);
+
+final settingsProvider = StreamProvider<AppSettings>(
+  (ref) => ref.watch(settingsRepositoryProvider).watch(),
+);
+
+/// The latest settings, available at once.
+final currentSettingsProvider = Provider<AppSettings>(
+  (ref) =>
+      ref.watch(settingsProvider).value ?? ref.watch(initialSettingsProvider),
+);
+
+/// What has been chosen in onboarding. Nothing is saved before its last step.
+@immutable
+final class OnboardingDraft {
+  const OnboardingDraft({
+    this.currency,
+    this.walletName,
+    this.walletBalance = 0,
+    this.walletColor = WalletColor.lime,
+  });
+
+  final Currency? currency;
+
+  /// Null until typed: the suggested name depends on the language.
+  final String? walletName;
+  final int walletBalance;
+  final WalletColor walletColor;
+
+  OnboardingDraft copyWith({
+    Currency? Function()? currency,
+    String? Function()? walletName,
+    int? walletBalance,
+    WalletColor? walletColor,
+  }) => OnboardingDraft(
+    currency: currency == null ? this.currency : currency(),
+    walletName: walletName == null ? this.walletName : walletName(),
+    walletBalance: walletBalance ?? this.walletBalance,
+    walletColor: walletColor ?? this.walletColor,
+  );
+}
+
+final onboardingDraftProvider =
+    NotifierProvider<OnboardingDraftNotifier, OnboardingDraft>(
+      OnboardingDraftNotifier.new,
+    );
+
+class OnboardingDraftNotifier extends Notifier<OnboardingDraft> {
+  @override
+  OnboardingDraft build() => const OnboardingDraft();
+
+  void update(OnboardingDraft Function(OnboardingDraft) change) =>
+      state = change(state);
+}
+
+/// The saved currency, or else the one chosen in onboarding.
+final activeCurrencyProvider = Provider<({String code, int decimals})?>((ref) {
+  final (code, decimals) = ref.watch(
+    currentSettingsProvider.select((s) => (s.currencyCode, s.currencyDecimals)),
+  );
+  if (code != null) return (code: code, decimals: decimals);
+
+  final draft = ref.watch(onboardingDraftProvider.select((d) => d.currency));
+  return draft == null ? null : (code: draft.code, decimals: draft.decimals);
+});

@@ -3,5 +3,95 @@
   "appName": "مصروفي",
   "@appName": {
     "description": "اسم التطبيق"
+  },
+  "categoryGroceries": "بقالة",
+  "categoryDining": "مطاعم وقهوة",
+  "categoryTransport": "مواصلات",
+  "categoryHousing": "سكن",
+  "categoryBills": "فواتير واتصالات",
+  "categoryHealth": "صحة",
+  "categoryShopping": "تسوق",
+  "categoryEducation": "تعليم",
+  "categoryFun": "ترفيه",
+  "categoryFamily": "عائلة وهدايا",
+  "categorySubscriptions": "اشتراكات",
+  "categoryOther": "أخرى",
+  "categorySalary": "راتب",
+  "categoryFreelance": "عمل حر",
+  "categoryGiftIncome": "هدية",
+  "categoryRefund": "استرداد",
+  "categoryOtherIncome": "أخرى",
+  "today": "اليوم",
+  "yesterday": "أمس",
+  "dateRange": "من {start} إلى {end}",
+  "@dateRange": {
+    "description": "فترة بين يومين",
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "back": "رجوع",
+  "@back": {
+    "description": "زر الرجوع، لقارئ الشاشة"
+  },
+  "close": "إغلاق",
+  "@close": {
+    "description": "زر الإغلاق، لقارئ الشاشة"
+  },
+  "logoLabel": "شعار مصروفي",
+  "@logoLabel": {
+    "description": "وصف الشعار لقارئ الشاشة"
+  },
+  "transfer": "تحويل",
+  "@transfer": {
+    "description": "نوع الحركة"
+  },
+  "transferRoute": "من {from} إلى {to}",
+  "@transferRoute": {
+    "description": "محفظتا التحويل",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "spokenExpense": "مصروف {amount}",
+  "@spokenExpense": {
+    "description": "مبلغ مصروف لقارئ الشاشة",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "spokenIncome": "دخل {amount}",
+  "@spokenIncome": {
+    "description": "مبلغ دخل لقارئ الشاشة",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "spokenNegative": "سالب {amount}",
+  "@spokenNegative": {
+    "description": "رصيد سالب لقارئ الشاشة",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "invalidAmount": "اكتب مبلغًا صحيحًا",
+  "@invalidAmount": {
+    "description": "خطأ تحت حقل المبلغ"
   }
 }
