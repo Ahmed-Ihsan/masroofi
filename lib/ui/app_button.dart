@@ -5,7 +5,15 @@ import '../core/theme/app_theme.dart';
 import 'app_icon.dart';
 import 'pressable.dart';
 
-enum AppButtonKind { primary, secondary, danger, text }
+enum AppButtonKind {
+  primary,
+  secondary,
+  danger,
+  text,
+
+  /// On the daily card, which is lime itself in the dark theme.
+  hero,
+}
 
 /// A full-width button. Disabled when [onTap] is null.
 class AppButton extends StatelessWidget {
@@ -26,12 +34,15 @@ class AppButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final tokens = context.tokens;
     final isText = kind == AppButtonKind.text;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     final (background, color) = switch (kind) {
       AppButtonKind.text => (null, onTap == null ? tokens.ink2 : tokens.accent),
       _ when onTap == null => (tokens.s2, tokens.ink2),
       AppButtonKind.primary => (tokens.lime, tokens.onLime),
       AppButtonKind.secondary => (tokens.s2, tokens.ink),
       AppButtonKind.danger => (tokens.dangerButton, tokens.onDangerButton),
+      AppButtonKind.hero when isDark => (tokens.onLime, tokens.lime),
+      AppButtonKind.hero => (tokens.lime, tokens.onLime),
     };
     final radius = BorderRadius.circular(20);
 
@@ -42,7 +53,13 @@ class AppButton extends StatelessWidget {
         decoration: BoxDecoration(color: background, borderRadius: radius),
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
         child: ConstrainedBox(
-          constraints: BoxConstraints(minHeight: isText ? 32 : 40),
+          constraints: BoxConstraints(
+            minHeight: switch (kind) {
+              AppButtonKind.text => 32,
+              AppButtonKind.hero => 36,
+              _ => 40,
+            },
+          ),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
             spacing: 10,

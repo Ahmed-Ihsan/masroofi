@@ -456,4 +456,101 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get noteLabel => 'Something to remember it by';
+
+  @override
+  String get settings => 'Settings';
+
+  @override
+  String get canSpendToday => 'You can spend today';
+
+  @override
+  String get overDayBy => 'Over today\'s share by';
+
+  @override
+  String get overMonthBy => 'Over this month\'s budget by';
+
+  @override
+  String spentOfShare(String spent, String share) {
+    return 'Spent $spent of today\'s $share';
+  }
+
+  @override
+  String spentOf(String spent, String limit) {
+    return 'Spent $spent of $limit';
+  }
+
+  @override
+  String firstBudgetRange(String range) {
+    return 'Your first budget: $range';
+  }
+
+  @override
+  String leftThisMonth(String amount) {
+    return '$amount left this month';
+  }
+
+  @override
+  String tomorrowShare(String amount) {
+    return 'Tomorrow\'s share: $amount';
+  }
+
+  @override
+  String get nothingLeft => 'Nothing left this month';
+
+  @override
+  String daysLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days left',
+      one: '1 day left',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get dailySpending => 'Spending on each day of the month';
+
+  @override
+  String get setBudgetPrompt =>
+      'Set your budget to see how much you can spend each day';
+
+  @override
+  String get setBudget => 'Set budget';
+
+  @override
+  String get incomeOfMonth => 'Month\'s income';
+
+  @override
+  String get expenseOfMonth => 'Month\'s spending';
+
+  @override
+  String get nearBudgets => 'Budgets near their limit';
+
+  @override
+  String budgetLeft(String amount) {
+    return '$amount left';
+  }
+
+  @override
+  String budgetOverBy(String amount) {
+    return '$amount over';
+  }
+
+  @override
+  String get recentTxns => 'Recent transactions';
+
+  @override
+  String get seeAll => 'See all';
+
+  @override
+  String get firstTxnTitle => 'Record your first expense';
+
+  @override
+  String get firstTxnBody => 'Tap +, type the amount and pick a category.';
+
+  @override
+  String detailWithDay(String detail, String day) {
+    return '$detail, $day';
+  }
 }

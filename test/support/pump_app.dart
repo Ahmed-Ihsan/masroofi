@@ -20,7 +20,7 @@ import 'usable.dart';
 ///
 /// The database is new and filled by [seed]. Without one there is no currency,
 /// so the app opens onboarding. [clock] is for tests where time goes on, in
-/// place of a fixed [now].
+/// place of a fixed [now]. Without [settle], it stops at the first frame.
 Future<AppDatabase> pumpApp(
   WidgetTester t, {
   String location = '/',
@@ -31,6 +31,7 @@ Future<AppDatabase> pumpApp(
   DateTime? now,
   DateTime Function()? clock,
   Future<void> Function(AppDatabase)? seed,
+  bool settle = true,
 }) async {
   setPhone(
     t,
@@ -59,7 +60,7 @@ Future<AppDatabase> pumpApp(
       child: const MsrofyApp(),
     ),
   );
-  await t.pumpAndSettle();
+  if (settle) await t.pumpAndSettle();
   return db;
 }
 

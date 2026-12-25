@@ -940,6 +940,150 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'اكتب ما يذكّرك بهذه الحركة'**
   String get noteLabel;
+
+  /// No description provided for @settings.
+  ///
+  /// In ar, this message translates to:
+  /// **'الإعدادات'**
+  String get settings;
+
+  /// فوق المبلغ الكبير في بطاقة اليوم
+  ///
+  /// In ar, this message translates to:
+  /// **'تقدر تصرف اليوم'**
+  String get canSpendToday;
+
+  /// فوق المبلغ الكبير في بطاقة اليوم
+  ///
+  /// In ar, this message translates to:
+  /// **'تجاوزت حصة اليوم بـ'**
+  String get overDayBy;
+
+  /// فوق المبلغ الكبير في بطاقة اليوم
+  ///
+  /// In ar, this message translates to:
+  /// **'تجاوزت ميزانية الشهر بـ'**
+  String get overMonthBy;
+
+  /// No description provided for @spentOfShare.
+  ///
+  /// In ar, this message translates to:
+  /// **'صرفت {spent} من حصة اليوم {share}'**
+  String spentOfShare(String spent, String share);
+
+  /// No description provided for @spentOf.
+  ///
+  /// In ar, this message translates to:
+  /// **'صرفت {spent} من {limit}'**
+  String spentOf(String spent, String limit);
+
+  /// في الشهر الذي بدأت فيه الميزانية
+  ///
+  /// In ar, this message translates to:
+  /// **'أول ميزانية لك: {range}'**
+  String firstBudgetRange(String range);
+
+  /// No description provided for @leftThisMonth.
+  ///
+  /// In ar, this message translates to:
+  /// **'باقي {amount} لهذا الشهر'**
+  String leftThisMonth(String amount);
+
+  /// No description provided for @tomorrowShare.
+  ///
+  /// In ar, this message translates to:
+  /// **'حصة الغد {amount}'**
+  String tomorrowShare(String amount);
+
+  /// No description provided for @nothingLeft.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يوجد متبقٍ لهذا الشهر'**
+  String get nothingLeft;
+
+  /// الأيام المتبقية من الشهر، مع اليوم
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, zero{لم يبقَ أي يوم} one{بقي يوم واحد} two{بقي يومان} few{بقي {count} أيام} many{بقي {count} يومًا} other{بقي {count} يوم}}'**
+  String daysLeft(int count);
+
+  /// الشريط الشهري، لقارئ الشاشة
+  ///
+  /// In ar, this message translates to:
+  /// **'مصروف كل يوم من الشهر'**
+  String get dailySpending;
+
+  /// No description provided for @setBudgetPrompt.
+  ///
+  /// In ar, this message translates to:
+  /// **'حدد ميزانيتك لتعرف كم تقدر تصرف كل يوم'**
+  String get setBudgetPrompt;
+
+  /// No description provided for @setBudget.
+  ///
+  /// In ar, this message translates to:
+  /// **'حدد الميزانية'**
+  String get setBudget;
+
+  /// No description provided for @incomeOfMonth.
+  ///
+  /// In ar, this message translates to:
+  /// **'دخل الشهر'**
+  String get incomeOfMonth;
+
+  /// No description provided for @expenseOfMonth.
+  ///
+  /// In ar, this message translates to:
+  /// **'مصروف الشهر'**
+  String get expenseOfMonth;
+
+  /// No description provided for @nearBudgets.
+  ///
+  /// In ar, this message translates to:
+  /// **'ميزانيات قريبة من الحد'**
+  String get nearBudgets;
+
+  /// تحت اسم الفئة
+  ///
+  /// In ar, this message translates to:
+  /// **'باقي {amount}'**
+  String budgetLeft(String amount);
+
+  /// تحت اسم الفئة
+  ///
+  /// In ar, this message translates to:
+  /// **'تجاوزت {amount}'**
+  String budgetOverBy(String amount);
+
+  /// No description provided for @recentTxns.
+  ///
+  /// In ar, this message translates to:
+  /// **'آخر الحركات'**
+  String get recentTxns;
+
+  /// يفتح كل الحركات
+  ///
+  /// In ar, this message translates to:
+  /// **'عرض الكل'**
+  String get seeAll;
+
+  /// No description provided for @firstTxnTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'سجّل أول مصروف'**
+  String get firstTxnTitle;
+
+  /// No description provided for @firstTxnBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'اضغط زر + واكتب المبلغ واختر الفئة.'**
+  String get firstTxnBody;
+
+  /// الملاحظة أو المحفظة، ثم يوم الحركة
+  ///
+  /// In ar, this message translates to:
+  /// **'{detail}، {day}'**
+  String detailWithDay(String detail, String day);
 }
 
 class _AppLocalizationsDelegate

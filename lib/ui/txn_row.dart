@@ -3,7 +3,9 @@ import 'package:material_ui/material_ui.dart';
 
 import '../app/category_name.dart';
 import '../app/providers.dart';
+import '../app/today.dart';
 import '../core/context.dart';
+import '../core/date_labels.dart';
 import '../core/theme/app_theme.dart';
 import '../domain/models.dart';
 import 'category_disk.dart';
@@ -12,10 +14,20 @@ import 'pressable.dart';
 
 /// A transaction in a list: its category, its note or wallet, and its amount.
 class TxnRow extends ConsumerWidget {
-  const TxnRow(this.txn, {super.key, this.onTap, this.isLast = false});
+  const TxnRow(
+    this.txn, {
+    super.key,
+    this.onTap,
+    this.showDay = false,
+    this.isLast = false,
+  });
 
   final Txn txn;
   final VoidCallback? onTap;
+
+  /// Adds the day after the note, except for today. For lists that are not
+  /// grouped by day.
+  final bool showDay;
 
   /// The last row has no line under it.
   final bool isLast;
@@ -52,6 +64,7 @@ class TxnRow extends ConsumerWidget {
                 walletName(txn.toWalletId),
               )
             : walletName(txn.walletId));
+    final today = ref.watch(todayProvider);
     final (sign, color) = switch (txn.type) {
       TxnType.expense => (MoneySign.expense, tokens.ink),
       TxnType.income => (MoneySign.income, tokens.income),
@@ -89,7 +102,12 @@ class TxnRow extends ConsumerWidget {
                       style: appText(15, 23, FontWeight.w500, tokens.ink),
                     ),
                     Text(
-                      detail,
+                      showDay && txn.date != today
+                          ? l.detailWithDay(
+                              _isolate(detail),
+                              shortDayLabel(txn.date, today, l),
+                            )
+                          : detail,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: appText(13, 20, FontWeight.w400, tokens.ink2),
@@ -120,3 +138,6 @@ class TxnRow extends ConsumerWidget {
         : Pressable(onTap: onTap, child: content);
   }
 }
+
+/// Keeps the direction of a typed note from moving the day next to it.
+String _isolate(String text) => '\u2068$text\u2069';

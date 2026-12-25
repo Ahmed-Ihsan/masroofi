@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../domain/models.dart';
+import '../features/home/home_screen.dart';
 import '../features/onboarding/currency_screen.dart';
 import '../features/onboarding/first_budget_screen.dart';
 import '../features/onboarding/first_wallet_screen.dart';
@@ -43,7 +44,10 @@ GoRouter buildRouter(Ref ref) {
         notifyRootObserver: false,
         builder: (_, _, shell) => _TabShell(shell),
         branches: [
-          for (final path in ['/', '/activity', '/stats', '/wallets'])
+          StatefulShellBranch(
+            routes: [GoRoute(path: '/', builder: (_, _) => const HomeScreen())],
+          ),
+          for (final path in ['/activity', '/stats', '/wallets'])
             StatefulShellBranch(routes: [_placeholder(path)]),
         ],
       ),

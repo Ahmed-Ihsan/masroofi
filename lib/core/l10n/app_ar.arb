@@ -317,5 +317,121 @@
   "colorViolet": "بنفسجي",
   "colorRed": "أحمر",
   "colorGray": "رمادي",
-  "noteLabel": "اكتب ما يذكّرك بهذه الحركة"
+  "noteLabel": "اكتب ما يذكّرك بهذه الحركة",
+  "settings": "الإعدادات",
+  "canSpendToday": "تقدر تصرف اليوم",
+  "@canSpendToday": {
+    "description": "فوق المبلغ الكبير في بطاقة اليوم"
+  },
+  "overDayBy": "تجاوزت حصة اليوم بـ",
+  "@overDayBy": {
+    "description": "فوق المبلغ الكبير في بطاقة اليوم"
+  },
+  "overMonthBy": "تجاوزت ميزانية الشهر بـ",
+  "@overMonthBy": {
+    "description": "فوق المبلغ الكبير في بطاقة اليوم"
+  },
+  "spentOfShare": "صرفت {spent} من حصة اليوم {share}",
+  "@spentOfShare": {
+    "placeholders": {
+      "spent": {
+        "type": "String"
+      },
+      "share": {
+        "type": "String"
+      }
+    }
+  },
+  "spentOf": "صرفت {spent} من {limit}",
+  "@spentOf": {
+    "placeholders": {
+      "spent": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "firstBudgetRange": "أول ميزانية لك: {range}",
+  "@firstBudgetRange": {
+    "description": "في الشهر الذي بدأت فيه الميزانية",
+    "placeholders": {
+      "range": {
+        "type": "String"
+      }
+    }
+  },
+  "leftThisMonth": "باقي {amount} لهذا الشهر",
+  "@leftThisMonth": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "tomorrowShare": "حصة الغد {amount}",
+  "@tomorrowShare": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "nothingLeft": "لا يوجد متبقٍ لهذا الشهر",
+  "daysLeft": "{count, plural, zero{لم يبقَ أي يوم} one{بقي يوم واحد} two{بقي يومان} few{بقي {count} أيام} many{بقي {count} يومًا} other{بقي {count} يوم}}",
+  "@daysLeft": {
+    "description": "الأيام المتبقية من الشهر، مع اليوم",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dailySpending": "مصروف كل يوم من الشهر",
+  "@dailySpending": {
+    "description": "الشريط الشهري، لقارئ الشاشة"
+  },
+  "setBudgetPrompt": "حدد ميزانيتك لتعرف كم تقدر تصرف كل يوم",
+  "setBudget": "حدد الميزانية",
+  "incomeOfMonth": "دخل الشهر",
+  "expenseOfMonth": "مصروف الشهر",
+  "nearBudgets": "ميزانيات قريبة من الحد",
+  "budgetLeft": "باقي {amount}",
+  "@budgetLeft": {
+    "description": "تحت اسم الفئة",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetOverBy": "تجاوزت {amount}",
+  "@budgetOverBy": {
+    "description": "تحت اسم الفئة",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "recentTxns": "آخر الحركات",
+  "seeAll": "عرض الكل",
+  "@seeAll": {
+    "description": "يفتح كل الحركات"
+  },
+  "firstTxnTitle": "سجّل أول مصروف",
+  "firstTxnBody": "اضغط زر + واكتب المبلغ واختر الفئة.",
+  "detailWithDay": "{detail}، {day}",
+  "@detailWithDay": {
+    "description": "الملاحظة أو المحفظة، ثم يوم الحركة",
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  }
 }

@@ -455,4 +455,104 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get noteLabel => 'اكتب ما يذكّرك بهذه الحركة';
+
+  @override
+  String get settings => 'الإعدادات';
+
+  @override
+  String get canSpendToday => 'تقدر تصرف اليوم';
+
+  @override
+  String get overDayBy => 'تجاوزت حصة اليوم بـ';
+
+  @override
+  String get overMonthBy => 'تجاوزت ميزانية الشهر بـ';
+
+  @override
+  String spentOfShare(String spent, String share) {
+    return 'صرفت $spent من حصة اليوم $share';
+  }
+
+  @override
+  String spentOf(String spent, String limit) {
+    return 'صرفت $spent من $limit';
+  }
+
+  @override
+  String firstBudgetRange(String range) {
+    return 'أول ميزانية لك: $range';
+  }
+
+  @override
+  String leftThisMonth(String amount) {
+    return 'باقي $amount لهذا الشهر';
+  }
+
+  @override
+  String tomorrowShare(String amount) {
+    return 'حصة الغد $amount';
+  }
+
+  @override
+  String get nothingLeft => 'لا يوجد متبقٍ لهذا الشهر';
+
+  @override
+  String daysLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'بقي $count يوم',
+      many: 'بقي $count يومًا',
+      few: 'بقي $count أيام',
+      two: 'بقي يومان',
+      one: 'بقي يوم واحد',
+      zero: 'لم يبقَ أي يوم',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get dailySpending => 'مصروف كل يوم من الشهر';
+
+  @override
+  String get setBudgetPrompt => 'حدد ميزانيتك لتعرف كم تقدر تصرف كل يوم';
+
+  @override
+  String get setBudget => 'حدد الميزانية';
+
+  @override
+  String get incomeOfMonth => 'دخل الشهر';
+
+  @override
+  String get expenseOfMonth => 'مصروف الشهر';
+
+  @override
+  String get nearBudgets => 'ميزانيات قريبة من الحد';
+
+  @override
+  String budgetLeft(String amount) {
+    return 'باقي $amount';
+  }
+
+  @override
+  String budgetOverBy(String amount) {
+    return 'تجاوزت $amount';
+  }
+
+  @override
+  String get recentTxns => 'آخر الحركات';
+
+  @override
+  String get seeAll => 'عرض الكل';
+
+  @override
+  String get firstTxnTitle => 'سجّل أول مصروف';
+
+  @override
+  String get firstTxnBody => 'اضغط زر + واكتب المبلغ واختر الفئة.';
+
+  @override
+  String detailWithDay(String detail, String day) {
+    return '$detail، $day';
+  }
 }
