@@ -79,6 +79,11 @@ int monthBudgetFor(Budget general, LocalDate today) {
   return general.amount * firstMonth.days ~/ today.daysInMonth;
 }
 
+/// The days of this month, up to [today], whose spending counts against the
+/// general budget.
+DateRange countedDays(Budget general, LocalDate today) =>
+    DateRange(_firstMonth(general, today)?.start ?? today.firstOfMonth, today);
+
 /// Null when there is no [general] budget. [spentByDay] may include days
 /// outside the current month; they are ignored.
 DailyAllowance? dailyAllowance({
@@ -88,8 +93,7 @@ DailyAllowance? dailyAllowance({
 }) {
   if (general == null) return null;
 
-  final firstMonth = _firstMonth(general, today);
-  final counted = DateRange(firstMonth?.start ?? today.firstOfMonth, today);
+  final counted = countedDays(general, today);
   final monthSpent = spentByDay.entries
       .where((entry) => counted.contains(entry.key))
       .fold(0, (sum, entry) => sum + entry.value);
@@ -124,7 +128,7 @@ DailyAllowance? dailyAllowance({
     tomorrowShare: daysLeft == 1
         ? null
         : (monthBudget - monthSpent) ~/ (daysLeft - 1),
-    firstMonth: firstMonth,
+    firstMonth: _firstMonth(general, today),
   );
 }
 
