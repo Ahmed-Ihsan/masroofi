@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../core/context.dart';
 import '../core/theme/ellipse_gradient.dart';
+import 'keep_focus_visible.dart';
 
 /// The frame of every page: the background with its glow, and content that is
 /// centred on wide screens.
@@ -90,28 +91,32 @@ class AppScreen extends StatelessWidget {
                   child: Column(
                     children: [
                       Expanded(
-                        child: CustomScrollView(
-                          slivers: [
-                            for (final (index, sliver) in sections.indexed)
-                              SliverPadding(
-                                padding: EdgeInsets.fromLTRB(
-                                  side,
-                                  index == 0
-                                      ? max(8, topSpace - safe.top)
-                                      : gap,
-                                  side,
-                                  0,
+                        child: KeepFocusVisible(
+                          // By the bar with the tabs, or that of the phone.
+                          covered: bottom == null ? safe.bottom : 0,
+                          child: CustomScrollView(
+                            slivers: [
+                              for (final (index, sliver) in sections.indexed)
+                                SliverPadding(
+                                  padding: EdgeInsets.fromLTRB(
+                                    side,
+                                    index == 0
+                                        ? max(8, topSpace - safe.top)
+                                        : gap,
+                                    side,
+                                    0,
+                                  ),
+                                  sliver: sliver,
                                 ),
-                                sliver: sliver,
+                              SliverPadding(
+                                padding: EdgeInsets.only(
+                                  bottom: bottom == null
+                                      ? 24 + safe.bottom
+                                      : endSpace,
+                                ),
                               ),
-                            SliverPadding(
-                              padding: EdgeInsets.only(
-                                bottom: bottom == null
-                                    ? 24 + safe.bottom
-                                    : endSpace,
-                              ),
-                            ),
-                          ],
+                            ],
+                          ),
                         ),
                       ),
                       if (bottom case final bottom?)
