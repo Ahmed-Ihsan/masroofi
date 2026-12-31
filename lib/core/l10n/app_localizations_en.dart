@@ -353,7 +353,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get budgetOfMonth => 'monthly budget';
+  String get budgetOfMonth => 'overall budget';
 
   @override
   String budgetNear(String percent, String budget) {
@@ -467,7 +467,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get overDayBy => 'Over today\'s share by';
 
   @override
-  String get overMonthBy => 'Over this month\'s budget by';
+  String get overMonthBy => 'Over your budget by';
 
   @override
   String spentOfShare(String spent, String share) {
@@ -485,8 +485,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String leftThisMonth(String amount) {
-    return '$amount left this month';
+  String leftThisMonth(String amount, String date) {
+    return '$amount left of your budget until $date';
   }
 
   @override
@@ -495,7 +495,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get nothingLeft => 'Nothing left this month';
+  String get nothingLeft => 'Nothing left of your budget';
 
   @override
   String daysLeft(int count) {
@@ -509,7 +509,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get dailySpending => 'Spending on each day of the month';
+  String get dailySpending => 'Spending on each day of the budget period';
 
   @override
   String get setBudgetPrompt =>
@@ -519,10 +519,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get setBudget => 'Set budget';
 
   @override
-  String get incomeOfMonth => 'Month\'s income';
+  String incomeOfMonth(String period) {
+    String _temp0 = intl.Intl.selectLogic(period, {
+      'custom': 'Period\'s income',
+      'other': 'Month\'s income',
+    });
+    return '$_temp0';
+  }
 
   @override
-  String get expenseOfMonth => 'Month\'s spending';
+  String expenseOfMonth(String period) {
+    String _temp0 = intl.Intl.selectLogic(period, {
+      'custom': 'Period\'s spending',
+      'other': 'Month\'s spending',
+    });
+    return '$_temp0';
+  }
 
   @override
   String get nearBudgets => 'Budgets near their limit';
@@ -714,12 +726,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get totalBalance => 'Total balance';
 
   @override
-  String walletSpent(String amount) {
-    return 'Spent this month $amount';
+  String walletSpent(String period, String amount) {
+    String _temp0 = intl.Intl.selectLogic(period, {
+      'custom': 'Spent this period $amount',
+      'other': 'Spent this month $amount',
+    });
+    return '$_temp0';
   }
 
   @override
-  String get walletNotSpent => 'No spending this month';
+  String walletNotSpent(String period) {
+    String _temp0 = intl.Intl.selectLogic(period, {
+      'custom': 'No spending this period',
+      'other': 'No spending this month',
+    });
+    return '$_temp0';
+  }
 
   @override
   String get transferBetween => 'Transfer between wallets';
@@ -737,10 +759,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get currentBalance => 'Current balance';
 
   @override
-  String get walletIn => 'In this month';
+  String walletIn(String period) {
+    String _temp0 = intl.Intl.selectLogic(period, {
+      'custom': 'In this period',
+      'other': 'In this month',
+    });
+    return '$_temp0';
+  }
 
   @override
-  String get walletOut => 'Out this month';
+  String walletOut(String period) {
+    String _temp0 = intl.Intl.selectLogic(period, {
+      'custom': 'Out this period',
+      'other': 'Out this month',
+    });
+    return '$_temp0';
+  }
 
   @override
   String get transferFromThis => 'Transfer from this wallet';
@@ -829,7 +863,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get editMonthBudget => 'Edit monthly budget';
+  String get editMonthBudget => 'Edit overall budget';
 
   @override
   String get leftOfBudget => 'left';
@@ -858,25 +892,25 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String categoriesAboveMonth(String sum, String total) {
-    return 'Category budgets add up to $sum, more than the monthly budget of $total';
+    return 'Category budgets add up to $sum, more than the overall budget of $total';
   }
 
   @override
-  String get amountPerMonth => 'Amount per month';
+  String get amountPerMonth => 'Amount for the whole period';
 
   @override
   String spentThisMonth(String spent) {
-    return 'Spent $spent this month';
+    return 'Spent $spent this period';
   }
 
   @override
   String budgetWillLeave(String spent, String left) {
-    return 'Spent $spent this month, which leaves $left';
+    return 'Spent $spent this period, which leaves $left';
   }
 
   @override
   String budgetWillPass(String spent, String over) {
-    return 'Spent $spent this month, which is $over over';
+    return 'Spent $spent this period, which is $over over';
   }
 
   @override
@@ -1084,4 +1118,41 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get privacyDeleteBody => 'In Settings, choose “Delete all data”.';
+
+  @override
+  String get generalBudget => 'Overall budget';
+
+  @override
+  String get budgetPeriod => 'Budget period';
+
+  @override
+  String get calendarMonth => 'Calendar month';
+
+  @override
+  String periodDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days',
+      one: '1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get periodAbout =>
+      'Pick the days from your salary to the next one, 40 days at most. A new period of the same length then starts by itself.';
+
+  @override
+  String get choosePeriod => 'Choose dates';
+
+  @override
+  String get useCalendarMonth => 'Go back to the calendar month';
+
+  @override
+  String get periodTooLong =>
+      'The period is longer than 40 days. Choose a closer date.';
+
+  @override
+  String get periodWithoutToday => 'The period must include today.';
 }

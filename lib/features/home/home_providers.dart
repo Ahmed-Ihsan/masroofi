@@ -15,7 +15,7 @@ const _nearCount = 3;
 final _monthTotalsProvider = StreamProvider<FlowTotals>(
   (ref) => ref
       .watch(txnRepositoryProvider)
-      .watchTotals(ref.watch(monthToDateProvider)),
+      .watchTotals(ref.watch(periodToDateProvider)),
 );
 
 final _recentTxnsProvider = StreamProvider<List<Txn>>(
@@ -36,7 +36,7 @@ final class HomeData {
   /// Null without a general budget.
   final DailyAllowance? allowance;
 
-  /// One bar for each day of the month.
+  /// One bar for each day of the period.
   final List<DayBar> strip;
   final FlowTotals totals;
 
@@ -56,8 +56,8 @@ final class HomeData {
 AsyncValue<HomeData> watchHome(WidgetRef ref) {
   final budgets = ref.watch(budgetsProvider);
   final categories = ref.watch(categoriesProvider);
-  final spentByDay = ref.watch(monthSpentByDayProvider);
-  final spentByCategory = ref.watch(monthSpentByCategoryProvider);
+  final spentByDay = ref.watch(periodSpentByDayProvider);
+  final spentByCategory = ref.watch(periodSpentByCategoryProvider);
   final totals = ref.watch(_monthTotalsProvider);
   final recent = ref.watch(_recentTxnsProvider);
 
@@ -83,12 +83,16 @@ AsyncValue<HomeData> watchHome(WidgetRef ref) {
         .firstOrNull,
     spentByDay: spentByDay.requireValue,
     today: today,
+    period: ref.watch(currentSettingsProvider.select((s) => s.budgetPeriod)),
   );
   return AsyncData(
     HomeData(
       allowance: allowance,
       strip: allowance == null
-          ? List.filled(today.daysInMonth, const DayBar(DayBarKind.future))
+          ? List.filled(
+              ref.watch(budgetDaysProvider).days,
+              const DayBar(DayBarKind.future),
+            )
           : monthStrip(
               allowance: allowance,
               spentByDay: spentByDay.requireValue,
@@ -110,7 +114,7 @@ void retryHome(WidgetRef ref) => ref
   ..invalidate(budgetsProvider)
   ..invalidate(categoriesProvider)
   ..invalidate(walletsProvider)
-  ..invalidate(monthSpentByDayProvider)
-  ..invalidate(monthSpentByCategoryProvider)
+  ..invalidate(periodSpentByDayProvider)
+  ..invalidate(periodSpentByCategoryProvider)
   ..invalidate(_monthTotalsProvider)
   ..invalidate(_recentTxnsProvider);

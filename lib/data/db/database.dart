@@ -16,7 +16,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase.open() : super(driftDatabase(name: 'msrofy'));
 
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -27,6 +27,15 @@ class AppDatabase extends _$AppDatabase {
       await m.createAll();
       await into(settings).insert(const SettingsCompanion());
       await seedCategories(this);
+      await customStatement('PRAGMA user_version = $schemaVersion');
+    }),
+    // All or nothing too: a column that is already there cannot be added
+    // again on the next start.
+    onUpgrade: (m, from, to) => transaction(() async {
+      if (from < 2) {
+        await m.addColumn(settings, settings.budgetPeriodStart);
+        await m.addColumn(settings, settings.budgetPeriodDays);
+      }
       await customStatement('PRAGMA user_version = $schemaVersion');
     }),
     // SQLite leaves foreign keys off on every new connection.

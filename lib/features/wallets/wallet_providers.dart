@@ -2,7 +2,6 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/providers.dart';
-import '../../app/today.dart';
 import '../../data/txn_repository.dart';
 import '../../domain/models.dart';
 import '../../domain/txn_grouping.dart';
@@ -10,14 +9,14 @@ import '../../domain/txn_grouping.dart';
 final _spentByWalletProvider = StreamProvider<Map<String, int>>(
   (ref) => ref
       .watch(txnRepositoryProvider)
-      .watchSpentByWallet(ref.watch(monthToDateProvider)),
+      .watchSpentByWallet(ref.watch(periodToDateProvider)),
 );
 
 final _walletTotalsProvider = StreamProvider.autoDispose
     .family<FlowTotals, String>(
       (ref, id) => ref
           .watch(txnRepositoryProvider)
-          .watchTotals(ref.watch(monthToDateProvider), walletId: id),
+          .watchTotals(ref.watch(periodToDateProvider), walletId: id),
     );
 
 final _walletTxnsProvider = StreamProvider.autoDispose

@@ -11,6 +11,7 @@ import 'package:msrofy/data/db/database.dart';
 import 'package:msrofy/data/settings_repository.dart';
 import 'package:msrofy/data/txn_repository.dart';
 import 'package:msrofy/data/wallet_repository.dart';
+import 'package:msrofy/domain/budget_period.dart';
 import 'package:msrofy/domain/models.dart';
 
 import '../support/demo_data.dart';
@@ -104,6 +105,7 @@ void main() {
           theme: AppThemeMode.dark,
           weekStart: WeekStart.monday,
           lockEnabled: true,
+          budgetPeriod: () => BudgetPeriod(start: demoToday, days: 40),
         ),
       );
 

@@ -62,6 +62,10 @@ String _dayLabel(
   return _format('$weekday$date', d, lang);
 }
 
+/// "31 ديسمبر", without the year even when it is another one.
+String plainDayLabel(LocalDate d, String lang) =>
+    rangeLabel(DateRange(d, d), lang);
+
 /// "من 25 إلى 31 ديسمبر". The years are shown when they differ, and otherwise
 /// once if it is not the year of [today].
 String rangeLabel(DateRange r, String lang, {LocalDate? today}) {

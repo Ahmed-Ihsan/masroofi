@@ -7,8 +7,10 @@ import 'package:msrofy/core/theme/tokens.dart';
 import 'package:msrofy/data/budget_repository.dart';
 import 'package:msrofy/data/category_repository.dart';
 import 'package:msrofy/data/db/database.dart' hide TxnRow;
+import 'package:msrofy/data/settings_repository.dart';
 import 'package:msrofy/data/txn_repository.dart';
 import 'package:msrofy/data/wallet_repository.dart';
+import 'package:msrofy/domain/budget_period.dart';
 import 'package:msrofy/domain/models.dart';
 import 'package:msrofy/ui/number_pad.dart';
 import 'package:msrofy/ui/txn_row.dart';
@@ -22,8 +24,8 @@ const _tall = Size(390, 1202);
 
 const _available = 'تقدر تصرف اليوم';
 const _overDay = 'تجاوزت حصة اليوم بـ';
-const _overMonth = 'تجاوزت ميزانية الشهر بـ';
-const _strip = 'مصروف كل يوم من الشهر';
+const _overMonth = 'تجاوزت ميزانيتك بـ';
+const _strip = 'مصروف كل يوم من فترة الميزانية';
 
 String _n(String digits) => ltrIsolate(digits);
 
@@ -101,7 +103,10 @@ void main() {
         find.text('صرفت ${_n('12,500')} من حصة اليوم ${_n('40,000')}'),
         findsOneWidget,
       );
-      expect(find.text('باقي ${_n('267,500')} لهذا الشهر'), findsOneWidget);
+      expect(
+        find.text('باقي ${_n('267,500')} من ميزانيتك حتى 31 ديسمبر'),
+        findsOneWidget,
+      );
       expect(find.text('بقي 7 أيام'), findsOneWidget);
       expect(_surfaceOf(t, _available), AppTokens.dark.hero.bg);
     });
@@ -206,7 +211,10 @@ void main() {
       await pumpApp(t, size: _tall, seed: _seedFirstMonth);
       expect(_headline('38,709'), findsOneWidget);
       expect(find.text('أول ميزانية لك: من 25 إلى 31 ديسمبر'), findsOneWidget);
-      expect(find.text('باقي ${_n('270,967')} لهذا الشهر'), findsOneWidget);
+      expect(
+        find.text('باقي ${_n('270,967')} من ميزانيتك حتى 31 ديسمبر'),
+        findsOneWidget,
+      );
     });
 
     testWidgets("past today's share", (t) async {
@@ -229,7 +237,7 @@ void main() {
         find.text('صرفت ${_n('1,218,000')} من ${_n('1,200,000')}'),
         findsOneWidget,
       );
-      expect(find.text('لا يوجد متبقٍ لهذا الشهر'), findsOneWidget);
+      expect(find.text('لم يبقَ شيء من ميزانيتك'), findsOneWidget);
       expect(_surfaceOf(t, _overMonth), AppTokens.dark.heroOverMonth.bg);
     });
 
@@ -321,7 +329,7 @@ void main() {
         of: find.byWidgetPredicate(
           (w) =>
               w is Semantics &&
-              w.properties.label == 'Spending on each day of the month',
+              w.properties.label == 'Spending on each day of the budget period',
         ),
         matching: find.byType(CustomPaint),
       );
@@ -501,5 +509,19 @@ void main() {
     location: '/',
     height: 1202,
     seed: _seedOverMonth,
+  );
+  screenMatrix(
+    'home_period',
+    location: '/',
+    height: 1202,
+    seed: (db) async {
+      await seedDemo(db);
+      await SettingsRepository(db).update(
+        (s) => s.copyWith(
+          budgetPeriod: () =>
+              BudgetPeriod(start: LocalDate(2026, 12, 10), days: 40),
+        ),
+      );
+    },
   );
 }

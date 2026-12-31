@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../app/providers.dart';
 import '../../app/today.dart';
 import '../../core/context.dart';
 import '../../core/date_labels.dart';
@@ -28,11 +29,17 @@ class HomeScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l10n;
     final home = watchHome(ref);
+    final today = ref.watch(todayProvider);
+    final period = ref.watch(periodWordProvider);
+    final days = ref.watch(budgetDaysProvider);
     return AppScreen(
       gap: 18,
       header: PageHeader(
         l.appName,
-        monthYearLabel(ref.watch(todayProvider), l.localeName),
+        // The days that the figures below are for.
+        period == 'custom'
+            ? rangeLabel(days, l.localeName, today: today)
+            : monthYearLabel(today, l.localeName),
         action: CircleButton(
           'gear',
           l.settings,
@@ -40,7 +47,7 @@ class HomeScreen extends ConsumerWidget {
         ),
       ),
       slivers: switch (home) {
-        AsyncData(:final value) => _content(value, l),
+        AsyncData(:final value) => _content(value, l, period),
         AsyncError() => [
           SliverToBoxAdapter(child: LoadError(() => retryHome(ref))),
         ],
@@ -50,7 +57,7 @@ class HomeScreen extends ConsumerWidget {
     );
   }
 
-  List<Widget> _content(HomeData home, AppLocalizations l) => [
+  List<Widget> _content(HomeData home, AppLocalizations l, String period) => [
     SliverToBoxAdapter(
       child: switch (home.allowance) {
         null => NoBudgetCard(home.strip),
@@ -60,8 +67,8 @@ class HomeScreen extends ConsumerWidget {
     SliverToBoxAdapter(
       child: FlowSummary(
         home.totals,
-        inflowLabel: l.incomeOfMonth,
-        outflowLabel: l.expenseOfMonth,
+        inflowLabel: l.incomeOfMonth(period),
+        outflowLabel: l.expenseOfMonth(period),
       ),
     ),
     if (home.nearBudgets.isNotEmpty)

@@ -1,6 +1,7 @@
 import 'dart:math';
 
 import '../core/local_date.dart';
+import 'budget_period.dart';
 import 'models.dart';
 
 enum AllowanceState {
@@ -16,8 +17,11 @@ enum AllowanceState {
 
 /// How much can still be spent today, and the figures behind it. All amounts
 /// are in the smallest currency unit.
+///
+/// "Month" here is [period], which the user may have set to other days.
 final class DailyAllowance {
   const DailyAllowance({
+    required this.period,
     required this.state,
     required this.headline,
     required this.monthBudget,
@@ -28,6 +32,9 @@ final class DailyAllowance {
     required this.tomorrowShare,
     required this.firstMonth,
   });
+
+  /// All days of the budget, also those before it started.
+  final DateRange period;
 
   final AllowanceState state;
 
@@ -64,7 +71,9 @@ LocalDate _effectiveStart(Budget general, LocalDate today) =>
     general.startDate.isAfter(today) ? today : general.startDate;
 
 /// The part of this month the budget covers when it started after day 1.
-DateRange? _firstMonth(Budget general, LocalDate today) {
+/// A [period] the user chose is always covered in full.
+DateRange? _firstMonth(Budget general, LocalDate today, BudgetPeriod? period) {
+  if (period != null) return null;
   final start = _effectiveStart(general, today);
   final startsThisMonth = !start.isBefore(today.firstOfMonth);
   if (!startsThisMonth || start.day == 1) return null;
@@ -73,34 +82,43 @@ DateRange? _firstMonth(Budget general, LocalDate today) {
 
 /// The general budget for the month of [today]. In its first month it is
 /// reduced to the days that remained when it started.
-int monthBudgetFor(Budget general, LocalDate today) {
-  final firstMonth = _firstMonth(general, today);
+int monthBudgetFor(Budget general, LocalDate today, {BudgetPeriod? period}) {
+  final firstMonth = _firstMonth(general, today, period);
   if (firstMonth == null) return general.amount;
   return general.amount * firstMonth.days ~/ today.daysInMonth;
 }
 
 /// The days of this month, up to [today], whose spending counts against the
 /// general budget.
-DateRange countedDays(Budget general, LocalDate today) =>
-    DateRange(_firstMonth(general, today)?.start ?? today.firstOfMonth, today);
+DateRange countedDays(
+  Budget general,
+  LocalDate today, {
+  BudgetPeriod? period,
+}) => DateRange(
+  (_firstMonth(general, today, period) ?? budgetDays(period, today)).start,
+  today,
+);
 
 /// Null when there is no [general] budget. [spentByDay] may include days
-/// outside the current month; they are ignored.
+/// outside the current month; they are ignored. Without a [period], the budget
+/// is for the calendar month.
 DailyAllowance? dailyAllowance({
   required Budget? general,
   required Map<LocalDate, int> spentByDay,
   required LocalDate today,
+  BudgetPeriod? period,
 }) {
   if (general == null) return null;
 
-  final counted = countedDays(general, today);
+  final days = budgetDays(period, today);
+  final counted = countedDays(general, today, period: period);
   final monthSpent = spentByDay.entries
       .where((entry) => counted.contains(entry.key))
       .fold(0, (sum, entry) => sum + entry.value);
   final spentToday = spentByDay[today] ?? 0;
 
-  final monthBudget = monthBudgetFor(general, today);
-  final daysLeft = today.daysUntil(today.lastOfMonth) + 1;
+  final monthBudget = monthBudgetFor(general, today, period: period);
+  final daysLeft = today.daysUntil(days.end) + 1;
   final remainingBeforeToday = monthBudget - (monthSpent - spentToday);
   final todayShare = remainingBeforeToday ~/ daysLeft;
 
@@ -118,6 +136,7 @@ DailyAllowance? dailyAllowance({
   }
 
   return DailyAllowance(
+    period: days,
     state: state,
     headline: headline,
     monthBudget: monthBudget,
@@ -128,7 +147,7 @@ DailyAllowance? dailyAllowance({
     tomorrowShare: daysLeft == 1
         ? null
         : (monthBudget - monthSpent) ~/ (daysLeft - 1),
-    firstMonth: _firstMonth(general, today),
+    firstMonth: _firstMonth(general, today, period),
   );
 }
 
@@ -160,7 +179,7 @@ List<DayBar> monthStrip({
   required Map<LocalDate, int> spentByDay,
   required LocalDate today,
 }) {
-  final start = allowance.firstMonth?.start ?? today.firstOfMonth;
+  final start = allowance.firstMonth?.start ?? allowance.period.start;
   final share = allowance.todayShare;
 
   // Without a positive share to measure against, the highest day is full.
@@ -186,8 +205,8 @@ List<DayBar> monthStrip({
   }
 
   return [
-    for (var i = 0; i < today.daysInMonth; i++)
-      bar(today.firstOfMonth.addDays(i)),
+    for (var i = 0; i < allowance.period.days; i++)
+      bar(allowance.period.start.addDays(i)),
   ];
 }
 

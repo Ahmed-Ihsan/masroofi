@@ -3,8 +3,10 @@ import 'package:msrofy/core/local_date.dart';
 import 'package:msrofy/data/budget_repository.dart';
 import 'package:msrofy/data/category_repository.dart';
 import 'package:msrofy/data/db/database.dart';
+import 'package:msrofy/data/settings_repository.dart';
 import 'package:msrofy/data/txn_repository.dart';
 import 'package:msrofy/data/wallet_repository.dart';
+import 'package:msrofy/domain/budget_period.dart';
 import 'package:msrofy/domain/budget_rules.dart';
 import 'package:msrofy/domain/models.dart';
 
@@ -368,6 +370,42 @@ void main() {
         threshold: 80,
         spent: 242500,
         budget: 270967,
+      );
+    });
+
+    test('counts from the first day of the chosen period', () async {
+      final budgets = BudgetRepository(db);
+      for (final b in await budgets.watchAll().first) {
+        await budgets.delete(b.id);
+      }
+      await SettingsRepository(db).update(
+        (s) => s.copyWith(
+          budgetPeriod: () =>
+              BudgetPeriod(start: LocalDate(2026, 11, 20), days: 40),
+        ),
+      );
+      // Before the budget was made, and in the month before.
+      expect(
+        await txns.save(
+          expense('before', date: '2026-11-19', amount: 5000000),
+          today: demoToday,
+        ),
+        isNull,
+      );
+      await budgets.setAmount(amount: 10000000, today: demoToday);
+      final spent = await txns
+          .watchSpentByDay(DateRange(LocalDate(2026, 11, 20), demoToday))
+          .first;
+      final sum = spent.values.fold(0, (sum, amount) => sum + amount);
+      expectAlert(
+        await txns.save(
+          expense('t', date: '2026-11-20', amount: 8000000 - sum),
+          today: demoToday,
+        ),
+        category: null,
+        threshold: 80,
+        spent: 8000000,
+        budget: 10000000,
       );
     });
 

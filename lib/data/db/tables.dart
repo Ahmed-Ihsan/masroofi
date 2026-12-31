@@ -160,6 +160,22 @@ class Settings extends Table {
       textEnum<WeekStart>().withDefault(const Constant('saturday'))();
   BoolColumn get lockEnabled => boolean().withDefault(const Constant(false))();
 
+  // Added in version 2, so they are last and their checks are on the columns.
+  // Both are null, or neither: a pair is only ever written together.
+  TextColumn get budgetPeriodStart => text()
+      .map(const LocalDateConverter())
+      .nullable()
+      .check(
+        const CustomExpression(
+          'date(budget_period_start) IS budget_period_start',
+        ),
+      )();
+
+  /// At most `BudgetPeriod.maxDays`.
+  IntColumn get budgetPeriodDays => integer().nullable().check(
+    const CustomExpression('budget_period_days BETWEEN 1 AND 40'),
+  )();
+
   @override
   Set<Column> get primaryKey => {id};
 

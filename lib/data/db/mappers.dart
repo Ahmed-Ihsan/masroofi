@@ -1,5 +1,6 @@
 import 'package:drift/drift.dart';
 
+import '../../domain/budget_period.dart';
 import '../../domain/models.dart';
 import 'database.dart';
 
@@ -101,5 +102,9 @@ extension SettingsRowMapper on SettingsRow {
     theme: theme,
     weekStart: weekStart,
     lockEnabled: lockEnabled,
+    budgetPeriod: switch ((budgetPeriodStart, budgetPeriodDays)) {
+      (final start?, final days?) => BudgetPeriod(start: start, days: days),
+      _ => null,
+    },
   );
 }

@@ -746,7 +746,7 @@ abstract class AppLocalizations {
   /// اسم الميزانية العامة داخل التنبيه
   ///
   /// In ar, this message translates to:
-  /// **'ميزانية الشهر'**
+  /// **'الميزانية العامة'**
   String get budgetOfMonth;
 
   /// No description provided for @budgetNear.
@@ -962,7 +962,7 @@ abstract class AppLocalizations {
   /// فوق المبلغ الكبير في بطاقة اليوم
   ///
   /// In ar, this message translates to:
-  /// **'تجاوزت ميزانية الشهر بـ'**
+  /// **'تجاوزت ميزانيتك بـ'**
   String get overMonthBy;
 
   /// No description provided for @spentOfShare.
@@ -983,11 +983,11 @@ abstract class AppLocalizations {
   /// **'أول ميزانية لك: {range}'**
   String firstBudgetRange(String range);
 
-  /// No description provided for @leftThisMonth.
+  /// المتبقي من الميزانية، لا من رصيد المحافظ
   ///
   /// In ar, this message translates to:
-  /// **'باقي {amount} لهذا الشهر'**
-  String leftThisMonth(String amount);
+  /// **'باقي {amount} من ميزانيتك حتى {date}'**
+  String leftThisMonth(String amount, String date);
 
   /// No description provided for @tomorrowShare.
   ///
@@ -998,7 +998,7 @@ abstract class AppLocalizations {
   /// No description provided for @nothingLeft.
   ///
   /// In ar, this message translates to:
-  /// **'لا يوجد متبقٍ لهذا الشهر'**
+  /// **'لم يبقَ شيء من ميزانيتك'**
   String get nothingLeft;
 
   /// الأيام المتبقية من الشهر، مع اليوم
@@ -1010,7 +1010,7 @@ abstract class AppLocalizations {
   /// الشريط الشهري، لقارئ الشاشة
   ///
   /// In ar, this message translates to:
-  /// **'مصروف كل يوم من الشهر'**
+  /// **'مصروف كل يوم من فترة الميزانية'**
   String get dailySpending;
 
   /// No description provided for @setBudgetPrompt.
@@ -1028,14 +1028,14 @@ abstract class AppLocalizations {
   /// No description provided for @incomeOfMonth.
   ///
   /// In ar, this message translates to:
-  /// **'دخل الشهر'**
-  String get incomeOfMonth;
+  /// **'{period, select, custom{دخل الفترة} other{دخل الشهر}}'**
+  String incomeOfMonth(String period);
 
   /// No description provided for @expenseOfMonth.
   ///
   /// In ar, this message translates to:
-  /// **'مصروف الشهر'**
-  String get expenseOfMonth;
+  /// **'{period, select, custom{مصروف الفترة} other{مصروف الشهر}}'**
+  String expenseOfMonth(String period);
 
   /// No description provided for @nearBudgets.
   ///
@@ -1364,14 +1364,14 @@ abstract class AppLocalizations {
   /// تحت رصيد المحفظة
   ///
   /// In ar, this message translates to:
-  /// **'مصروف الشهر {amount}'**
-  String walletSpent(String amount);
+  /// **'{period, select, custom{مصروف الفترة {amount}} other{مصروف الشهر {amount}}}'**
+  String walletSpent(String period, String amount);
 
   /// No description provided for @walletNotSpent.
   ///
   /// In ar, this message translates to:
-  /// **'لا مصروف هذا الشهر'**
-  String get walletNotSpent;
+  /// **'{period, select, custom{لا مصروف في هذه الفترة} other{لا مصروف هذا الشهر}}'**
+  String walletNotSpent(String period);
 
   /// No description provided for @transferBetween.
   ///
@@ -1406,14 +1406,14 @@ abstract class AppLocalizations {
   /// No description provided for @walletIn.
   ///
   /// In ar, this message translates to:
-  /// **'دخل إليها هذا الشهر'**
-  String get walletIn;
+  /// **'{period, select, custom{دخل إليها في هذه الفترة} other{دخل إليها هذا الشهر}}'**
+  String walletIn(String period);
 
   /// No description provided for @walletOut.
   ///
   /// In ar, this message translates to:
-  /// **'خرج منها هذا الشهر'**
-  String get walletOut;
+  /// **'{period, select, custom{خرج منها في هذه الفترة} other{خرج منها هذا الشهر}}'**
+  String walletOut(String period);
 
   /// No description provided for @transferFromThis.
   ///
@@ -1562,7 +1562,7 @@ abstract class AppLocalizations {
   /// No description provided for @editMonthBudget.
   ///
   /// In ar, this message translates to:
-  /// **'تعديل ميزانية الشهر'**
+  /// **'تعديل الميزانية العامة'**
   String get editMonthBudget;
 
   /// بعد المبلغ المتبقي في بطاقة ميزانية الشهر
@@ -1610,31 +1610,31 @@ abstract class AppLocalizations {
   /// No description provided for @categoriesAboveMonth.
   ///
   /// In ar, this message translates to:
-  /// **'مجموع ميزانيات الفئات {sum}، وهو أكبر من ميزانية الشهر {total}'**
+  /// **'مجموع ميزانيات الفئات {sum}، وهو أكبر من الميزانية العامة {total}'**
   String categoriesAboveMonth(String sum, String total);
 
   /// No description provided for @amountPerMonth.
   ///
   /// In ar, this message translates to:
-  /// **'المبلغ في الشهر'**
+  /// **'المبلغ للفترة كلها'**
   String get amountPerMonth;
 
   /// No description provided for @spentThisMonth.
   ///
   /// In ar, this message translates to:
-  /// **'صرفت {spent} هذا الشهر'**
+  /// **'صرفت {spent} في هذه الفترة'**
   String spentThisMonth(String spent);
 
   /// No description provided for @budgetWillLeave.
   ///
   /// In ar, this message translates to:
-  /// **'صرفت {spent} هذا الشهر، وسيبقى لك {left}'**
+  /// **'صرفت {spent} في هذه الفترة، وسيبقى لك {left}'**
   String budgetWillLeave(String spent, String left);
 
   /// No description provided for @budgetWillPass.
   ///
   /// In ar, this message translates to:
-  /// **'صرفت {spent} هذا الشهر، وستتجاوزها بـ {over}'**
+  /// **'صرفت {spent} في هذه الفترة، وستتجاوزها بـ {over}'**
   String budgetWillPass(String spent, String over);
 
   /// No description provided for @firstMonthWillLeave.
@@ -1960,6 +1960,60 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'من الإعدادات، اختر «حذف كل البيانات».'**
   String get privacyDeleteBody;
+
+  /// No description provided for @generalBudget.
+  ///
+  /// In ar, this message translates to:
+  /// **'الميزانية العامة'**
+  String get generalBudget;
+
+  /// No description provided for @budgetPeriod.
+  ///
+  /// In ar, this message translates to:
+  /// **'فترة الميزانية'**
+  String get budgetPeriod;
+
+  /// No description provided for @calendarMonth.
+  ///
+  /// In ar, this message translates to:
+  /// **'الشهر الميلادي'**
+  String get calendarMonth;
+
+  /// No description provided for @periodDays.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, one{يوم واحد} two{يومان} few{{count} أيام} many{{count} يومًا} other{{count} يوم}}'**
+  String periodDays(int count);
+
+  /// No description provided for @periodAbout.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر الأيام من نزول راتبك إلى الراتب القادم، 40 يومًا كحد أقصى. ثم تبدأ فترة جديدة تلقائيًا بعدد الأيام نفسه.'**
+  String get periodAbout;
+
+  /// No description provided for @choosePeriod.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختيار التاريخ'**
+  String get choosePeriod;
+
+  /// No description provided for @useCalendarMonth.
+  ///
+  /// In ar, this message translates to:
+  /// **'العودة إلى الشهر الميلادي'**
+  String get useCalendarMonth;
+
+  /// No description provided for @periodTooLong.
+  ///
+  /// In ar, this message translates to:
+  /// **'الفترة أطول من 40 يومًا. اختر تاريخًا أقرب.'**
+  String get periodTooLong;
+
+  /// No description provided for @periodWithoutToday.
+  ///
+  /// In ar, this message translates to:
+  /// **'يجب أن يكون اليوم ضمن الفترة.'**
+  String get periodWithoutToday;
 }
 
 class _AppLocalizationsDelegate

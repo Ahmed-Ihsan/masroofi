@@ -12,6 +12,7 @@ import '../data/db/database.dart';
 import '../data/settings_repository.dart';
 import '../data/txn_repository.dart';
 import '../data/wallet_repository.dart';
+import '../domain/budget_period.dart';
 import '../domain/models.dart';
 import 'today.dart';
 
@@ -61,18 +62,43 @@ final budgetsProvider = StreamProvider<List<Budget>>(
   (ref) => ref.watch(budgetRepositoryProvider).watchAll(),
 );
 
-/// What was spent on each day of this month up to today.
-final monthSpentByDayProvider = StreamProvider<Map<LocalDate, int>>(
-  (ref) => ref
-      .watch(txnRepositoryProvider)
-      .watchSpentByDay(ref.watch(monthToDateProvider)),
+/// All days the budgets are for now: a calendar month, or what the user chose.
+final budgetDaysProvider = Provider<DateRange>(
+  (ref) => budgetDays(
+    ref.watch(currentSettingsProvider.select((s) => s.budgetPeriod)),
+    ref.watch(todayProvider),
+  ),
 );
 
-/// What was spent this month up to today, by the id of the category.
-final monthSpentByCategoryProvider = StreamProvider<Map<String, int>>(
+/// [budgetDaysProvider] up to today. A later day, possible after the phone's
+/// clock was moved back, does not count until it comes.
+final periodToDateProvider = Provider<DateRange>(
+  (ref) =>
+      DateRange(ref.watch(budgetDaysProvider).start, ref.watch(todayProvider)),
+);
+
+/// Picks the words for [budgetDaysProvider] in the translations: "this month"
+/// is wrong once the user has chosen the days.
+final periodWordProvider = Provider<String>(
+  (ref) => ref.watch(
+    currentSettingsProvider.select(
+      (s) => s.budgetPeriod == null ? 'month' : 'custom',
+    ),
+  ),
+);
+
+/// What was spent on each day of the period up to today.
+final periodSpentByDayProvider = StreamProvider<Map<LocalDate, int>>(
   (ref) => ref
       .watch(txnRepositoryProvider)
-      .watchSpentByCategory(ref.watch(monthToDateProvider)),
+      .watchSpentByDay(ref.watch(periodToDateProvider)),
+);
+
+/// What was spent in the period up to today, by the id of the category.
+final periodSpentByCategoryProvider = StreamProvider<Map<String, int>>(
+  (ref) => ref
+      .watch(txnRepositoryProvider)
+      .watchSpentByCategory(ref.watch(periodToDateProvider)),
 );
 
 /// The settings read before the first frame. Overridden in `main` and tests.

@@ -4,6 +4,8 @@ import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/context.dart';
+import '../../core/date_labels.dart';
+import '../../core/local_date.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/theme/tokens.dart';
 import '../../domain/daily_allowance.dart';
@@ -11,20 +13,39 @@ import '../../domain/daily_allowance.dart';
 /// The spending of each day of the month: a bar for a past day, a pill that
 /// fills up for today, and a dot for a day to come.
 class MonthStripView extends StatelessWidget {
-  const MonthStripView(this.bars, this.colors, {super.key}) : _isEmpty = false;
+  const MonthStripView(
+    this.bars,
+    this.colors, {
+    super.key,
+    required DateRange this.days,
+  }) : _isEmpty = false;
 
   /// Only a line of dots, silent for screen readers.
   const MonthStripView.empty(this.bars, this.colors, {super.key})
-    : _isEmpty = true;
+    : _isEmpty = true,
+      days = null;
 
   final List<DayBar> bars;
   final HeroColors colors;
+
+  /// The days of [bars], for the labels under them.
+  final DateRange? days;
   final bool _isEmpty;
+
+  /// The day alone in a calendar month, where the month is in the header.
+  (String, String) _edges(DateRange days, String lang) {
+    final DateRange(:start, :end) = days;
+    final isMonth = start == start.firstOfMonth && end == start.lastOfMonth;
+    return isMonth
+        ? ('${start.day}', '${end.day}')
+        : (plainDayLabel(start, lang), plainDayLabel(end, lang));
+  }
 
   @override
   Widget build(BuildContext context) {
     final direction = Directionality.of(context);
-    if (_isEmpty) {
+    final days = this.days;
+    if (_isEmpty || days == null) {
       return ExcludeSemantics(
         child: CustomPaint(
           size: const Size(double.infinity, 12),
@@ -39,6 +60,7 @@ class MonthStripView extends StatelessWidget {
     }
 
     final scaler = MediaQuery.textScalerOf(context);
+    final (first, last) = _edges(days, context.l10n.localeName);
     final style = DefaultTextStyle.of(context).style.merge(appText(12, 18));
     return Semantics(
       label: context.l10n.dailySpending,
@@ -52,7 +74,13 @@ class MonthStripView extends StatelessWidget {
           colors: colors,
           direction: direction,
           barsHeight: _StripPainter.fullHeight,
-          axis: (today: context.l10n.today, style: style, scaler: scaler),
+          axis: (
+            first: first,
+            today: context.l10n.today,
+            last: last,
+            style: style,
+            scaler: scaler,
+          ),
         ),
       ),
     );
@@ -60,7 +88,13 @@ class MonthStripView extends StatelessWidget {
 }
 
 /// The labels under the bars.
-typedef _Axis = ({String today, TextStyle style, TextScaler scaler});
+typedef _Axis = ({
+  String first,
+  String today,
+  String last,
+  TextStyle style,
+  TextScaler scaler,
+});
 
 class _StripPainter extends CustomPainter {
   _StripPainter({
@@ -189,8 +223,8 @@ class _StripPainter extends CustomPainter {
         .toDouble();
     today.paint(canvas, Offset(todayLeft, top));
 
-    final first = label('1', FontWeight.w400, colors.ink2);
-    final last = label('${bars.length}', FontWeight.w400, colors.ink2);
+    final first = label(axis.first, FontWeight.w400, colors.ink2);
+    final last = label(axis.last, FontWeight.w400, colors.ink2);
     final (left, right) = switch (direction) {
       TextDirection.ltr => (first, last),
       TextDirection.rtl => (last, first),

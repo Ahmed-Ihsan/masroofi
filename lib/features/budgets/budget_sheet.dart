@@ -19,8 +19,8 @@ import '../../ui/toast.dart';
 import 'budget_note.dart';
 import 'budget_providers.dart';
 
-/// Sets, changes or deletes the budget of [category], or the one of the whole
-/// month without it. [data] is what the page shows now.
+/// Sets, changes or deletes the budget of [category], or the general one
+/// without it. [data] is what the page shows now.
 Future<void> showBudgetSheet(
   BuildContext context,
   BudgetsData data, {
@@ -33,7 +33,7 @@ Future<void> showBudgetSheet(
 
 String _budgetName(TxnCategory? category, AppLocalizations l) =>
     category == null
-    ? l.monthBudget
+    ? l.generalBudget
     : l.budgetOfCategory(categoryName(category, l));
 
 class _BudgetForm extends ConsumerStatefulWidget {
@@ -165,7 +165,7 @@ class _BudgetFormState extends ConsumerState<_BudgetForm> {
     );
   }
 
-  /// What was spent, and what [amount] would leave of it this month. Null when
+  /// What was spent, and what [amount] would leave of it this period. Null when
   /// there is nothing to say yet.
   String? _outcome(AppLocalizations l, int? amount) {
     final decimals = ref.watch(activeCurrencyProvider)?.decimals ?? 0;

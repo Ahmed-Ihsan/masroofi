@@ -1,4 +1,5 @@
 import '../core/local_date.dart';
+import 'budget_period.dart';
 
 // Values with a `copyWith`. Nullable fields take a function there, so that
 // `copyWith(note: () => null)` can clear them.
@@ -203,7 +204,7 @@ final class Txn {
   int get hashCode => _fields.hashCode;
 }
 
-/// A monthly budget.
+/// A budget for each month, or for each [BudgetPeriod] once one is set.
 final class Budget {
   const Budget({
     required this.id,
@@ -217,7 +218,7 @@ final class Budget {
   /// Null for the general budget.
   final String? categoryId;
 
-  /// For a whole month, in the smallest currency unit.
+  /// For the whole of it, in the smallest currency unit.
   final int amount;
   final LocalDate startDate;
 
@@ -251,6 +252,7 @@ final class AppSettings {
     this.theme = AppThemeMode.system,
     this.weekStart = WeekStart.saturday,
     this.lockEnabled = false,
+    this.budgetPeriod,
   });
 
   /// Null until onboarding is finished.
@@ -265,6 +267,9 @@ final class AppSettings {
   final WeekStart weekStart;
   final bool lockEnabled;
 
+  /// Null when budgets are for the calendar month.
+  final BudgetPeriod? budgetPeriod;
+
   AppSettings copyWith({
     String? Function()? currencyCode,
     int? currencyDecimals,
@@ -272,6 +277,7 @@ final class AppSettings {
     AppThemeMode? theme,
     WeekStart? weekStart,
     bool? lockEnabled,
+    BudgetPeriod? Function()? budgetPeriod,
   }) => AppSettings(
     currencyCode: currencyCode == null ? this.currencyCode : currencyCode(),
     currencyDecimals: currencyDecimals ?? this.currencyDecimals,
@@ -279,10 +285,18 @@ final class AppSettings {
     theme: theme ?? this.theme,
     weekStart: weekStart ?? this.weekStart,
     lockEnabled: lockEnabled ?? this.lockEnabled,
+    budgetPeriod: budgetPeriod == null ? this.budgetPeriod : budgetPeriod(),
   );
 
-  Object get _fields =>
-      (currencyCode, currencyDecimals, language, theme, weekStart, lockEnabled);
+  Object get _fields => (
+    currencyCode,
+    currencyDecimals,
+    language,
+    theme,
+    weekStart,
+    lockEnabled,
+    budgetPeriod,
+  );
 
   @override
   bool operator ==(Object other) =>

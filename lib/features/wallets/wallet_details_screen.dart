@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../app/providers.dart';
 import '../../core/context.dart';
 import '../../core/l10n/app_localizations.dart';
 import '../../ui/app_button.dart';
@@ -73,8 +74,8 @@ class WalletDetailsScreen extends ConsumerWidget {
       SliverToBoxAdapter(
         child: FlowSummary(
           details.totals,
-          inflowLabel: l.walletIn,
-          outflowLabel: l.walletOut,
+          inflowLabel: l.walletIn(ref.watch(periodWordProvider)),
+          outflowLabel: l.walletOut(ref.watch(periodWordProvider)),
         ),
       ),
       if (details.canTransfer)

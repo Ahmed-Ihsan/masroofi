@@ -40,6 +40,8 @@ class SettingsRepository {
                 theme: Value(after.theme),
                 weekStart: Value(after.weekStart),
                 lockEnabled: Value(after.lockEnabled),
+                budgetPeriodStart: Value(after.budgetPeriod?.start),
+                budgetPeriodDays: Value(after.budgetPeriod?.days),
               ),
             );
       });

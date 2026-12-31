@@ -186,11 +186,12 @@ class _WalletItem extends ConsumerWidget {
   }
 }
 
-/// The line under a balance: what was spent from the wallet this month.
+/// The line under a balance: what was spent from the wallet this period.
 String walletSpentLabel(BuildContext context, WidgetRef ref, int spent) {
   final l = context.l10n;
   final decimals = ref.watch(activeCurrencyProvider)?.decimals ?? 0;
+  final period = ref.watch(periodWordProvider);
   return spent == 0
-      ? l.walletNotSpent
-      : l.walletSpent(ltrIsolate(formatMinor(spent, decimals)));
+      ? l.walletNotSpent(period)
+      : l.walletSpent(period, ltrIsolate(formatMinor(spent, decimals)));
 }

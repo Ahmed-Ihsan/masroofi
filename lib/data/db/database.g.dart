@@ -1965,6 +1965,30 @@ class $SettingsTable extends Settings
     defaultValue: const Constant(false),
   );
   @override
+  late final GeneratedColumnWithTypeConverter<LocalDate?, String>
+  budgetPeriodStart = GeneratedColumn<String>(
+    'budget_period_start',
+    aliasedName,
+    true,
+    check: () => const CustomExpression(
+      'date(budget_period_start) IS budget_period_start',
+    ),
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  ).withConverter<LocalDate?>($SettingsTable.$converterbudgetPeriodStartn);
+  static const VerificationMeta _budgetPeriodDaysMeta = const VerificationMeta(
+    'budgetPeriodDays',
+  );
+  @override
+  late final GeneratedColumn<int> budgetPeriodDays = GeneratedColumn<int>(
+    'budget_period_days',
+    aliasedName,
+    true,
+    check: () => const CustomExpression('budget_period_days BETWEEN 1 AND 40'),
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  @override
   List<GeneratedColumn> get $columns => [
     id,
     currencyCode,
@@ -1973,6 +1997,8 @@ class $SettingsTable extends Settings
     theme,
     weekStart,
     lockEnabled,
+    budgetPeriodStart,
+    budgetPeriodDays,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -2022,6 +2048,15 @@ class $SettingsTable extends Settings
         ),
       );
     }
+    if (data.containsKey('budget_period_days')) {
+      context.handle(
+        _budgetPeriodDaysMeta,
+        budgetPeriodDays.isAcceptableOrUnknown(
+          data['budget_period_days']!,
+          _budgetPeriodDaysMeta,
+        ),
+      );
+    }
     return context;
   }
 
@@ -2063,6 +2098,16 @@ class $SettingsTable extends Settings
         DriftSqlType.bool,
         data['${effectivePrefix}lock_enabled'],
       )!,
+      budgetPeriodStart: $SettingsTable.$converterbudgetPeriodStartn.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}budget_period_start'],
+        ),
+      ),
+      budgetPeriodDays: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}budget_period_days'],
+      ),
     );
   }
 
@@ -2075,6 +2120,10 @@ class $SettingsTable extends Settings
       const EnumNameConverter<AppThemeMode>(AppThemeMode.values);
   static JsonTypeConverter2<WeekStart, String, String> $converterweekStart =
       const EnumNameConverter<WeekStart>(WeekStart.values);
+  static TypeConverter<LocalDate, String> $converterbudgetPeriodStart =
+      const LocalDateConverter();
+  static TypeConverter<LocalDate?, String?> $converterbudgetPeriodStartn =
+      NullAwareTypeConverter.wrap($converterbudgetPeriodStart);
   @override
   bool get isStrict => true;
 }
@@ -2087,6 +2136,10 @@ class SettingsRow extends DataClass implements Insertable<SettingsRow> {
   final AppThemeMode theme;
   final WeekStart weekStart;
   final bool lockEnabled;
+  final LocalDate? budgetPeriodStart;
+
+  /// At most `BudgetPeriod.maxDays`.
+  final int? budgetPeriodDays;
   const SettingsRow({
     required this.id,
     this.currencyCode,
@@ -2095,6 +2148,8 @@ class SettingsRow extends DataClass implements Insertable<SettingsRow> {
     required this.theme,
     required this.weekStart,
     required this.lockEnabled,
+    this.budgetPeriodStart,
+    this.budgetPeriodDays,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -2118,6 +2173,14 @@ class SettingsRow extends DataClass implements Insertable<SettingsRow> {
       );
     }
     map['lock_enabled'] = Variable<bool>(lockEnabled);
+    if (!nullToAbsent || budgetPeriodStart != null) {
+      map['budget_period_start'] = Variable<String>(
+        $SettingsTable.$converterbudgetPeriodStartn.toSql(budgetPeriodStart),
+      );
+    }
+    if (!nullToAbsent || budgetPeriodDays != null) {
+      map['budget_period_days'] = Variable<int>(budgetPeriodDays);
+    }
     return map;
   }
 
@@ -2134,6 +2197,12 @@ class SettingsRow extends DataClass implements Insertable<SettingsRow> {
       theme: Value(theme),
       weekStart: Value(weekStart),
       lockEnabled: Value(lockEnabled),
+      budgetPeriodStart: budgetPeriodStart == null && nullToAbsent
+          ? const Value.absent()
+          : Value(budgetPeriodStart),
+      budgetPeriodDays: budgetPeriodDays == null && nullToAbsent
+          ? const Value.absent()
+          : Value(budgetPeriodDays),
     );
   }
 
@@ -2154,6 +2223,10 @@ class SettingsRow extends DataClass implements Insertable<SettingsRow> {
         serializer.fromJson<String>(json['weekStart']),
       ),
       lockEnabled: serializer.fromJson<bool>(json['lockEnabled']),
+      budgetPeriodStart: serializer.fromJson<LocalDate?>(
+        json['budgetPeriodStart'],
+      ),
+      budgetPeriodDays: serializer.fromJson<int?>(json['budgetPeriodDays']),
     );
   }
   @override
@@ -2171,6 +2244,8 @@ class SettingsRow extends DataClass implements Insertable<SettingsRow> {
         $SettingsTable.$converterweekStart.toJson(weekStart),
       ),
       'lockEnabled': serializer.toJson<bool>(lockEnabled),
+      'budgetPeriodStart': serializer.toJson<LocalDate?>(budgetPeriodStart),
+      'budgetPeriodDays': serializer.toJson<int?>(budgetPeriodDays),
     };
   }
 
@@ -2182,6 +2257,8 @@ class SettingsRow extends DataClass implements Insertable<SettingsRow> {
     AppThemeMode? theme,
     WeekStart? weekStart,
     bool? lockEnabled,
+    Value<LocalDate?> budgetPeriodStart = const Value.absent(),
+    Value<int?> budgetPeriodDays = const Value.absent(),
   }) => SettingsRow(
     id: id ?? this.id,
     currencyCode: currencyCode.present ? currencyCode.value : this.currencyCode,
@@ -2190,6 +2267,12 @@ class SettingsRow extends DataClass implements Insertable<SettingsRow> {
     theme: theme ?? this.theme,
     weekStart: weekStart ?? this.weekStart,
     lockEnabled: lockEnabled ?? this.lockEnabled,
+    budgetPeriodStart: budgetPeriodStart.present
+        ? budgetPeriodStart.value
+        : this.budgetPeriodStart,
+    budgetPeriodDays: budgetPeriodDays.present
+        ? budgetPeriodDays.value
+        : this.budgetPeriodDays,
   );
   SettingsRow copyWithCompanion(SettingsCompanion data) {
     return SettingsRow(
@@ -2206,6 +2289,12 @@ class SettingsRow extends DataClass implements Insertable<SettingsRow> {
       lockEnabled: data.lockEnabled.present
           ? data.lockEnabled.value
           : this.lockEnabled,
+      budgetPeriodStart: data.budgetPeriodStart.present
+          ? data.budgetPeriodStart.value
+          : this.budgetPeriodStart,
+      budgetPeriodDays: data.budgetPeriodDays.present
+          ? data.budgetPeriodDays.value
+          : this.budgetPeriodDays,
     );
   }
 
@@ -2218,7 +2307,9 @@ class SettingsRow extends DataClass implements Insertable<SettingsRow> {
           ..write('language: $language, ')
           ..write('theme: $theme, ')
           ..write('weekStart: $weekStart, ')
-          ..write('lockEnabled: $lockEnabled')
+          ..write('lockEnabled: $lockEnabled, ')
+          ..write('budgetPeriodStart: $budgetPeriodStart, ')
+          ..write('budgetPeriodDays: $budgetPeriodDays')
           ..write(')'))
         .toString();
   }
@@ -2232,6 +2323,8 @@ class SettingsRow extends DataClass implements Insertable<SettingsRow> {
     theme,
     weekStart,
     lockEnabled,
+    budgetPeriodStart,
+    budgetPeriodDays,
   );
   @override
   bool operator ==(Object other) =>
@@ -2243,7 +2336,9 @@ class SettingsRow extends DataClass implements Insertable<SettingsRow> {
           other.language == this.language &&
           other.theme == this.theme &&
           other.weekStart == this.weekStart &&
-          other.lockEnabled == this.lockEnabled);
+          other.lockEnabled == this.lockEnabled &&
+          other.budgetPeriodStart == this.budgetPeriodStart &&
+          other.budgetPeriodDays == this.budgetPeriodDays);
 }
 
 class SettingsCompanion extends UpdateCompanion<SettingsRow> {
@@ -2254,6 +2349,8 @@ class SettingsCompanion extends UpdateCompanion<SettingsRow> {
   final Value<AppThemeMode> theme;
   final Value<WeekStart> weekStart;
   final Value<bool> lockEnabled;
+  final Value<LocalDate?> budgetPeriodStart;
+  final Value<int?> budgetPeriodDays;
   const SettingsCompanion({
     this.id = const Value.absent(),
     this.currencyCode = const Value.absent(),
@@ -2262,6 +2359,8 @@ class SettingsCompanion extends UpdateCompanion<SettingsRow> {
     this.theme = const Value.absent(),
     this.weekStart = const Value.absent(),
     this.lockEnabled = const Value.absent(),
+    this.budgetPeriodStart = const Value.absent(),
+    this.budgetPeriodDays = const Value.absent(),
   });
   SettingsCompanion.insert({
     this.id = const Value.absent(),
@@ -2271,6 +2370,8 @@ class SettingsCompanion extends UpdateCompanion<SettingsRow> {
     this.theme = const Value.absent(),
     this.weekStart = const Value.absent(),
     this.lockEnabled = const Value.absent(),
+    this.budgetPeriodStart = const Value.absent(),
+    this.budgetPeriodDays = const Value.absent(),
   });
   static Insertable<SettingsRow> custom({
     Expression<int>? id,
@@ -2280,6 +2381,8 @@ class SettingsCompanion extends UpdateCompanion<SettingsRow> {
     Expression<String>? theme,
     Expression<String>? weekStart,
     Expression<bool>? lockEnabled,
+    Expression<String>? budgetPeriodStart,
+    Expression<int>? budgetPeriodDays,
   }) {
     return RawValuesInsertable({
       if (id != null) 'id': id,
@@ -2289,6 +2392,8 @@ class SettingsCompanion extends UpdateCompanion<SettingsRow> {
       if (theme != null) 'theme': theme,
       if (weekStart != null) 'week_start': weekStart,
       if (lockEnabled != null) 'lock_enabled': lockEnabled,
+      if (budgetPeriodStart != null) 'budget_period_start': budgetPeriodStart,
+      if (budgetPeriodDays != null) 'budget_period_days': budgetPeriodDays,
     });
   }
 
@@ -2300,6 +2405,8 @@ class SettingsCompanion extends UpdateCompanion<SettingsRow> {
     Value<AppThemeMode>? theme,
     Value<WeekStart>? weekStart,
     Value<bool>? lockEnabled,
+    Value<LocalDate?>? budgetPeriodStart,
+    Value<int?>? budgetPeriodDays,
   }) {
     return SettingsCompanion(
       id: id ?? this.id,
@@ -2309,6 +2416,8 @@ class SettingsCompanion extends UpdateCompanion<SettingsRow> {
       theme: theme ?? this.theme,
       weekStart: weekStart ?? this.weekStart,
       lockEnabled: lockEnabled ?? this.lockEnabled,
+      budgetPeriodStart: budgetPeriodStart ?? this.budgetPeriodStart,
+      budgetPeriodDays: budgetPeriodDays ?? this.budgetPeriodDays,
     );
   }
 
@@ -2340,6 +2449,16 @@ class SettingsCompanion extends UpdateCompanion<SettingsRow> {
     if (lockEnabled.present) {
       map['lock_enabled'] = Variable<bool>(lockEnabled.value);
     }
+    if (budgetPeriodStart.present) {
+      map['budget_period_start'] = Variable<String>(
+        $SettingsTable.$converterbudgetPeriodStartn.toSql(
+          budgetPeriodStart.value,
+        ),
+      );
+    }
+    if (budgetPeriodDays.present) {
+      map['budget_period_days'] = Variable<int>(budgetPeriodDays.value);
+    }
     return map;
   }
 
@@ -2352,7 +2471,9 @@ class SettingsCompanion extends UpdateCompanion<SettingsRow> {
           ..write('language: $language, ')
           ..write('theme: $theme, ')
           ..write('weekStart: $weekStart, ')
-          ..write('lockEnabled: $lockEnabled')
+          ..write('lockEnabled: $lockEnabled, ')
+          ..write('budgetPeriodStart: $budgetPeriodStart, ')
+          ..write('budgetPeriodDays: $budgetPeriodDays')
           ..write(')'))
         .toString();
   }

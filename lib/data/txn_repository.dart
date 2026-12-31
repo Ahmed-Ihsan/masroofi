@@ -3,9 +3,11 @@ import 'package:drift/drift.dart';
 import '../core/local_date.dart';
 import '../domain/budget_rules.dart';
 import '../domain/daily_allowance.dart';
+import '../domain/budget_period.dart';
 import '../domain/models.dart';
 import 'db/database.dart';
 import 'db/mappers.dart';
+import 'settings_repository.dart';
 
 /// A transaction cannot be moved to a day after today.
 final class FutureDateException implements Exception {
@@ -134,7 +136,7 @@ class TxnRepository {
   }
 
   /// Adds the transaction, or edits the one with the same id. Returns the
-  /// budget limit this made the current month cross, if any.
+  /// budget limit this made the current period cross, if any.
   ///
   /// An edit keeps the creation time. Throws a [FutureDateException] for a
   /// day after [today], unless the transaction already was on that day: it
@@ -147,7 +149,8 @@ class TxnRepository {
         }
 
         final budgets = await _activeBudgets();
-        final before = await _spentAgainst(budgets, today);
+        final period = (await SettingsRepository(_db).load()).budgetPeriod;
+        final before = await _spentAgainst(budgets, today, period);
         await _write(
           saved == null
               ? txn
@@ -157,11 +160,11 @@ class TxnRepository {
           limits: {
             for (final budget in budgets)
               budget.categoryId: budget.categoryId == null
-                  ? monthBudgetFor(budget, today)
+                  ? monthBudgetFor(budget, today, period: period)
                   : budget.amount,
           },
           before: before,
-          after: await _spentAgainst(budgets, today),
+          after: await _spentAgainst(budgets, today, period),
         );
       });
 
@@ -190,20 +193,23 @@ class TxnRepository {
     return query.map((row) => row.readTable(_db.budgets).toModel()).get();
   }
 
-  /// This month's spending that counts against each of [budgets], keyed like
-  /// them by category id.
+  /// The spending of the current period that counts against each of [budgets],
+  /// keyed like them by category id.
   Future<Map<String?, int>> _spentAgainst(
     List<Budget> budgets,
     LocalDate today,
+    BudgetPeriod? period,
   ) async {
     Future<Map<String, int>> spentIn(DateRange range) async =>
         _toMap(await _spentBy(_txns.categoryId, range).get());
 
     final spent = <String?, int>{
-      ...await spentIn(DateRange(today.firstOfMonth, today)),
+      ...await spentIn(DateRange(budgetDays(period, today).start, today)),
     };
     for (final general in budgets.where((b) => b.categoryId == null)) {
-      final counted = await spentIn(countedDays(general, today));
+      final counted = await spentIn(
+        countedDays(general, today, period: period),
+      );
       spent[null] = counted.values.fold(0, (sum, amount) => sum + amount);
     }
     return spent;

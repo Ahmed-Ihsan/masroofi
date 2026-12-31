@@ -8,8 +8,10 @@ import 'package:msrofy/data/budget_repository.dart';
 import 'package:msrofy/data/category_repository.dart';
 import 'package:msrofy/data/db/database.dart' hide TxnRow;
 import 'package:msrofy/data/db/mappers.dart';
+import 'package:msrofy/data/settings_repository.dart';
 import 'package:msrofy/data/txn_repository.dart';
 import 'package:msrofy/data/wallet_repository.dart';
+import 'package:msrofy/domain/budget_period.dart';
 import 'package:msrofy/domain/models.dart';
 import 'package:msrofy/ui/app_button.dart';
 import 'package:msrofy/ui/progress_bar.dart';
@@ -19,7 +21,7 @@ import '../support/pump_app.dart';
 import '../support/txns.dart';
 import '../support/usable.dart';
 
-const _editMonth = 'تعديل ميزانية الشهر';
+const _editMonth = 'تعديل الميزانية العامة';
 const _add = 'أضف ميزانية لفئة';
 const _delete = 'حذف هذه الميزانية';
 const _setBudget = 'حدد الميزانية';
@@ -238,7 +240,7 @@ void main() {
       expect(find.text('ميزانيات الفئات'), findsNothing);
       expect(find.text(_add), findsOneWidget);
       await _tapText(t, _setBudget);
-      expect(find.text('ميزانية الشهر'), findsOneWidget);
+      expect(find.text('الميزانية العامة'), findsOneWidget);
       expect(find.text(_delete), findsNothing);
       expect(_canSave(t), isFalse);
 
@@ -287,7 +289,7 @@ void main() {
       final db = await _pump(t);
       await _openGeneral(t);
       await _tapText(t, _delete);
-      expect(find.text('حذف «ميزانية الشهر»؟'), findsOneWidget);
+      expect(find.text('حذف «الميزانية العامة»؟'), findsOneWidget);
       await _tapText(t, 'حذف');
       expect(month, findsNothing);
       // The others stay.
@@ -307,13 +309,15 @@ void main() {
       expect(find.text('120,000'), findsOneWidget);
       expect(
         find.text(
-          'صرفت ${_n('126,000')} هذا الشهر، وستتجاوزها بـ ${_n('6,000')}',
+          'صرفت ${_n('126,000')} في هذه الفترة، وستتجاوزها بـ ${_n('6,000')}',
         ),
         findsOneWidget,
       );
       await _type(t, '150000');
       expect(
-        find.text('صرفت ${_n('126,000')} هذا الشهر، وسيبقى لك ${_n('24,000')}'),
+        find.text(
+          'صرفت ${_n('126,000')} في هذه الفترة، وسيبقى لك ${_n('24,000')}',
+        ),
         findsOneWidget,
       );
       await _tapText(t, 'حفظ');
@@ -334,7 +338,10 @@ void main() {
       for (final amount in ['', '0', '1,5']) {
         await _type(t, amount);
         expect(_canSave(t), isFalse, reason: '"$amount"');
-        expect(find.text('صرفت ${_n('126,000')} هذا الشهر'), findsOneWidget);
+        expect(
+          find.text('صرفت ${_n('126,000')} في هذه الفترة'),
+          findsOneWidget,
+        );
       }
     });
 
@@ -415,7 +422,7 @@ void main() {
   group('categories above the month', () {
     String notice(String sum, String total) =>
         'مجموع ميزانيات الفئات ${_n(sum)}، '
-        'وهو أكبر من ميزانية الشهر ${_n(total)}';
+        'وهو أكبر من الميزانية العامة ${_n(total)}';
 
     testWidgets('are pointed out, and can be saved', (t) async {
       final db = await _pump(t);
@@ -599,4 +606,94 @@ void main() {
       await _type(t, '150000');
     },
   );
+
+  group('the period', () {
+    const row = 'فترة الميزانية';
+    final forty = BudgetPeriod(start: LocalDate(2026, 12, 10), days: 40);
+
+    Future<void> seedForty(AppDatabase db) async {
+      await seedDemo(db);
+      await SettingsRepository(db)
+          .update((s) => s.copyWith(budgetPeriod: () => forty));
+    }
+
+    Future<BudgetPeriod?> saved(WidgetTester t, AppDatabase db) async =>
+        (await _read(t, SettingsRepository(db).load())).budgetPeriod;
+
+    /// Types the two days in the picker.
+    Future<void> pickDays(WidgetTester t, DateTime from, DateTime to) async {
+      await _tapText(t, row);
+      await _tapText(t, 'اختيار التاريخ');
+      await _tap(t, find.byIcon(Icons.edit_outlined));
+      final l = MaterialLocalizations.of(
+        t.element(find.byType(TextField).first),
+      );
+      await t.enterText(
+        find.byType(TextField).first,
+        l.formatCompactDate(from),
+      );
+      await t.enterText(find.byType(TextField).last, l.formatCompactDate(to));
+      await t.pumpAndSettle();
+      await _tapText(t, l.okButtonLabel);
+    }
+
+    testWidgets('is the calendar month until one is chosen', (t) async {
+      await _pump(t);
+      expect(find.text('الشهر الميلادي'), findsOneWidget);
+      expect(month, findsOneWidget);
+    });
+
+    testWidgets('of 40 days is saved and used at once', (t) async {
+      final db = await _pump(t);
+      await pickDays(t, DateTime(2026, 12, 10), DateTime(2027, 1, 18));
+      expect(await saved(t, db), forty);
+      expect(month, findsNothing);
+      expect(find.text('الميزانية العامة'), findsOneWidget);
+      expect(
+        find.text('من 10 ديسمبر 2026 إلى 18 يناير 2027 · 40\u00A0يومًا'),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('of 41 days is refused', (t) async {
+      final db = await _pump(t);
+      await pickDays(t, DateTime(2026, 12, 10), DateTime(2027, 1, 19));
+      expect(await saved(t, db), isNull);
+      expect(
+        find.text('الفترة أطول من 40 يومًا. اختر تاريخًا أقرب.'),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('that is over is refused', (t) async {
+      final db = await _pump(t);
+      await pickDays(t, DateTime(2026, 12), DateTime(2026, 12, 20));
+      expect(find.text('يجب أن يكون اليوم ضمن الفترة.'), findsOneWidget);
+      expect(await saved(t, db), isNull);
+    });
+
+    testWidgets('opens after it has been repeated', (t) async {
+      await _pump(t, seed: seedForty, now: DateTime(2027, 6, 1, 12));
+      await _tapText(t, row);
+      await _tapText(t, 'اختيار التاريخ');
+      expect(t.takeException(), isNull);
+      expect(find.byType(DateRangePickerDialog), findsOneWidget);
+    });
+
+    testWidgets('can go back to the calendar month', (t) async {
+      final db = await _pump(t, seed: seedForty);
+      await _tapText(t, row);
+      await _tapText(t, 'العودة إلى الشهر الميلادي');
+      expect(await saved(t, db), isNull);
+      expect(month, findsOneWidget);
+    });
+
+    screenMatrix('budgets_period', location: '/budgets', seed: seedForty);
+    screenMatrix(
+      'budget_period_edit',
+      location: '/budgets',
+      seed: seedForty,
+      act: (t) => _tapText(t, t.any(find.text(row)) ? row : 'Budget period'),
+    );
+  });
 }

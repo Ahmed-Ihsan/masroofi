@@ -69,6 +69,8 @@ class AppDataRepository {
               currencyDecimals: Value(defaults.currencyDecimals),
               weekStart: Value(defaults.weekStart),
               lockEnabled: Value(defaults.lockEnabled),
+              budgetPeriodStart: Value(defaults.budgetPeriod?.start),
+              budgetPeriodDays: Value(defaults.budgetPeriod?.days),
             ),
           );
     });

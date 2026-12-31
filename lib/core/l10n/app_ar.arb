@@ -249,7 +249,7 @@
       }
     }
   },
-  "budgetOfMonth": "ميزانية الشهر",
+  "budgetOfMonth": "الميزانية العامة",
   "@budgetOfMonth": {
     "description": "اسم الميزانية العامة داخل التنبيه"
   },
@@ -327,7 +327,7 @@
   "@overDayBy": {
     "description": "فوق المبلغ الكبير في بطاقة اليوم"
   },
-  "overMonthBy": "تجاوزت ميزانية الشهر بـ",
+  "overMonthBy": "تجاوزت ميزانيتك بـ",
   "@overMonthBy": {
     "description": "فوق المبلغ الكبير في بطاقة اليوم"
   },
@@ -362,10 +362,14 @@
       }
     }
   },
-  "leftThisMonth": "باقي {amount} لهذا الشهر",
+  "leftThisMonth": "باقي {amount} من ميزانيتك حتى {date}",
   "@leftThisMonth": {
+    "description": "المتبقي من الميزانية، لا من رصيد المحافظ",
     "placeholders": {
       "amount": {
+        "type": "String"
+      },
+      "date": {
         "type": "String"
       }
     }
@@ -378,7 +382,7 @@
       }
     }
   },
-  "nothingLeft": "لا يوجد متبقٍ لهذا الشهر",
+  "nothingLeft": "لم يبقَ شيء من ميزانيتك",
   "daysLeft": "{count, plural, zero{لم يبقَ أي يوم} one{بقي يوم واحد} two{بقي يومان} few{بقي {count} أيام} many{بقي {count} يومًا} other{بقي {count} يوم}}",
   "@daysLeft": {
     "description": "الأيام المتبقية من الشهر، مع اليوم",
@@ -388,14 +392,28 @@
       }
     }
   },
-  "dailySpending": "مصروف كل يوم من الشهر",
+  "dailySpending": "مصروف كل يوم من فترة الميزانية",
   "@dailySpending": {
     "description": "الشريط الشهري، لقارئ الشاشة"
   },
   "setBudgetPrompt": "حدد ميزانيتك لتعرف كم تقدر تصرف كل يوم",
   "setBudget": "حدد الميزانية",
-  "incomeOfMonth": "دخل الشهر",
-  "expenseOfMonth": "مصروف الشهر",
+  "incomeOfMonth": "{period, select, custom{دخل الفترة} other{دخل الشهر}}",
+  "@incomeOfMonth": {
+    "placeholders": {
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "expenseOfMonth": "{period, select, custom{مصروف الفترة} other{مصروف الشهر}}",
+  "@expenseOfMonth": {
+    "placeholders": {
+      "period": {
+        "type": "String"
+      }
+    }
+  },
   "nearBudgets": "ميزانيات قريبة من الحد",
   "budgetLeft": "باقي {amount}",
   "@budgetLeft": {
@@ -581,16 +599,26 @@
   "walletsSubtitle": "كل أموالك في مكان واحد",
   "addWallet": "إضافة محفظة",
   "totalBalance": "إجمالي الرصيد",
-  "walletSpent": "مصروف الشهر {amount}",
+  "walletSpent": "{period, select, custom{مصروف الفترة {amount}} other{مصروف الشهر {amount}}}",
   "@walletSpent": {
     "description": "تحت رصيد المحفظة",
     "placeholders": {
+      "period": {
+        "type": "String"
+      },
       "amount": {
         "type": "String"
       }
     }
   },
-  "walletNotSpent": "لا مصروف هذا الشهر",
+  "walletNotSpent": "{period, select, custom{لا مصروف في هذه الفترة} other{لا مصروف هذا الشهر}}",
+  "@walletNotSpent": {
+    "placeholders": {
+      "period": {
+        "type": "String"
+      }
+    }
+  },
   "transferBetween": "تحويل بين محفظتين",
   "archivedItems": "المؤرشفة",
   "@archivedItems": {
@@ -599,8 +627,22 @@
   "restoreItem": "استرجاع",
   "restoreFailed": "تعذّر الاسترجاع. حاول مرة أخرى.",
   "currentBalance": "الرصيد الحالي",
-  "walletIn": "دخل إليها هذا الشهر",
-  "walletOut": "خرج منها هذا الشهر",
+  "walletIn": "{period, select, custom{دخل إليها في هذه الفترة} other{دخل إليها هذا الشهر}}",
+  "@walletIn": {
+    "placeholders": {
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "walletOut": "{period, select, custom{خرج منها في هذه الفترة} other{خرج منها هذا الشهر}}",
+  "@walletOut": {
+    "placeholders": {
+      "period": {
+        "type": "String"
+      }
+    }
+  },
   "transferFromThis": "تحويل من هذه المحفظة",
   "transferTo": "إلى {wallet}",
   "@transferTo": {
@@ -669,7 +711,7 @@
       }
     }
   },
-  "editMonthBudget": "تعديل ميزانية الشهر",
+  "editMonthBudget": "تعديل الميزانية العامة",
   "leftOfBudget": "باقي",
   "@leftOfBudget": {
     "description": "بعد المبلغ المتبقي في بطاقة ميزانية الشهر"
@@ -701,7 +743,7 @@
   },
   "addCategoryBudget": "أضف ميزانية لفئة",
   "chooseCategory": "اختر فئة",
-  "categoriesAboveMonth": "مجموع ميزانيات الفئات {sum}، وهو أكبر من ميزانية الشهر {total}",
+  "categoriesAboveMonth": "مجموع ميزانيات الفئات {sum}، وهو أكبر من الميزانية العامة {total}",
   "@categoriesAboveMonth": {
     "placeholders": {
       "sum": {
@@ -712,8 +754,8 @@
       }
     }
   },
-  "amountPerMonth": "المبلغ في الشهر",
-  "spentThisMonth": "صرفت {spent} هذا الشهر",
+  "amountPerMonth": "المبلغ للفترة كلها",
+  "spentThisMonth": "صرفت {spent} في هذه الفترة",
   "@spentThisMonth": {
     "placeholders": {
       "spent": {
@@ -721,7 +763,7 @@
       }
     }
   },
-  "budgetWillLeave": "صرفت {spent} هذا الشهر، وسيبقى لك {left}",
+  "budgetWillLeave": "صرفت {spent} في هذه الفترة، وسيبقى لك {left}",
   "@budgetWillLeave": {
     "placeholders": {
       "spent": {
@@ -732,7 +774,7 @@
       }
     }
   },
-  "budgetWillPass": "صرفت {spent} هذا الشهر، وستتجاوزها بـ {over}",
+  "budgetWillPass": "صرفت {spent} في هذه الفترة، وستتجاوزها بـ {over}",
   "@budgetWillPass": {
     "placeholders": {
       "spent": {
@@ -890,5 +932,21 @@
   "privacyNever": "ما لا نفعله",
   "privacyNeverBody": "لا إعلانات، ولا تتبع، ولا سيرفر يستقبل بياناتك.",
   "privacyDelete": "حذف بياناتك",
-  "privacyDeleteBody": "من الإعدادات، اختر «حذف كل البيانات»."
+  "privacyDeleteBody": "من الإعدادات، اختر «حذف كل البيانات».",
+  "generalBudget": "الميزانية العامة",
+  "budgetPeriod": "فترة الميزانية",
+  "calendarMonth": "الشهر الميلادي",
+  "periodDays": "{count, plural, one{يوم واحد} two{يومان} few{{count} أيام} many{{count} يومًا} other{{count} يوم}}",
+  "@periodDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "periodAbout": "اختر الأيام من نزول راتبك إلى الراتب القادم، 40 يومًا كحد أقصى. ثم تبدأ فترة جديدة تلقائيًا بعدد الأيام نفسه.",
+  "choosePeriod": "اختيار التاريخ",
+  "useCalendarMonth": "العودة إلى الشهر الميلادي",
+  "periodTooLong": "الفترة أطول من 40 يومًا. اختر تاريخًا أقرب.",
+  "periodWithoutToday": "يجب أن يكون اليوم ضمن الفترة."
 }

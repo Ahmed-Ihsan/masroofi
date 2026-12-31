@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../app/providers.dart';
 import '../../app/today.dart';
 import '../../core/local_date.dart';
+import '../../domain/budget_period.dart';
 import '../../domain/category_budgets.dart';
 import '../../domain/daily_allowance.dart';
 import '../../domain/models.dart';
@@ -13,6 +14,7 @@ import '../../domain/models.dart';
 final class BudgetsData {
   const BudgetsData({
     required this.today,
+    required this.period,
     required this.general,
     required this.categories,
     required this.withoutBudget,
@@ -21,6 +23,9 @@ final class BudgetsData {
   });
 
   final LocalDate today;
+
+  /// Null for the calendar month.
+  final BudgetPeriod? period;
 
   /// Null when there is no budget for the whole month.
   final Budget? general;
@@ -49,8 +54,12 @@ final class BudgetsData {
     ),
   )!;
 
-  DailyAllowance? _monthOf(Budget? budget) =>
-      dailyAllowance(general: budget, spentByDay: _spentByDay, today: today);
+  DailyAllowance? _monthOf(Budget? budget) => dailyAllowance(
+    general: budget,
+    spentByDay: _spentByDay,
+    today: today,
+    period: period,
+  );
 
   /// The category budgets together, when they are above the one of the month.
   /// Compared in full: its first month is only a part of it.
@@ -84,8 +93,8 @@ final class BudgetsData {
 AsyncValue<BudgetsData> watchBudgets(WidgetRef ref) {
   final budgets = ref.watch(budgetsProvider);
   final categories = ref.watch(categoriesProvider);
-  final spentByDay = ref.watch(monthSpentByDayProvider);
-  final spentByCategory = ref.watch(monthSpentByCategoryProvider);
+  final spentByDay = ref.watch(periodSpentByDayProvider);
+  final spentByCategory = ref.watch(periodSpentByCategoryProvider);
 
   final parts = [budgets, categories, spentByDay, spentByCategory];
   for (final part in parts) {
@@ -99,6 +108,7 @@ AsyncValue<BudgetsData> watchBudgets(WidgetRef ref) {
   return AsyncData(
     BudgetsData(
       today: ref.watch(todayProvider),
+      period: ref.watch(currentSettingsProvider.select((s) => s.budgetPeriod)),
       general: budgets.requireValue
           .where((budget) => budget.categoryId == null)
           .firstOrNull,
@@ -124,5 +134,5 @@ AsyncValue<BudgetsData> watchBudgets(WidgetRef ref) {
 void retryBudgets(WidgetRef ref) => ref
   ..invalidate(budgetsProvider)
   ..invalidate(categoriesProvider)
-  ..invalidate(monthSpentByDayProvider)
-  ..invalidate(monthSpentByCategoryProvider);
+  ..invalidate(periodSpentByDayProvider)
+  ..invalidate(periodSpentByCategoryProvider);

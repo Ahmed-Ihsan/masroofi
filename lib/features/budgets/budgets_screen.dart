@@ -6,7 +6,6 @@ import '../../app/providers.dart';
 import '../../core/context.dart';
 import '../../core/date_labels.dart';
 import '../../core/l10n/app_localizations.dart';
-import '../../core/local_date.dart';
 import '../../core/money.dart';
 import '../../core/theme/app_theme.dart';
 import '../../domain/budget_rules.dart';
@@ -23,11 +22,13 @@ import '../../ui/page_header.dart';
 import '../../ui/pressable.dart';
 import '../../ui/progress_bar.dart';
 import '../../ui/section_header.dart';
+import '../../ui/settings_row.dart';
 import '../../ui/surface_card.dart';
 import '../txn_form/category_picker_sheet.dart';
 import 'budget_note.dart';
 import 'budget_providers.dart';
 import 'budget_sheet.dart';
+import 'period_sheet.dart';
 
 final _cardRadius = BorderRadius.circular(30);
 
@@ -65,6 +66,11 @@ class BudgetsScreen extends ConsumerWidget {
     );
   }
 
+  static String _title(BudgetsData data, AppLocalizations l) =>
+      data.period == null
+      ? l.budgetOfNamedMonth(monthLabel(data.today, data.today, l.localeName))
+      : l.generalBudget;
+
   List<Widget> _content(
     BuildContext context,
     BudgetsData data,
@@ -73,9 +79,10 @@ class BudgetsScreen extends ConsumerWidget {
     void editMonth() => showBudgetSheet(context, data);
     return [
       if (data.month case final month?)
-        _MonthCard(month, today: data.today, onTap: editMonth)
+        _MonthCard(month, title: _title(data, l), onTap: editMonth)
       else
         _NoMonthCard(onTap: editMonth),
+      _PeriodRow(data),
       if (data.categories.isNotEmpty)
         Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -134,10 +141,10 @@ TextStyle _figures(
 
 /// What is left of the budget of the month. Opens it.
 class _MonthCard extends ConsumerWidget {
-  const _MonthCard(this.month, {required this.today, required this.onTap});
+  const _MonthCard(this.month, {required this.title, required this.onTap});
 
   final DailyAllowance month;
-  final LocalDate today;
+  final String title;
   final VoidCallback onTap;
 
   @override
@@ -176,7 +183,7 @@ class _MonthCard extends ConsumerWidget {
               children: [
                 Expanded(
                   child: Text(
-                    l.budgetOfNamedMonth(monthLabel(today, today, lang)),
+                    title,
                     style: appText(16, 26, FontWeight.w500, colors.ink),
                   ),
                 ),
@@ -241,7 +248,9 @@ class _MonthCard extends ConsumerWidget {
                 children: [
                   Text(rangeLabel(days, lang), style: small),
                   Text(
-                    l.fullBudgetStarts(_nextMonthStart(days, lang)),
+                    l.fullBudgetStarts(
+                      plainDayLabel(days.end.addDays(1), lang),
+                    ),
                     style: small,
                   ),
                 ],
@@ -251,12 +260,25 @@ class _MonthCard extends ConsumerWidget {
       ),
     );
   }
+}
 
-  /// "1 يناير", without the year even when it is the next one.
-  static String _nextMonthStart(DateRange days, String lang) {
-    final start = days.end.addDays(1);
-    return rangeLabel(DateRange(start, start), lang);
-  }
+/// The days the budgets are for. Opens the sheet that changes them.
+class _PeriodRow extends StatelessWidget {
+  const _PeriodRow(this.data);
+
+  final BudgetsData data;
+
+  @override
+  Widget build(BuildContext context) => SurfaceCard(
+    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 2),
+    child: SettingsRow(
+      icon: 'calendar',
+      label: context.l10n.budgetPeriod,
+      hint: periodText(data.period, data.today, context.l10n),
+      isLast: true,
+      onTap: () => showPeriodSheet(context),
+    ),
+  );
 }
 
 /// In place of [_MonthCard] when there is no budget for the month.

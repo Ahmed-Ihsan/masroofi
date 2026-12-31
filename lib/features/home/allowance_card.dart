@@ -30,7 +30,10 @@ class AllowanceCard extends ConsumerWidget {
     String money(int minor) => ltrIsolate(formatMinor(minor, decimals));
 
     final a = allowance;
-    final monthLeft = l.leftThisMonth(money(a.monthRemaining));
+    final monthLeft = l.leftThisMonth(
+      money(a.monthRemaining),
+      plainDayLabel(a.period.end, l.localeName),
+    );
     final (colors, title, detail, left) = switch (a.state) {
       AllowanceState.available => (
         tokens.hero,
@@ -93,7 +96,7 @@ class AllowanceCard extends ConsumerWidget {
                 ),
               ],
             ),
-            MonthStripView(strip, colors),
+            MonthStripView(strip, colors, days: a.period),
             Wrap(
               alignment: WrapAlignment.spaceBetween,
               spacing: 12,

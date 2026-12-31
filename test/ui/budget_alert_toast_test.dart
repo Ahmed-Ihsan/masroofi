@@ -1,10 +1,10 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:msrofy/app/providers.dart';
 import 'package:msrofy/core/money.dart';
 import 'package:msrofy/domain/budget_rules.dart';
 import 'package:msrofy/ui/app_screen.dart';
 import 'package:msrofy/ui/budget_alert_toast.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../support/demo_data.dart';
 import '../support/pump_app.dart';
@@ -74,7 +74,7 @@ void main() {
   testWidgets('names the general budget', (t) async {
     await show(t, category: null, spent: 215000, threshold: 80);
     expect(
-      find.text('صرفت ${ltrIsolate('86%')} من ميزانية الشهر'),
+      find.text('صرفت ${ltrIsolate('86%')} من الميزانية العامة'),
       findsOneWidget,
     );
   });
